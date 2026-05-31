@@ -122,21 +122,42 @@ function executeGameLogicEngine(roomCode) {
     });
 }
 
+function ny_switchToNextActiveInvestigatorTurn(roomCode) {
+    const room = nyRooms[roomCode];
+    if (!room || room.revealedWinner) return;
+    if (room.turnTimeout) clearTimeout(room.turnTimeout);
+
+    let investigatorsList = room.players.filter(p => p.isActive !== false && !p.role.includes("Secret Target"));
+    if(investigatorsList.length === 0) return;
+
+    room.currentTurnIndex = (room.currentTurnIndex + 1) % investigatorsList.length;
+    room.activeTurnPlayerId = investigatorsList[room.currentTurnIndex].id;
+
+    io.to(roomCode).emit('ny_turnUpdatedEvent', { activePlayerId: room.activeTurnPlayerId, activePlayerName: investigatorsList[room.currentTurnIndex].name });
+
+    room.turnTimeout = setTimeout(() => {
+        ny_switchToNextActiveInvestigatorTurn(roomCode); 
+    }, 30000);
+}
+
 function ny_runEngineInit(roomCode) {
     const room = nyRooms[roomCode]; if (!room) return;
     room.gameStarted = true; room.questionsLog = []; room.revealedWinner = null;
+    room.currentTurnIndex = -1; room.activeTurnPlayerId = null;
     if(room.gameTimeout) clearTimeout(room.gameTimeout);
+    if(room.turnTimeout) clearTimeout(room.turnTimeout);
     if (!room.usedSecretWordsHistory) room.usedSecretWordsHistory = [];
 
+    // ⚡ ULTRA TAMIL METAPHOR CLUES INSIDE CORES - NO EASY CATEGORY GUESSES ALLOWED!
     const secretNyBank = [
-        { answer: "VIRAT KOHLI", autoClues: ["இது உயிருள்ள ஒரு மனிதரா? 👤", "இவரை மைதானத்துல எல்லாரும் பார்ப்பாங்களா? 🏟️", "இவருக்கு ரத்தமும் சதையும் இருக்கா?", "இவர் எல்லாரோட மொபைல் டிவிலயும் வருவாரா? 📺"] },
-        { answer: "ROYAL ENFIELD", autoClues: ["இதுக்கு உயிர் இருக்கா? ❌", "இது ரோட்ல வேகமா ஓடுமா? 🛣️", "இதுல பெட்டோல் ஊத்துனா தான் வேலை செய்யுமா?", "இது சத்தம் போட்டுக்கிட்டே போகுமா? 🏍️"] },
-        { answer: "CHESS", autoClues: ["இது ஒரு வெல்வெட் அல்லது மரப்பலகையா? 🪵", "இதுக்குள்ள கட்டம் கட்டமா கோடு இருக்குமா?", "இதுல சண்டை போடுறதுக்கு சிப்பாய்ங்க இருப்பாங்களா? ♟️", "இதை வீட்டுக்குள்ள உக்காந்து மட்டும் தான் ஆட முடியுமா? 🧠"] },
-        { answer: "FREE FIRE", autoClues: ["இது கண்ணுக்குத் தெரியாத ஒரு டிஜிட்டல் உலகமா? 🌐", "இதுக்குள்ள கேரக்டர்ஸ் எல்லாரும் சுட்டுப்பாங்களா? 🔫", "இதை நெட் ஆன் பண்ணி தான் விளையாட முடியுமா?", "இது உன்னோட மொபைல் ஸ்க்ரீன்க்குள்ள மட்டும் தான் இருக்குமா? 🕹️"] },
-        { answer: "நாற்காலி", autoClues: ["இதுக்கு நாலு கால் இருக்குமா? 🪑", "ஆனா இதால தானா நடந்து போக முடியுமா? ❌", "இது மேல மனுஷங்க உட்காருவாங்களா?", "இது மரம் அல்லது பிளாஸ்டிக்ல செஞ்சதா? 🪵"] },
-        { answer: "கைபேசி", autoClues: ["இது எப்பவும் மனுஷங்களோட கைகளிலேயே இருக்குமா? 📱", "இதுக்கு சார்ஜ் தீர்ந்து போனா ஆஃப் ஆகிடுமா?", "இதுல பேசுனா உலகம் ஃபுல்லா கேக்குமா?", "இதுக்குள்ள இன்ஸ்டாகிராம், வாட்ஸ்அப் ஓடுமா? 🌐"] },
-        { answer: "சூரியன்", autoClues: ["இது வானத்துல இருக்குற ஒரு நெருப்பு பந்தா? ☀️", "இது பகல்ல மட்டும் தான் கண்ணுக்குத் தெரியுமா?", "இது வெளிச்சமும் பயங்கர ஹீட்டும் தருமா?", "இதை தொட்டா கருகி சாம்பல் ஆகிடுவோமா? 🔥"] },
-        { answer: "பிரியாணி", autoClues: ["இதை பார்த்தாலே நாக்குல எச்சில் ஊறுமா? 🍲", "இதுல சிக்கன் அல்லது மட்டன் பீஸ் இருக்குமா?", "இது சமைக்கும்போது பக்கத்து தெரு வரைக்கும் வாசம் அடிக்குமா?", "இதை லெக் பீஸோட சேர்த்து லபக்னு சாப்பிடுவோமா? 🍗"] }
+        { answer: "VIRAT KOHLI", autoClues: ["இது உயிருள்ள ஒரு மனிதரா? 👤", "இவரை மைதானத்துல ஆயிரக்கணக்கான பேர் நேரடியா பார்ப்பாங்களா? 🏟️", "இவரை துரத்தி துரத்தி கேமராமேன் போட்டோ எடுப்பாரா? 📸", "இவர் உலகத்துல ரொம்ப ஃபேமஸான ஒரு ராஜாவா? 👑"] },
+        { answer: "ROYAL ENFIELD", autoClues: ["இதுக்கு உயிர் இருக்கா? ❌", "இது ரோட்ல டமடமனு சத்தம் போட்டுக்கிட்டே ஓடுமா? 🛣️", "இதுல பெட்ரோல் ஊத்துனா தான் இதுக்கு தெம்பே வருமா?", "இது மேல மனுஷங்க கம்பீரமா ஏறி உட்காருவாங்களா? 🏍️"] },
+        { answer: "CHESS", autoClues: ["இது ஒரு சதுர வடிவ பலகையா? 🪵", "இதுக்குள்ள கருப்பு வெள்ளைனு கட்டம் கட்டமா கோடு இருக்குமா? ⬜⬛", "இதுல சண்டை போடுறதுக்கு சிப்பாய்ங்க, குதிரைங்க இருப்பாங்களா? ♟️", "இதை ஆடணும்னா உடம்பை விட மூளைக்கு பயங்கர வேலை குடுக்கணுமா? 🧠"] },
+        { answer: "FREE FIRE", autoClues: ["இது கண்ணுக்குத் தெரியாத ஒரு டிஜிட்டல் உலகமா? 🌐", "இதுக்குள்ள இருக்குற மனுஷங்க எல்லாரும் சுட்டுப்பாங்களா? 🔫", "இதை நெட் ஆன் பண்ணி பிரண்ட்ஸோட சேர்ந்து குரூப்பா ஆடலாமா?", "இது உன்னோட மொபைல் ஸ்க்ரீன்க்குள்ள மட்டும் தான் இருக்குமா? 🕹️"] },
+        { answer: "நாற்காலி", autoClues: ["இதுக்கு நாலு கால் இருக்குமா? 🪑", "ஆனா இதால தானா ஒரு அடி கூட நடந்து போக முடியுமா? ❌", "இது மேல மனுஷங்க அசதி தீர உட்காருவாங்களா?", "இது மரம் அல்லது பிளாஸ்டிக்ல செஞ்ச ஒரு பொருளா? 🪵"] },
+        { answer: "கைபேசி", autoClues: ["இது எப்பவும் மனுஷங்களோட கைகளிலேயே ஒட்டிக்கிட்டு இருக்குமா? 📱", "இதுக்கு பசி எடுத்தா ஒயர் வழியா சார்ஜ் குடுக்கணுமா? 🔋", "இதுல பேசுனா உலகத்தோட எந்த மூலைக்கும் சத்தம் கேக்குமா?", "இதுக்குள்ள இன்ஸ்டாகிராம், வாட்ஸ்அப்னு தனி உலகமே ஓடுமா? 🌐"] },
+        { answer: "சூரியன்", autoClues: ["இது வானத்துல இருக்குற ஒரு ராட்சச நெருப்பு பந்தா? ☀️", "இது பகல்ல வந்துட்டு நைட்டானா காணாம போயிடுமா? 🌆", "இது வெளிச்சமும் பூமிக்கு பயங்கர ஹீட்டும் தருமா?", "இதை நேருக்கு நேரா பார்த்தா கண்ணு கூசுமா? 🔥"] },
+        { answer: "பிரியாணி", autoClues: ["இதை பார்த்தாலே நாக்குல தானா எச்சில் ஊறுமா? 🍲", "இதுல சிக்கன் அல்லது மட்டன் பீஸ் ஒளிஞ்சுட்டு இருக்குமா?", "இது சமைக்கும்போது வீடு ஃபுல்லா பயங்கர வாசம் அடிக்குமா? 👃", "இதை லெக் பீஸோட சேர்த்து லபக்னு ஆசையா சாப்பிடுவோமா? 🍗"] }
     ];
 
     let freshAvailableWords = secretNyBank.filter(item => !room.usedSecretWordsHistory.includes(item.answer));
@@ -157,12 +178,17 @@ function ny_runEngineInit(roomCode) {
         io.to(p.id).emit('ny_assignedRoleEvent', { role: p.role, word: p.word, autoClues: room.defaultAutoClues });
     });
 
+    ny_switchToNextActiveInvestigatorTurn(roomCode);
+
     room.gameTimeout = setTimeout(() => {
         if (!room.revealedWinner) {
+            if(room.turnTimeout) clearTimeout(room.turnTimeout);
             const secretPlayerNode = room.players.find(p => p.role.includes("Secret Target"));
             room.revealedWinner = secretPlayerNode ? secretPlayerNode.name : "Secret Target";
+            
             room.players.forEach(p => {
-                const dbUser = localUserDatabase[p.name.toLowerCase().trim()];
+                const searchStringKey = p.name.toString().trim().toLowerCase();
+                const dbUser = localUserDatabase[searchStringKey];
                 if(dbUser && p.role.includes("Secret Target")) dbUser.matchWins += 1;
                 p.currentWins = dbUser ? dbUser.matchWins : 0;
             });
@@ -269,10 +295,14 @@ io.on('connection', (socket) => {
 
     socket.on('ny_submitClueQuestion', ({ roomCode, clueText }) => {
         const cleanCode = roomCode.toString().trim().toUpperCase(); const room = nyRooms[cleanCode]; if (!room || !clueText) return;
+        if (socket.id !== room.activeTurnPlayerId) return socket.emit('ny_wrongGuessNotification', "டேய் வெயிட் பண்ணு மச்சா, இன்னும் உன் டர்ன் வரலடா! ⏳🛑");
+
         const player = room.players.find(p => p.id === socket.id); if (!player) return;
         const structuralQnNode = { qnId: "QID-" + Math.floor(Math.random() * 10000), senderId: socket.id, senderName: player.name, text: clueText, status: "PENDING" };
         room.questionsLog.push(structuralQnNode);
         io.to(cleanCode).emit('ny_questionsLogUpdated', { log: room.questionsLog });
+
+        ny_switchToNextActiveInvestigatorTurn(cleanCode);
     });
 
     socket.on('ny_tickMatchApproval', ({ roomCode, qnId }) => {
@@ -291,7 +321,9 @@ io.on('connection', (socket) => {
 
         if (cleanGuess === cleanActual) {
             if(room.gameTimeout) clearTimeout(room.gameTimeout);
+            if(room.turnTimeout) clearTimeout(room.turnTimeout);
             room.revealedWinner = player.name;
+            
             room.players.forEach(p => {
                 const dbUser = localUserDatabase[p.name.toLowerCase().trim()];
                 if (dbUser && !p.role.includes("Secret Target")) dbUser.matchWins += 1;
@@ -306,45 +338,10 @@ io.on('connection', (socket) => {
 
     socket.on('ny_playAgainAction', (roomCode) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = nyRooms[cleanCode]; if (!room) return; ny_runEngineInit(cleanCode); });
 
-    // 🧼 100% BULLET-PROOF FIXED DISCONNECT EVENT LOGICS
     socket.on('disconnect', () => {
-        Object.keys(rooms).forEach(c => {
-            const r = rooms[c];
-            if (r && r.players) {
-                let p = r.players.find(pl => pl.id === socket.id);
-                if (p) {
-                    p.isActive = false; 
-                    setTimeout(() => { 
-                        if (rooms && rooms[c] && rooms[c].players) {
-                            let freshCheckPlayer = rooms[c].players.find(pl => pl.id === socket.id);
-                            if (freshCheckPlayer && freshCheckPlayer.isActive === false) {
-                                rooms[c].players = rooms[c].players.filter(pl => pl.id !== socket.id);
-                                if (rooms[c].players.length === 0) delete rooms[c];
-                                else io.to(c).emit('roomData', { players: rooms[c].players, adminId: rooms[c].adminId }); // 🧼 FIXED: Correct namespace variables used safely!
-                            }
-                        }
-                    }, 15000);
-                }
-            }
-        });
-        
-        Object.keys(takkunuRooms).forEach(code => {
-            const r = takkunuRooms[code];
-            if (r && r.players) {
-                r.players = r.players.filter(p => p.id !== socket.id);
-                if (r.players.length === 0) { if (r.roundTimeout) clearTimeout(r.roundTimeout); delete takkunuRooms[code]; } 
-                else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(code).emit('tp_roomData', { players: r.players, adminId: r.adminId }); }
-            }
-        });
-
-        Object.keys(nyRooms).forEach(c => {
-            const r = nyRooms[c];
-            if (r && r.players) {
-                r.players = r.players.filter(p => p.id !== socket.id);
-                if (r.players.length === 0) { if(r.gameTimeout) clearTimeout(r.gameTimeout); delete nyRooms[c]; } 
-                else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(c).emit('ny_roomData', { players: r.players, adminId: r.adminId }); }
-            }
-        });
+        Object.keys(rooms).forEach(c => { const r = rooms[c]; if (r && r.players) { let p = r.players.find(pl => pl.id === socket.id); if (p) { p.isActive = false; setTimeout(() => { if (rooms && rooms[c] && rooms[c].players) { let freshCheckPlayer = rooms[c].players.find(pl => pl.id === socket.id); if (freshCheckPlayer && freshCheckPlayer.isActive === false) { rooms[c].players = rooms[c].players.filter(pl => pl.id !== socket.id); if (rooms[c].players.length === 0) delete rooms[c]; else io.to(c).emit('roomData', { players: rooms[c].players, adminId: rooms[c].adminId }); } } }, 15000); } } });
+        Object.keys(takkunuRooms).forEach(code => { const r = takkunuRooms[code]; if (r && r.players) { r.players = r.players.filter(p => p.id !== socket.id); if (r.players.length === 0) { if (r.roundTimeout) clearTimeout(r.roundTimeout); delete takkunuRooms[code]; } else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(code).emit('tp_roomData', { players: r.players, adminId: r.adminId }); } } });
+        Object.keys(nyRooms).forEach(c => { const r = nyRooms[c]; if (r && r.players) { r.players = r.players.filter(p => p.id !== socket.id); if (r.players.length === 0) { if(r.gameTimeout) clearTimeout(r.gameTimeout); if(r.turnTimeout) clearTimeout(r.turnTimeout); delete nyRooms[c]; } else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(c).emit('ny_roomData', { players: r.players, adminId: r.adminId }); } } });
     });
 });
 
