@@ -141,44 +141,55 @@ function ny_switchToNextActiveInvestigatorTurn(roomCode) {
 }
 
 function ny_runEngineInit(roomCode) {
-    const room = nyRooms[roomCode]; if (!room) return;
+    const cleanCode = roomCode.toString().trim().toUpperCase();
+    const room = nyRooms[cleanCode]; if (!room) return;
+    
     room.gameStarted = true; room.questionsLog = []; room.revealedWinner = null;
     room.currentTurnIndex = -1; room.activeTurnPlayerId = null;
     if(room.gameTimeout) clearTimeout(room.gameTimeout);
     if(room.turnTimeout) clearTimeout(room.turnTimeout);
     if (!room.usedSecretWordsHistory) room.usedSecretWordsHistory = [];
 
-    // ⚡ ULTRA TAMIL METAPHOR CLUES INSIDE CORES - NO EASY CATEGORY GUESSES ALLOWED!
-    const secretNyBank = [
-        { answer: "VIRAT KOHLI", autoClues: ["இது உயிருள்ள ஒரு மனிதரா? 👤", "இவரை மைதானத்துல ஆயிரக்கணக்கான பேர் நேரடியா பார்ப்பாங்களா? 🏟️", "இவரை துரத்தி துரத்தி கேமராமேன் போட்டோ எடுப்பாரா? 📸", "இவர் உலகத்துல ரொம்ப ஃபேமஸான ஒரு ராஜாவா? 👑"] },
-        { answer: "ROYAL ENFIELD", autoClues: ["இதுக்கு உயிர் இருக்கா? ❌", "இது ரோட்ல டமடமனு சத்தம் போட்டுக்கிட்டே ஓடுமா? 🛣️", "இதுல பெட்ரோல் ஊத்துனா தான் இதுக்கு தெம்பே வருமா?", "இது மேல மனுஷங்க கம்பீரமா ஏறி உட்காருவாங்களா? 🏍️"] },
-        { answer: "CHESS", autoClues: ["இது ஒரு சதுர வடிவ பலகையா? 🪵", "இதுக்குள்ள கருப்பு வெள்ளைனு கட்டம் கட்டமா கோடு இருக்குமா? ⬜⬛", "இதுல சண்டை போடுறதுக்கு சிப்பாய்ங்க, குதிரைங்க இருப்பாங்களா? ♟️", "இதை ஆடணும்னா உடம்பை விட மூளைக்கு பயங்கர வேலை குடுக்கணுமா? 🧠"] },
-        { answer: "FREE FIRE", autoClues: ["இது கண்ணுக்குத் தெரியாத ஒரு டிஜிட்டல் உலகமா? 🌐", "இதுக்குள்ள இருக்குற மனுஷங்க எல்லாரும் சுட்டுப்பாங்களா? 🔫", "இதை நெட் ஆன் பண்ணி பிரண்ட்ஸோட சேர்ந்து குரூப்பா ஆடலாமா?", "இது உன்னோட மொபைல் ஸ்க்ரீன்க்குள்ள மட்டும் தான் இருக்குமா? 🕹️"] },
-        { answer: "நாற்காலி", autoClues: ["இதுக்கு நாலு கால் இருக்குமா? 🪑", "ஆனா இதால தானா ஒரு அடி கூட நடந்து போக முடியுமா? ❌", "இது மேல மனுஷங்க அசதி தீர உட்காருவாங்களா?", "இது மரம் அல்லது பிளாஸ்டிக்ல செஞ்ச ஒரு பொருளா? 🪵"] },
-        { answer: "கைபேசி", autoClues: ["இது எப்பவும் மனுஷங்களோட கைகளிலேயே ஒட்டிக்கிட்டு இருக்குமா? 📱", "இதுக்கு பசி எடுத்தா ஒயர் வழியா சார்ஜ் குடுக்கணுமா? 🔋", "இதுல பேசுனா உலகத்தோட எந்த மூலைக்கும் சத்தம் கேக்குமா?", "இதுக்குள்ள இன்ஸ்டாகிராம், வாட்ஸ்அப்னு தனி உலகமே ஓடுமா? 🌐"] },
-        { answer: "சூரியன்", autoClues: ["இது வானத்துல இருக்குற ஒரு ராட்சச நெருப்பு பந்தா? ☀️", "இது பகல்ல வந்துட்டு நைட்டானா காணாம போயிடுமா? 🌆", "இது வெளிச்சமும் பூமிக்கு பயங்கர ஹீட்டும் தருமா?", "இதை நேருக்கு நேரா பார்த்தா கண்ணு கூசுமா? 🔥"] },
-        { answer: "பிரியாணி", autoClues: ["இதை பார்த்தாலே நாக்குல தானா எச்சில் ஊறுமா? 🍲", "இதுல சிக்கன் அல்லது மட்டன் பீஸ் ஒளிஞ்சுட்டு இருக்குமா?", "இது சமைக்கும்போது வீடு ஃபுல்லா பயங்கர வாசம் அடிக்குமா? 👃", "இதை லெக் பீஸோட சேர்த்து லபக்னு ஆசையா சாப்பிடுவோமா? 🍗"] }
+    // 🌟 KHADHAR'S STATIC TRAIT MATRIX DEPLOYED - 100% ABSOLUTE SAME FIXED QUESTIONS FOR ALL WORDS!
+    const globalFixedQuestionsPool = [
+        "இது உயிருள்ள ஒன்றா? ❓",
+        "இதால தானா ஓடவோ அல்லது நடந்து போகவோ முடியுமா? ❓",
+        "இது நிஜ உலகத்துல தினமும் சாப்பாடு அல்லது தண்ணி சாப்பிடுமா? ❓",
+        "இது நிலத்தில் வாழுமா அல்லது நிலத்தில் நிலையா இருக்குற ஒரு பொருளா? ❓"
     ];
 
-    let freshAvailableWords = secretNyBank.filter(item => !room.usedSecretWordsHistory.includes(item.answer));
+    const secretNyBank = [
+        { answerDisplay: "VIRAT KOHLI (விராட் கோலி)", validAnswers: ["VIRAT KOHLI", "VIRAT", "KOHLI", "விராட் கோலி", "கோலி", "விராட்", "VIRATKOHLI"] },
+        { answerDisplay: "ROYAL ENFIELD (புலெட் / ராயல் என்பீல்ட்)", validAnswers: ["ROYAL ENFIELD", "BULLET", "RE", "புலெட்", "ராயல் என்பீல்ட்", "பைக்", "ROYALENFIELD"] },
+        { answerDisplay: "CHESS (சதுரங்கம்)", validAnswers: ["CHESS", "சதுரங்கம்", "செஸ்", "செஸ் விளையாட்டு"] },
+        { answerDisplay: "FREE FIRE (ஃப்ரீ ஃபையர்)", validAnswers: ["FREE FIRE", "FF", "FREEFIRE", "ஃப்ரீ ஃபையர்", "பிரீ பயர்", "FREE FIRE MAX"] },
+        { answerDisplay: "நாற்காலி (CHAIR)", validAnswers: ["நாற்காலி", "CHAIR", "நாற்காலீ", "சேர்"] },
+        { answerDisplay: "கைபேசி (MOBILE)", validAnswers: ["கைபேசி", "MOBILE", "PHONE", "மொபைல்", "போன்", "செல்போன்", "TELEPHONE"] },
+        { answerDisplay: "சூரியன் (SUN)", validAnswers: ["சூரியன்", "SUN", "SOORIYAN", "SURIYAN", "ஞாயிறு", "சூரியின"] },
+        { answerDisplay: "பிரியாணி (BIRYANI)", validAnswers: ["பிரியாணி", "BIRYANI", "BRIYANI", "பிரியானி", "சாப்பாடு", "CHICKEN BIRYANI"] }
+    ];
+
+    let freshAvailableWords = secretNyBank.filter(item => !room.usedSecretWordsHistory.includes(item.answerDisplay));
     if (freshAvailableWords.length === 0) { room.usedSecretWordsHistory = []; freshAvailableWords = [...secretNyBank]; }
 
     const selectedTargetItem = freshAvailableWords[Math.floor(Math.random() * freshAvailableWords.length)];
-    room.secretWord = selectedTargetItem.answer;
-    room.defaultAutoClues = selectedTargetItem.autoClues;
-    room.usedSecretWordsHistory.push(room.secretWord); 
+    
+    room.secretWordDisplay = selectedTargetItem.answerDisplay;
+    room.secretWordValidList = [...selectedTargetItem.validAnswers]; 
+    room.defaultAutoClues = [...globalFixedQuestionsPool]; // 👈 LOCKING EXACT SAME FIXED ARRAY EVERY TIME!
+    room.usedSecretWordsHistory.push(room.secretWordDisplay); 
 
     let activePack = room.players.filter(p => p.isActive !== false);
     let shuffledPack = shuffleArray(activePack);
     const targetSecretPlayerId = shuffledPack[0].id;
 
     room.players.forEach(p => {
-        if(p.id === targetSecretPlayerId) { p.role = "Secret Target 👑"; p.word = room.secretWord; } 
+        if(p.id === targetSecretPlayerId) { p.role = "Secret Target 👑"; p.word = room.secretWordDisplay; } 
         else { p.role = "Investigator 🕵️‍♂️"; p.word = "FIND THE SECRET TARGET NAME!"; }
         io.to(p.id).emit('ny_assignedRoleEvent', { role: p.role, word: p.word, autoClues: room.defaultAutoClues });
     });
 
-    ny_switchToNextActiveInvestigatorTurn(roomCode);
+    ny_switchToNextActiveInvestigatorTurn(cleanCode);
 
     room.gameTimeout = setTimeout(() => {
         if (!room.revealedWinner) {
@@ -193,7 +204,7 @@ function ny_runEngineInit(roomCode) {
                 p.currentWins = dbUser ? dbUser.matchWins : 0;
             });
             commitActiveMemoryChangesToDiskStorage();
-            io.to(roomCode).emit('ny_matchOverExpired', { winner: room.revealedWinner, secretWord: room.secretWord, players: room.players });
+            io.to(cleanCode).emit('ny_matchOverExpired', { winner: room.revealedWinner, secretWord: room.secretWordDisplay, players: room.players });
         }
     }, 240000);
 }
@@ -255,12 +266,12 @@ io.on('connection', (socket) => {
         room.players = room.players.filter(p => p.name.toLowerCase() !== username.toLowerCase() || p.isActive === true);
         room.players.push({ id: socket.id, name: username, score: 0, isActive: true });
         socket.join(cleanCode); socket.emit('tp_roomSuccess');
-        io.to(cleanCode).emit('tp_roomData', { players: room.players, adminId: room.adminId });
+        io.to(cleanCode).emit('tp_roomData', { players: takkunuRooms[cleanCode].players, adminId: takkunuRooms[cleanCode].adminId });
     });
     socket.on('tp_kickPlayerCommand', ({ roomCode, targetPlayerId }) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = takkunuRooms[cleanCode]; if (!room || room.adminId !== socket.id) return; io.to(targetPlayerId).emit('tp_roomError', "அட்மின் உன்னை இந்த பஸ்ஸர் ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪"); const kickedSocket = io.sockets.sockets.get(targetPlayerId); if (kickedSocket) kickedSocket.leave(cleanCode); room.players = room.players.filter(p => p.id !== targetPlayerId); io.to(cleanCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); });
-    function tp_startNextRoundEngine(roomCode) { const room = takkunuRooms[roomCode]; if (!room) return; room.buzzerLockedBy = null; room.currentRound += 1; if (room.roundTimeout) clearTimeout(room.roundTimeout); if (room.currentRound > room.maxRounds) { io.to(roomCode).emit('tp_gameFinished', { leaderboard: room.players.filter(p => p.isActive !== false).sort((a,b) => b.score - a.score) }); return; } room.currentWordPair = room.wordsPool[room.currentRound - 1]; io.to(roomCode).emit('tp_nextRoundStarted', { round: room.currentRound, clues: room.currentWordPair.clues, type: room.currentWordPair.type }); room.roundTimeout = setTimeout(() => { if (!room.buzzerLockedBy) { io.to(roomCode).emit('tp_roundTimeoutExpired', { actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(roomCode); }, 4000); } }, 15000); }
+    function tp_startNextRoundEngine(roomCode) { const room = takkunuRooms[cleanCode]; if (!room) return; room.buzzerLockedBy = null; room.currentRound += 1; if (room.roundTimeout) clearTimeout(room.roundTimeout); if (room.currentRound > room.maxRounds) { io.to(roomCode).emit('tp_gameFinished', { leaderboard: room.players.filter(p => p.isActive !== false).sort((a,b) => b.score - a.score) }); return; } room.currentWordPair = room.wordsPool[room.currentRound - 1]; io.to(roomCode).emit('tp_nextRoundStarted', { round: room.currentRound, clues: room.currentWordPair.clues, type: room.currentWordPair.type }); room.roundTimeout = setTimeout(() => { if (!room.buzzerLockedBy) { io.to(roomCode).emit('tp_roundTimeoutExpired', { actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(cleanCode); }, 4000); } }, 15000); }
     socket.on('tp_startMatchTrigger', (roomCode) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = takkunuRooms[cleanCode]; if (!room) return; tp_startNextRoundEngine(cleanCode); });
-    socket.on('tp_buzzerPressed', (roomCode) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = takkunuRooms[cleanCode]; if (!room || room.buzzerLockedBy) return; if (room.roundTimeout) clearTimeout(room.roundTimeout); const player = room.players.find(p => p.id === socket.id); if (!player) return; room.buzzerLockedBy = socket.id; io.to(cleanCode).emit('tp_buzzerLockedEvent', { winnerId: socket.id, winnerName: player.name }); });
+    socket.on('tp_buzzerPressed', (roomCode) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = takkunuRooms[cleanCode]; if (!room || r.buzzerLockedBy) return; if (room.roundTimeout) clearTimeout(room.roundTimeout); const player = room.players.find(p => p.id === socket.id); if (!player) return; room.buzzerLockedBy = socket.id; io.to(cleanCode).emit('tp_buzzerLockedEvent', { winnerId: socket.id, winnerName: player.name }); });
     socket.on('tp_submitAnswer', ({ roomCode, submittedAnswer }) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = takkunuRooms[cleanCode]; if (!room || room.buzzerLockedBy !== socket.id) return; const player = room.players.find(p => p.id === socket.id); if (!player) return; let isCorrect = (submittedAnswer.toString().trim().toLowerCase() === room.currentWordPair.answer.toString().trim().toLowerCase()); if (isCorrect) player.score += 1; else player.score -= 1; io.to(cleanCode).emit('tp_roundOutcome', { playerName: player.name, isCorrect, actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(cleanCode); }, 4000); });
     socket.on('tp_playAgainAction', (roomCode) => { const cleanCode = roomCode.toString().trim().toUpperCase(); const room = takkunuRooms[cleanCode]; if (!room) return; if (room.roundTimeout) clearTimeout(room.roundTimeout); room.currentRound = 0; room.buzzerLockedBy = null; let pureFreshPool = [...connectWordsData.categories].sort(() => 0.5 - Math.random()); room.wordsPool = pureFreshPool.slice(0, 10); room.players.forEach(p => p.score = 0); io.to(cleanCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); tp_startNextRoundEngine(cleanCode); });
 
@@ -268,7 +279,7 @@ io.on('connection', (socket) => {
     socket.on('ny_createNewRoom', ({ roomCode, username }) => {
         const cleanCode = roomCode.toString().trim().toUpperCase(); 
         if (nyRooms && nyRooms[cleanCode] && nyRooms[cleanCode].players && nyRooms[cleanCode].players.length > 0) { return socket.emit('ny_roomError', `மாயாவி ரூம் ஏற்கனவே ஆன்லைன்ல லைவா ஓடுதுடா மச்சா! ❌`); }
-        nyRooms[cleanCode] = { players: [], gameStarted: false, adminId: socket.id, secretWord: '', defaultAutoClues: [], questionsLog: [], revealedWinner: null, gameTimeout: null, usedSecretWordsHistory: [] };
+        nyRooms[cleanCode] = { players: [], gameStarted: false, adminId: socket.id, secretWordDisplay: '', secretWordValidList: [], questionsLog: [], revealedWinner: null, gameTimeout: null, usedSecretWordsHistory: [] };
         nyRooms[cleanCode].players.push({ id: socket.id, name: username, scoreWins: 0, isActive: true });
         socket.join(cleanCode); socket.emit('ny_roomSuccess');
         io.to(cleanCode).emit('ny_roomData', { players: nyRooms[cleanCode].players, adminId: nyRooms[cleanCode].adminId });
@@ -305,21 +316,41 @@ io.on('connection', (socket) => {
         ny_switchToNextActiveInvestigatorTurn(cleanCode);
     });
 
-    socket.on('ny_tickMatchApproval', ({ roomCode, qnId }) => {
-        const cleanCode = roomCode.toString().trim().toUpperCase(); const room = nyRooms[cleanCode]; if (!room || room.revealedWinner) return;
-        const targetedQn = room.questionsLog.find(q => q.qnId === qnId); if (!targetedQn || targetedQn.status !== "PENDING") return;
-        targetedQn.status = "MATCHED"; 
+    socket.on('ny_tickMatchApproval', ({ roomCode, qnId, statusOverride }) => {
+        const cleanCode = roomCode.toString().trim().toUpperCase(); 
+        const room = nyRooms[cleanCode]; if (!room || room.revealedWinner) return;
+        
+        const targetedQn = room.questionsLog.find(q => q.qnId === qnId); 
+        if (!targetedQn || targetedQn.status !== "PENDING") return;
+        
+        if (statusOverride === "REJECTED") {
+            targetedQn.status = "REJECTED";
+        } else {
+            targetedQn.status = "MATCHED"; 
+        }
+        
         io.to(cleanCode).emit('ny_questionsLogUpdated', { log: room.questionsLog });
     });
 
+    // 🌟 THE BULLETPROOF SYMMETRICAL RE-ENGINEERED ARRAYS LOOKUP MATCH ENGINE LIVE
     socket.on('ny_submitFinalGuess', ({ roomCode, guessedWord }) => {
-        const cleanCode = roomCode.toString().trim().toUpperCase(); const room = nyRooms[cleanCode]; if (!room || room.revealedWinner) return;
+        const cleanCode = roomCode.toString().trim().toUpperCase(); 
+        const room = nyRooms[cleanCode]; 
+        
+        if (!room || room.revealedWinner) return;
         const player = room.players.find(p => p.id === socket.id); if (!player) return;
 
         let cleanGuess = guessedWord.toString().trim().toUpperCase();
-        let cleanActual = room.secretWord.toString().trim().toUpperCase();
+        let isCorrectMatch = false;
 
-        if (cleanGuess === cleanActual) {
+        if (room.secretWordValidList && room.secretWordValidList.length > 0) {
+            isCorrectMatch = room.secretWordValidList.some(ans => {
+                let cleanTargetAns = ans.toString().trim().toUpperCase();
+                return (cleanTargetAns === cleanGuess || cleanTargetAns.includes(cleanGuess) || cleanGuess.includes(cleanTargetAns));
+            });
+        }
+
+        if (isCorrectMatch) {
             if(room.gameTimeout) clearTimeout(room.gameTimeout);
             if(room.turnTimeout) clearTimeout(room.turnTimeout);
             room.revealedWinner = player.name;
@@ -330,7 +361,7 @@ io.on('connection', (socket) => {
                 p.currentWins = dbUser ? dbUser.matchWins : 0;
             });
             commitActiveMemoryChangesToDiskStorage();
-            io.to(cleanCode).emit('ny_matchOverFinished', { winner: room.revealedWinner, secretWord: room.secretWord, players: room.players });
+            io.to(cleanCode).emit('ny_matchOverFinished', { winner: room.revealedWinner, secretWord: room.secretWordDisplay, players: room.players });
         } else {
             socket.emit('ny_wrongGuessNotification', "தப்பான வார்த்தை மச்சா! நல்லா யோசிச்சு கண்டுபிடி! ❌");
         }

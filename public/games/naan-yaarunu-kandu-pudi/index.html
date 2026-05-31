@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Naan Yaarunu Kandu Pudi - Live Turn Control 🕵️‍♂️✨</title>
+    <title>Naan Yaarunu Kandu Pudi - Symmetrical Sockets Fixed 🕵️‍♂️✨</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
         
@@ -27,12 +27,11 @@
         .game-mainframe-card { width: 100%; max-width: 520px; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 24px; padding: 25px; box-shadow: var(--card-shadow), var(--glass-reflection); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); text-align: center; }
         h1.game-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin: 0 0 4px 0; }
         
-        /* ⏳ MULTI TIMER STYLES BUILD */
         .timer-container-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
         .timer-countdown-banner { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.85rem; color: #ff3366; background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.12); padding: 5px 12px; border-radius: 8px; }
         .turn-tracker-banner { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem; color: #00cc66; background: rgba(0, 204, 102, 0.05); border: 1px solid rgba(0, 204, 102, 0.12); padding: 8px 14px; border-radius: 12px; width: 100%; margin: 8px 0; display: none; text-transform: uppercase; }
 
-        .role-badge-glow { display: inline-block; background: rgba(255,255,255,0.7); color: var(--tech-blue); border: 1px solid var(--glass-border); padding: 10px 14px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 4px auto; font-size: 0.9rem; width: 100%; box-shadow: var(--card-shadow); }
+        .role-badge-glow { display: inline-block; background: rgba(255,255,255,0.7); color: var(--tech-blue); border: 1px solid var(--glass-border); padding: 10px 14px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 8px auto; font-size: 0.9rem; width: 100%; box-shadow: var(--card-shadow); }
 
         .auto-clues-grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
         .auto-clue-card-btn { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); padding: 12px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--text-main); cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
@@ -74,15 +73,12 @@
         <h1 class="game-title">NAAN YAARUNU KANDU PUDI 🕵️‍♂️</h1>
         <div style="font-size:0.8rem; color:var(--text-muted); font-weight:500;" id="room-code-display-label">ROOM CODE: SECURING...</div>
         
-        <!-- ⏱️ SPLIT TIMER DOCK BANNER -->
         <div class="timer-container-row">
-            <div id="gameTimerBanner" class="timer-countdown-banner" style="display:none; background:rgba(15,23,42,0.03); color:var(--text-main); border-color:rgba(0,0,0,0.05);">⏱️ ALL OVER TIME: 240s</div>
-            <div id="turnTimerBanner" class="timer-countdown-banner" style="display:none;">⏳ TURN TIMER: 30s</div>
+            <div id="gameTimerBanner" class="timer-countdown-banner" style="display:none; background:rgba(15,23,42,0.03); color:var(--text-main); border-color:rgba(0,0,0,0.05);">⏱️ TOTAL TIME: 240s</div>
+            <div id="turnTimerBanner" class="timer-countdown-banner" style="display:none;">⏳ TURN LEFT: 30s</div>
         </div>
 
-        <!-- 🔄 ACTIVE PLAYER TRACKER HUD -->
         <div id="turnTrackerBannerHUD" class="turn-tracker-banner">🎯 CURRENT TURN: SHUFFLING...</div>
-        
         <div id="role-badge-container-node" class="role-badge-glow">WAITING FOR ADMIN TO IGNITE GRID CONSOLE...</div>
 
         <!-- AUTOMATED QUESTIONS GRID -->
@@ -149,22 +145,23 @@
             document.getElementById('adminPlayAgainBtn').style.display = "none"; document.getElementById('liveQuestionsLogHeader').style.display = "block";
             document.getElementById('questionsStreamViewport').style.display = "block"; document.getElementById('questionsStreamViewport').innerHTML = `<div style="font-size:0.75rem; color:var(--text-muted); font-style:italic; text-align:center;">No queries sifting in datastream channels yet...</div>`;
 
-            // ⏱️ Overall 4-Minute Timer loop UI init
             clearInterval(countdownTimerObject); const timerBanner = document.getElementById('gameTimerBanner'); timerBanner.style.display = "inline-block";
             let secondsRemaining = 240; timerBanner.innerText = `⏱️ TOTAL TIME: ${secondsRemaining}s`;
             countdownTimerObject = setInterval(() => { secondsRemaining--; timerBanner.innerText = `⏱️ TOTAL TIME: ${secondsRemaining}s`; if(secondsRemaining<=0){ clearInterval(countdownTimerObject); clearInterval(turnTimerObject); } }, 1000);
 
             if (!role.includes("Secret Target")) {
                 const cluesGrid = document.getElementById('autoCluesRenderGrid');
-                cluesGrid.innerHTML = autoClues.map(cText => `<button onclick="submitAutoClueClickAction('${cText.replace(/'/g, "\\'")}')" class="auto-clue-card-btn">💬 ${cText}</button>`).join('');
+                cluesGrid.innerHTML = autoClues.map(cText => {
+                    let sanitizedText = cText.replace(/[👤🏟️📸👑❌🛣️⛽🏍️🪵⬜⬛♟️🧠🔫📡🪑🏠🔋☀️🌆🍲👃🥰🍗]/g, "❓").replace(/❓+/g, "❓");
+                    if(!sanitizedText.endsWith("❓")) sanitizedText += " ❓";
+                    return `<button onclick="submitAutoClueClickAction('${sanitizedText.replace(/'/g, "\\'")}')" class="auto-clue-card-btn">💬 ${sanitizedText}</button>`;
+                }).join('');
             }
         });
 
-        // 🔄 DYNAMIC TURN-SWITCH RECEPTION ENGINE PIPELINE
         socket.on('ny_turnUpdatedEvent', ({ activePlayerId, activePlayerName }) => {
             const tracker = document.getElementById('turnTrackerBannerHUD'); tracker.style.display = "block";
             
-            // Highlight current player turn context safely
             if (socket.id === activePlayerId) {
                 tracker.innerText = `🎯 YOUR TURN! ASK A QUESTION QUICKLY!`; tracker.style.color = "#00cc66";
                 if (!myCurrentRole.includes("Secret Target")) {
@@ -179,7 +176,6 @@
                 document.getElementById('finalGuessPlatformBlock').style.display = "none";
             }
 
-            // ⏳ Local 30-second sub-turn timer countdown simulation UI
             clearInterval(turnTimerObject); const turnBanner = document.getElementById('turnTimerBanner'); turnBanner.style.display = "inline-block";
             let subSeconds = 30; turnBanner.innerText = `⏳ TURN LEFT: ${subSeconds}s`;
             turnTimerObject = setInterval(() => { subSeconds--; turnBanner.innerText = `⏳ TURN LEFT: ${subSeconds}s`; if(subSeconds<=0) { clearInterval(turnTimerObject); } }, 1000);
@@ -193,26 +189,28 @@
 
         socket.on('ny_questionsLogUpdated', ({ log }) => {
             const viewport = document.getElementById('questionsStreamViewport'); if(!log || log.length === 0) return;
+            
             viewport.innerHTML = log.map(q => {
                 let statusBlock = "";
-                if (q.status === "MATCHED") { statusBlock = `<span class="status-badge-matched">MATCHED ✅</span>`; } 
-                else if (q.status === "REJECTED") { statusBlock = `<span class="status-badge-rejected">WRONG ❌</span>`; } 
-                else {
-                    statusBlock = myCurrentRole.includes("Secret Target") ? `<div class="admin-action-btn-group"><button onclick="triggerApprovalAction('${q.qnId}', 'MATCHED')" class="action-tick-btn">☑️ TICK</button><button onclick="triggerApprovalAction('${q.qnId}', 'REJECTED')" class="action-wrong-btn">❌ WRONG</button></div>` : `<span style="color:var(--text-muted); font-size:0.7rem; font-weight:600;">PENDING</span>`;
+                if (q.status === "MATCHED") { 
+                    statusBlock = `<span class="status-badge-matched">MATCHED ✅</span>`; 
+                } else if (q.status === "REJECTED") { 
+                    statusBlock = `<span class="status-badge-rejected">WRONG ❌</span>`; 
+                } else {
+                    statusBlock = myCurrentRole.includes("Secret Target") ? 
+                    `<div class="admin-action-btn-group">
+                        <button onclick="executeBinaryDecisionMatrix('${q.qnId}', 'MATCHED')" class="action-tick-btn">☑️ TICK</button>
+                        <button onclick="executeBinaryDecisionMatrix('${q.qnId}', 'REJECTED')" class="action-wrong-btn">❌ WRONG</button>
+                    </div>` : `<span style="color:var(--text-muted); font-size:0.7rem; font-weight:600;">PENDING</span>`;
                 }
                 return `<div class="qn-row-node"><div><span style="color:var(--tech-blue); font-weight:bold;">${q.senderName.toUpperCase()}:</span> <span>${q.text}</span></div><div>${statusBlock}</div></div>`;
             }).join('');
         });
 
-        function triggerApprovalAction(qid, actionStatus) {
-            if(!window.rejectedCluesTracker) window.rejectedCluesTracker = [];
-            if(actionStatus === 'REJECTED') window.rejectedCluesTracker.push(qid);
-            socket.emit('ny_tickMatchApproval', { roomCode: targetRoomCodeKey, qnId: qid });
+        // 🧼 REAL HARDWARE OVERRIDE CRITICAL SYNC FIX: Sends the accurate action status token to back-end!
+        function executeBinaryDecisionMatrix(qid, finalActionType) {
+            socket.emit('ny_tickMatchApproval', { roomCode: targetRoomCodeKey, qnId: qid, statusOverride: finalActionType }); 
         }
-        
-        socket.on('ny_questionsLogUpdated', function(data) {
-            if(window.rejectedCluesTracker && window.rejectedCluesTracker.length > 0) { data.log.forEach(q => { if(window.rejectedCluesTracker.includes(q.qnId)) q.status = "REJECTED"; }); }
-        });
 
         socket.on('ny_matchOverFinished', ({ winner, secretWord, players }) => { 
             clearInterval(countdownTimerObject); clearInterval(turnTimerObject); 
@@ -231,7 +229,7 @@
         });
 
         function ny_renderFinalStandings(winner, secretWord, players) {
-            document.getElementById('automatedCluesBoxEngine').style.display = "none"; document.getElementById('customQuestionInputBlock').style.display = "none"; document.getElementById('finalGuessPlatformBlock').style.display = "none"; window.rejectedCluesTracker = [];
+            document.getElementById('automatedCluesBoxEngine').style.display = "none"; document.getElementById('customQuestionInputBlock').style.display = "none"; document.getElementById('finalGuessPlatformBlock').style.display = "none"; 
             const viewport = document.getElementById('questionsStreamViewport');
             viewport.innerHTML = `
                 <div style="background:#ffffff; padding:15px; border-radius:12px; text-align:left; box-shadow:var(--card-shadow);"><h3 style="margin-top:0; font-family:'Space Grotesk'; color:var(--tech-blue);">WINNER: ${winner.toUpperCase()} 🎉</h3><p style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">The Hidden Secret Word was: <span style="color:#ff3366; font-weight:800;">${secretWord.toUpperCase()}</span></p><hr style="border-color:rgba(0,0,0,0.03); margin:10px 0;"><div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:5px; color:var(--text-main);">LOBBY LEADERBOARD ARRAY</div>${players.map(p => `<div style="display:flex; justify-content:space-between; font-size:0.78rem; padding:4px 0;"><span style="font-weight:500;">👤 ${p.name.toUpperCase()}</span><span style="font-weight:700; color:var(--tech-blue);">${p.currentWins || 0} WINS</span></div>`).join('')}</div>
