@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Macha Gaming Portal - Responsive Glass Center 🎮💎</title>
+    <title>Macha Gaming Portal - Ultra Glass Center 🎮💎</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
         
         :root {
             --body-bg: radial-gradient(circle at top left, #f3f7fa 0%, #eef2f7 40%, #e2e8f0 100%);
@@ -21,48 +21,16 @@
             --premium-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
         }
 
-        body { 
-            font-family: 'Poppins', sans-serif; background: var(--body-bg); 
-            color: var(--text-main); margin: 0; padding: 0; min-height: 100vh; 
-            display: flex; flex-direction: column; overflow-x: hidden;
-            box-sizing: border-box; padding-bottom: 90px;
-        }
-
+        body { font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text-main); margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; box-sizing: border-box; padding-bottom: 90px; }
         *, *::before, *::after { box-sizing: border-box; }
 
-        /* WHATSAPP-STYLE GLASS BOTTOM NAVIGATION DOCK (RESPONSIVE SCALED VALUE BOUNDS) */
-        .macha-whatsapp-bottom-dock {
-            position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-            width: calc(100% - 32px); max-width: 440px; height: 62px;
-            background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 18px;
-            display: flex; flex-direction: row; justify-content: space-around; align-items: center;
-            z-index: 900; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
-            box-shadow: 0 12px 35px -10px rgba(15, 23, 42, 0.12), var(--glass-reflection);
-            padding: 0 8px;
-        }
-
-        .dock-action-tab-node {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 1px; width: 60px; height: 48px; border-radius: 10px; border: 1px solid transparent;
-            cursor: pointer; transition: all 0.2s ease; color: var(--text-muted);
-            -webkit-tap-highlight-color: transparent; user-select: none;
-        }
+        .macha-whatsapp-bottom-dock { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 440px; height: 62px; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 18px; display: flex; flex-direction: row; justify-content: space-around; align-items: center; z-index: 900; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); box-shadow: 0 12px 35px -10px rgba(15, 23, 42, 0.12), var(--glass-reflection); padding: 0 8px; }
+        .dock-action-tab-node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 60px; height: 48px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease; color: var(--text-muted); -webkit-tap-highlight-color: transparent; }
         .dock-action-icon { font-size: 1.2rem; }
         .dock-action-label { font-size: 0.65rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
-        .dock-action-tab-node:hover { color: var(--text-main); background: rgba(255,255,255,0.4); }
         .dock-action-tab-node.active-dock-tab-glow { color: var(--tech-blue); background: rgba(255,255,255,0.8); border-color: var(--glass-border); }
 
-        /* SLIDING DRAWER SYSTEM INTERFACES MAPPED PROPORTIONALLY */
-        .vscode-expanded-sliding-panel {
-            position: fixed; left: 50%; transform: translateX(-50%) translateY(120%); bottom: 90px;
-            width: calc(100% - 32px); max-width: 440px; height: 55vh; max-height: 420px;
-            background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 20px;
-            z-index: 850; display: flex; flex-direction: column; gap: 15px;
-            box-shadow: 0 -15px 40px rgba(15, 23, 42, 0.05), var(--glass-reflection); 
-            transition: transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
-            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-            text-align: left; overflow-y: auto;
-        }
+        .vscode-expanded-sliding-panel { position: fixed; left: 50%; transform: translateX(-50%) translateY(120%); bottom: 90px; width: calc(100% - 32px); max-width: 440px; height: 55vh; max-height: 420px; background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 20px; z-index: 850; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 -15px 40px rgba(15, 23, 42, 0.05), var(--glass-reflection); transition: transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); text-align: left; overflow-y: auto; }
         .vscode-expanded-sliding-panel.active-panel-slide { transform: translateX(-50%) translateY(0); }
 
         .panel-block-heading { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: var(--text-main); border-bottom: 1px solid var(--thin-border); padding-bottom: 8px; font-weight: 700; margin-top: 0; }
@@ -71,20 +39,13 @@
         .stat-grid-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.82rem; border-bottom: 1px solid rgba(15, 23, 42, 0.02); }
         .document-text-container-block { font-size: 0.78rem; line-height: 1.5; color: var(--text-muted); background: rgba(255, 255, 255, 0.4); padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); border-left: 3px solid var(--tech-blue); text-align: justify; }
 
-        /* CORE VIEWPORT GRAPHICS DISPLAY ENGINE CONTAINER */
         .macha-mainframe-wrapper { width: 100%; max-width: 760px; padding: 30px 20px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; }
         h1.portal-main-heading { font-family: 'Space Grotesk', sans-serif; color: var(--text-main); font-size: 2.1rem; letter-spacing: -0.5px; margin: 0 0 4px 0; font-weight: 700; text-align: left; }
         div.portal-sub-caption { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px; text-align: left; }
 
         .premium-deck-stripes-container { display: flex; flex-direction: column; gap: 14px; width: 100%; text-align: left; margin-bottom: 25px; }
 
-        /* PREMIUM DOCK STRIPES CARDS CONFIG (COMPACT BY FLEXIBLE LAYOUT MATRIX CONFIGS) */
-        .sleek-horizontal-ribbon-card {
-            width: 100%; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 18px;
-            padding: 20px 22px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 20px;
-            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: var(--premium-shadow), var(--glass-reflection);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-        }
+        .sleek-horizontal-ribbon-card { width: 100%; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 20px; transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: var(--premium-shadow), var(--glass-reflection); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
         .ribbon-meta-info-block { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
         h2.ribbon-game-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: 1.1rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
         p.ribbon-game-desc { color: var(--text-muted); font-size: 0.82rem; line-height: 1.4; margin: 0; }
@@ -110,31 +71,19 @@
         .btn-join { background: #0f172a; color: #fff; }
         .btn-close { background: rgba(15, 23, 42, 0.04); color: var(--text-muted); margin-top: 8px; }
 
-        /* 📱 MOBILE MEDIA QUERIES BREAKPOINTS SYSTEM (FIXES OVERSIZED ELEMENT COMPONENT ANOMALIES) */
         @media (max-width: 480px) {
             .macha-mainframe-wrapper { padding: 20px 14px; }
-            h1.portal-main-heading { font-size: 1.6rem; letter-spacing: -0.4px; }
-            div.portal-sub-caption { font-size: 0.8rem; margin-bottom: 20px; }
-            
+            h1.portal-main-heading { font-size: 1.6rem; }
             .sleek-horizontal-ribbon-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px 18px; border-radius: 16px; }
-            p.ribbon-game-desc { -webkit-line-clamp: 3; font-size: 0.78rem; line-height: 1.35; }
-            h2.ribbon-game-title { font-size: 0.98rem; }
+            p.ribbon-game-desc { -webkit-line-clamp: 3; font-size: 0.78rem; }
             .omnitrix-ignition-btn { width: 100%; padding: 10px; font-size: 0.8rem; }
-            
             .room-modal-box { padding: 20px 16px; border-radius: 18px; }
-            .room-modal-box p { font-size: 0.78rem; margin-bottom: 12px; }
-            .add-friend-field { padding: 9px; font-size: 0.8rem; }
-            .modal-btn { padding: 10px; font-size: 0.8rem; }
-            
-            .recent-crew-sub-panel { padding: 12px 15px; border-radius: 16px; }
-            .recent-crew-sub-panel h3 { font-size: 0.8rem; margin-bottom: 8px; }
-            .social-row-node { font-size: 0.78rem; padding: 5px 0; }
-            .action-icon-btn { padding: 3px 8px; font-size: 0.7rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- 📱 BOTTOM NAVIGATION DOCK -->
     <div class="macha-whatsapp-bottom-dock">
         <div class="dock-action-tab-node" onclick="executeTabSwitchOverlayToggle('profile');" id="dock-tab-profile">
             <span class="dock-action-icon">👤</span><span class="dock-action-label">Profile</span>
@@ -150,6 +99,7 @@
         </div>
     </div>
 
+    <!-- PANEL DRAWER PANES -->
     <div id="slidingPanelProfile" class="vscode-expanded-sliding-panel">
         <h3 class="panel-block-heading">👤 Core Profile</h3>
         <div class="profile-avatar-row">
@@ -160,66 +110,64 @@
             </div>
         </div>
         <div class="stat-grid-row"><span class="stat-label-title">🏆 TOTAL WINS</span><span class="stat-value-indicator" id="hud-wins-counter">0</span></div>
-        <div class="stat-grid-row"><span class="stat-label-title">🔥 WINNING STREAK</span><span class="stat-value-indicator" id="hud-streak-counter" style="color:#ffaa00;">0 RNDS</span></div>
     </div>
 
     <div id="slidingPanelSearch" class="vscode-expanded-sliding-panel">
         <h3 class="panel-block-heading">📡 Network Search</h3>
-        <div style="width: 100%;">
-            <input type="text" id="friendUidInput" class="add-friend-field" placeholder="Enter Friend UID Key">
-            <button onclick="executeSearchAndLinkUidAction();" class="search-trigger-badge-btn">LINK CREW PROFILE 🔍</button>
-        </div>
-        <h3 class="panel-block-heading" style="margin-top: 20px; font-size:0.85rem;">💚 Connected Friends</h3>
-        <div class="social-list-container" id="friends-list-render-pad"></div>
+        <input type="text" id="friendUidInput" class="add-friend-field" placeholder="Enter Friend UID Key">
+        <button onclick="executeSearchAndLinkUidAction();" class="search-trigger-badge-btn">LINK CREW PROFILE 🔍</button>
+        <div class="social-list-container" id="friends-list-render-pad" style="margin-top:15px;"></div>
     </div>
 
     <div id="slidingPanelSettings" class="vscode-expanded-sliding-panel">
         <h3 class="panel-block-heading">⚙️ Portal Information</h3>
-        <div class="document-text-container-block">All systems active and sandboxed securely inside cloud frameworks.</div>
-        <h3 class="panel-block-heading" style="font-size:0.8rem; border:none; padding:0;">👑 Core Architect</h3>
-        <div class="document-text-container-block" style="border-color:#0066ff; font-weight:bold; text-align:center;">
-            Systems Engineered By:<br><span style="color:var(--text-main); font-family:'Space Grotesk'; font-size:0.85rem;">Khadhar Hussain A. 👑</span>
-        </div>
+        <div class="document-text-container-block">Engineered By:<br><span style="color:var(--text-main); font-family:'Space Grotesk'; font-size:0.85rem; font-weight:700;">Khadhar Hussain A. 👑</span></div>
     </div>
 
+    <!-- OVERLAY POPUP MODAL CONTROL -->
     <div id="roomManagerOverlay" class="room-manager-overlay-pane">
         <div class="room-modal-box">
             <h3 style="font-family:'Space Grotesk'; margin-top:0; font-size:1rem;" id="modalGameTitleLabel">LAUNCH ROOM MODULE</h3>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:15px;">கிரியேட் பண்ண போறியா இல்ல ஜாயின் பண்ண போறியா மச்சா?</p>
-            
-            <div style="margin: 8px 0; border-bottom: 1px solid rgba(15,23,42,0.05); padding-bottom: 12px;">
-                <input type="text" id="adminCustomRoomCodeField" class="add-friend-field" placeholder="Create Room Code (Eg: SAKTHI100)" style="margin-bottom:6px;">
-                <button onclick="triggerRoomCreationRoute();" class="modal-btn btn-create">CREATE CUSTOM LOBBY 🚀</button>
-            </div>
-            
-            <div style="margin: 12px 0;">
-                <input type="text" id="customRoomCodeInputField" class="add-friend-field" placeholder="Enter Friend's Room Code" style="margin-bottom:6px;">
-                <button onclick="triggerRoomJoinRoute();" class="modal-btn btn-join">JOIN MATCH LOBBY 🔑</button>
-            </div>
-            
+            <input type="text" id="adminCustomRoomCodeField" class="add-friend-field" placeholder="Create Room Code (Eg: SAKTHI100)" style="margin-bottom:6px;">
+            <button onclick="triggerRoomCreationRoute();" class="modal-btn btn-create">CREATE CUSTOM LOBBY 🚀</button>
+            <div style="margin: 8px 0; border-bottom: 1px solid rgba(15,23,42,0.05);"></div>
+            <input type="text" id="customRoomCodeInputField" class="add-friend-field" placeholder="Enter Friend's Room Code" style="margin-bottom:6px;">
+            <button onclick="triggerRoomJoinRoute();" class="modal-btn btn-join">JOIN MATCH LOBBY 🔑</button>
             <button onclick="closeRoomManagerModal();" class="modal-btn btn-close">CANCEL ❌</button>
         </div>
     </div>
 
+    <!-- CENTRAL WORKSPACE HUB Wrapper -->
     <div class="macha-mainframe-wrapper">
         <h1 class="portal-main-heading">MACHA GAMING PORTAL</h1>
-        <div class="portal-sub-caption">Select any horizontal module ribbon to open matchmaking consoles</div>
+        <div class="portal-sub-caption">Select operational ribbon modules below to engage cloud rooms network parameters</div>
 
         <div class="premium-deck-stripes-container">
+            <!-- GAME 1 STRIP -->
             <div class="sleek-horizontal-ribbon-card" onclick="openRoomManagerModal('g1');" style="cursor:pointer;">
                 <div class="ribbon-meta-info-block">
                     <h2 class="ribbon-game-title"><span>🕵️‍♂️</span> VAANGA KANDU PIDIKKALAAM</h2>
-                    <p class="ribbon-game-desc">Identify the unique odd-word selector profile inside multi-agent coordinate canvas networks. Fully non-repeating anti-prediction array pools matrix.</p>
+                    <p class="ribbon-game-desc">Identify the unique odd-word selector profile inside multi-agent coordinate networks canvas array pools matrix.</p>
                 </div>
                 <button class="omnitrix-ignition-btn">LAUNCH ⚡</button>
             </div>
 
+            <!-- GAME 2 STRIP -->
             <div class="sleek-horizontal-ribbon-card" onclick="openRoomManagerModal('g2');" style="cursor:pointer;">
                 <div class="ribbon-meta-info-block">
                     <h2 class="ribbon-game-title"><span>⚡</span> TAKKUNU PAARU USHARA IRU</h2>
-                    <p class="ribbon-game-desc">Fast-action regional Tamil connection flash buzzer battles. Integrated 15s decay timeout automatic penalties loops criteria.</p>
+                    <p class="ribbon-game-desc">Fast-action regional Tamil connection flash buzzer battles. Integrated 15s decay automatic timeout loops.</p>
                 </div>
                 <button class="omnitrix-ignition-btn">STRIKE 🔥</button>
+            </div>
+
+            <!-- 🕵️‍♂️ ✨ NEW INTERACTED GAME 3 STRIP CARD RIBBON -->
+            <div class="sleek-horizontal-ribbon-card" onclick="openRoomManagerModal('g3');" style="cursor:pointer; border-color: rgba(0,102,255,0.2);">
+                <div class="ribbon-meta-info-block">
+                    <h2 class="ribbon-game-title" style="color:var(--tech-blue);"><span>👤</span> NAAN YAARUNU KANDU PUDI</h2>
+                    <p class="ribbon-game-desc">Psychological multi-agent deduction. Investigators pass dynamic custom or automated clues to isolate and map the hidden target profiles.</p>
+                </div>
+                <button class="omnitrix-ignition-btn" style="background:var(--tech-blue);">INSPECT 🔍</button>
             </div>
         </div>
 
@@ -235,98 +183,48 @@
         const activeUserSessionName = localStorage.getItem('machaUsername');
         let userProfileUniqueIdKey = localStorage.getItem('machaUserUID');
 
-        if (!activeUserSessionName || activeUserSessionName === "undefined" || !userProfileUniqueIdKey || userProfileUniqueIdKey === "undefined") {
-            window.location.replace("./index.html");
-        }
-
-        const activeUserSessionWins = localStorage.getItem('machaWins') || "0";
-        const userProfileActiveStreak = localStorage.getItem('machaActiveStreakValue') || activeUserSessionWins;
+        if (!activeUserSessionName || activeUserSessionName === "undefined") { window.location.replace("./index.html"); }
 
         document.getElementById('hud-username-display').innerText = activeUserSessionName.toUpperCase();
-        document.getElementById('hud-uid-display').innerText = userProfileUniqueIdKey;
-        document.getElementById('hud-wins-counter').innerText = activeUserSessionWins;
-        document.getElementById('hud-streak-counter').innerText = `${userProfileActiveStreak} RNDS`;
+        document.getElementById('hud-uid-display').innerText = userProfileUniqueIdKey || "UID-UNKNOWN";
+        document.getElementById('hud-wins-counter').innerText = localStorage.getItem('machaWins') || "0";
         document.getElementById('avatar-initials-label').innerText = activeUserSessionName.charAt(0).toUpperCase();
 
         let activeOpenPanelType = null;
         function executeTabSwitchOverlayToggle(panelType) {
-            const pProfile = document.getElementById('slidingPanelProfile');
-            const pSearch = document.getElementById('slidingPanelSearch');
-            const pSettings = document.getElementById('slidingPanelSettings');
-            const tBtnProfile = document.getElementById('dock-tab-profile');
-            const tBtnSearch = document.getElementById('dock-tab-search');
-            const tBtnSettings = document.getElementById('dock-tab-settings');
-
-            if (activeOpenPanelType === panelType) {
-                pProfile.classList.remove('active-panel-slide'); pSearch.classList.remove('active-panel-slide'); pSettings.classList.remove('active-panel-slide');
-                tBtnProfile.classList.remove('active-dock-tab-glow'); tBtnSearch.classList.remove('active-dock-tab-glow'); tBtnSettings.classList.remove('active-dock-tab-glow');
-                activeOpenPanelType = null;
-            } else {
-                pProfile.classList.remove('active-panel-slide'); pSearch.classList.remove('active-panel-slide'); pSettings.classList.remove('active-panel-slide');
-                tBtnProfile.classList.remove('active-dock-tab-glow'); tBtnSearch.classList.remove('active-dock-tab-glow'); tBtnSettings.classList.remove('active-dock-tab-glow');
-                if (panelType === 'profile') { pProfile.classList.add('active-panel-slide'); tBtnProfile.classList.add('active-dock-tab-glow'); } 
-                else if (panelType === 'search') { pSearch.classList.add('active-panel-slide'); tBtnSearch.classList.add('active-dock-tab-glow'); } 
-                else if (panelType === 'settings') { pSettings.classList.add('active-panel-slide'); tBtnSettings.classList.add('active-dock-tab-glow'); }
-                activeOpenPanelType = panelType;
-            }
+            const pProfile = document.getElementById('slidingPanelProfile'); const pSearch = document.getElementById('slidingPanelSearch'); const pSettings = document.getElementById('slidingPanelSettings');
+            const tBtnProfile = document.getElementById('dock-tab-profile'); const tBtnSearch = document.getElementById('dock-tab-search'); const tBtnSettings = document.getElementById('dock-tab-settings');
+            if (activeOpenPanelType === panelType) { pProfile.classList.remove('active-panel-slide'); pSearch.classList.remove('active-panel-slide'); pSettings.classList.remove('active-panel-slide'); tBtnProfile.classList.remove('active-dock-tab-glow'); tBtnSearch.classList.remove('active-dock-tab-glow'); tBtnSettings.classList.remove('active-dock-tab-glow'); activeOpenPanelType = null; } 
+            else { pProfile.classList.remove('active-panel-slide'); pSearch.classList.remove('active-panel-slide'); pSettings.classList.remove('active-panel-slide'); tBtnProfile.classList.remove('active-dock-tab-glow'); tBtnSearch.classList.remove('active-dock-tab-glow'); tBtnSettings.classList.remove('active-dock-tab-glow'); if (panelType === 'profile') { pProfile.classList.add('active-panel-slide'); tBtnProfile.classList.add('active-dock-tab-glow'); } else if (panelType === 'search') { pSearch.classList.add('active-panel-slide'); tBtnSearch.classList.add('active-dock-tab-glow'); } else if (panelType === 'settings') { pSettings.classList.add('active-panel-slide'); tBtnSettings.classList.add('active-dock-tab-glow'); } activeOpenPanelType = panelType; }
         }
 
         let selectedActiveGameTarget = ""; 
         function openRoomManagerModal(gameId) {
             selectedActiveGameTarget = gameId;
-            document.getElementById('modalGameTitleLabel').innerText = gameId === 'g1' ? "MODULE: VAANGA KANDU PIDIKKALAAM" : "MODULE: TAKKUNU PAARU";
+            if(gameId === 'g1') document.getElementById('modalGameTitleLabel').innerText = "MODULE: VAANGA KANDU PIDIKKALAAM";
+            else if(gameId === 'g2') document.getElementById('modalGameTitleLabel').innerText = "MODULE: TAKKUNU PAARU";
+            else document.getElementById('modalGameTitleLabel').innerText = "MODULE: NAAN YAARUNU KANDU PUDI";
             document.getElementById('roomManagerOverlay').style.display = "flex";
         }
-        function closeRoomManagerModal() {
-            document.getElementById('roomManagerOverlay').style.display = "none";
-            document.getElementById('customRoomCodeInputField').value = "";
-            document.getElementById('adminCustomRoomCodeField').value = "";
-        }
+        function closeRoomManagerModal() { document.getElementById('roomManagerOverlay').style.display = "none"; }
 
         function triggerRoomCreationRoute() {
-            const adminCodeBox = document.getElementById('adminCustomRoomCodeField');
-            const adminCreatedCode = adminCodeBox.value.trim().toUpperCase();
-            if (!adminCreatedCode) return alert("ரூம் கோடை டைப் பண்ணுங்கடா மச்சா! 🛑");
+            const rCode = document.getElementById('adminCustomRoomCodeField').value.trim().toUpperCase(); if (!rCode) return alert("Type Room Code!");
             closeRoomManagerModal();
-            window.location.href = selectedActiveGameTarget === 'g1' ? `./games/vaanga-kandu-pidikkalaam/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${adminCreatedCode}&action=create` : `./games/takkunu-paaru/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${adminCreatedCode}&action=create`;
+            if (selectedActiveGameTarget === 'g1') window.location.href = `./games/vaanga-kandu-pidikkalaam/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=create`;
+            else if (selectedActiveGameTarget === 'g2') window.location.href = `./games/takkunu-paaru/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=create`;
+            else window.location.href = `./games/naan-yaarunu-kandu-pudi/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=create`;
         }
 
         function triggerRoomJoinRoute() {
-            const codeBox = document.getElementById('customRoomCodeInputField');
-            const targetCode = codeBox.value.trim().toUpperCase();
-            if (!targetCode) return alert("ரூம் கோடை டைப் பண்ணுடா மச்சா! 🛑");
+            const rCode = document.getElementById('customRoomCodeInputField').value.trim().toUpperCase(); if (!rCode) return alert("Type Room Code!");
             closeRoomManagerModal();
-            window.location.href = selectedActiveGameTarget === 'g1' ? `./games/vaanga-kandu-pidikkalaam/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${targetCode}&action=join` : `./games/takkunu-paaru/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${targetCode}&action=join`;
+            if (selectedActiveGameTarget === 'g1') window.location.href = `./games/vaanga-kandu-pidikkalaam/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=join`;
+            else if (selectedActiveGameTarget === 'g2') window.location.href = `./games/takkunu-paaru/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=join`;
+            else window.location.href = `./games/naan-yaarunu-kandu-pudi/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=join`;
         }
 
         function triggerSystemCoreEject() { localStorage.clear(); window.location.replace("./index.html"); }
-        function renderFriendsPad() {
-            let cache = localStorage.getItem('machaStoredFriendsList') || "[]";
-            let parsed = JSON.parse(cache); const targetPad = document.getElementById('friends-list-render-pad');
-            if (parsed.length === 0) { targetPad.innerHTML = `<div class="empty-log-text">No friends linked yet.</div>`; return; }
-            targetPad.innerHTML = parsed.map(f => `<div class="social-row-node"><div>🔷 <span>${f.name.toUpperCase()}</span><span class="node-uid-label">${f.uid}</span></div><span style="color:var(--tech-blue); font-size:0.68rem; font-weight:bold;">LINKED</span></div>`).join('');
-        }
-        function renderRecentPad() {
-            let cache = localStorage.getItem('machaStoredRecentPlayers') || "[]";
-            let parsed = JSON.parse(cache); const targetPad = document.getElementById('recent-players-render-pad');
-            if (parsed.length === 0) { targetPad.innerHTML = `<div class="empty-log-text">No match history logged. 👥</div>`; return; }
-            targetPad.innerHTML = parsed.map(p => `<div class="social-row-node"><div>👤 <span>${p.name.toUpperCase()}</span><span class="node-uid-label">${p.uid}</span></div><button onclick="quickAddFriendFromRecentAction('${p.name}', '${p.uid}');" class="action-icon-btn">LINK 🔗</button></div>`).join('');
-        }
-
-        function executeSearchAndLinkUidAction() {
-            const box = document.getElementById('friendUidInput'); const targetUidInput = box.value.trim().toUpperCase();
-            if (!targetUidInput) return alert("Type a valid UID macha!");
-            if (targetUidInput === userProfileUniqueIdKey) return alert("Unnoda sondha UID-aye nee add panna mudiyaadhu thala! 🤯");
-            let currentFriendsList = JSON.parse(localStorage.getItem('machaStoredFriendsList') || "[]");
-            if (currentFriendsList.some(f => f.uid === targetUidInput)) return alert("Intha player munnadiye linked-la thaan irukaanga! 🟢");
-            socket.emit('omnitrix_searchAndVerifyUserUid', targetUidInput); box.value = "";
-        }
-        socket.on('omnitrix_searchUidResultSuccess', (matchedUserNode) => {
-            let currentFriendsList = JSON.parse(localStorage.getItem('machaStoredFriendsList') || "[]"); currentFriendsList.push(matchedUserNode);
-            localStorage.setItem('machaStoredFriendsList', JSON.stringify(currentFriendsList)); alert(`💎 Linked: ${matchedUserNode.name.toUpperCase()}`); renderFriendsPad();
-        });
-        socket.on('omnitrix_searchUidResultFailure', (errorMsg) => { alert(errorMsg); });
-        renderFriendsPad(); renderRecentPad();
     </script>
 </body>
 </html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Naan Yaarunu Kandu Pudi - Premium Glass 🕵️‍♂️✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
+        
+        :root {
+            --body-bg: radial-gradient(circle at top left, #f8fafc 0%, #f1f5f9 40%, #e2e8f0 100%);
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --tech-blue: #0066ff;
+            --tech-blue-hover: #0052cc;
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        body { font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text-main); margin: 0; padding: 12px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: border-box; }
+
+        button.nav-back-hub-btn { background: transparent; color: var(--text-muted); border: 1px solid rgba(15, 23, 42, 0.1); padding: 6px 14px; border-radius: 6px; font-size: 0.75rem; margin-bottom: 12px; cursor: pointer; }
+
+        .game-mainframe-card { width: 100%; max-width: 550px; background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 20px; box-shadow: var(--card-shadow); backdrop-filter: blur(20px); text-align: center; }
+        h1.game-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin: 0 0 4px 0; }
+        .timer-countdown-banner { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; color: #ff3366; background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.12); padding: 5px 14px; border-radius: 8px; display: inline-block; margin-bottom: 8px; }
+        .role-badge-glow { display: inline-block; background: rgba(0, 102, 255, 0.04); color: var(--tech-blue); border: 1px solid rgba(0, 102, 255, 0.1); padding: 10px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin-bottom: 15px; width: 100%; font-size: 0.9rem; }
+
+        .auto-clues-grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+        .auto-clue-card-btn { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); padding: 12px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--text-main); cursor: pointer; transition: all 0.2s; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .auto-clue-card-btn:hover { border-color: var(--tech-blue); background: rgba(0,102,255,0.02); }
+
+        .answer-input-field { width: 100%; max-width: 100%; padding: 11px; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; text-align: center; font-family: inherit; font-size: 0.88rem; outline: none; }
+        button.action-tech-btn { background: var(--tech-blue); color: #ffffff; border: none; padding: 12px 20px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; width: 100%; margin-top: 6px; }
+
+        .questions-stream-box { background: #ffffff; border: 1px solid rgba(15,23,42,0.06); border-radius: 14px; padding: 12px; margin-top: 15px; text-align: left; max-height: 200px; overflow-y: auto; }
+        .qn-row-node { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid rgba(0,0,0,0.03); font-size: 0.82rem; }
+        .status-badge-matched { color: #00cc66; font-weight: bold; font-family: 'Space Grotesk'; }
+
+        .lobby-players-grid-wrapper { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+        .player-badge-node { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.04); padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+        .kick-action-trigger { background: rgba(255, 51, 102, 0.08); color: #ff3366; border: none; padding: 1px 4px; border-radius: 3px; font-size: 0.6rem; cursor: pointer; }
+
+        @media (max-width: 480px) {
+            .game-mainframe-card { padding: 15px 12px; }
+            h1.game-title { font-size: 1.25rem; }
+            .auto-clues-grid-layout { grid-template-columns: 140fr; gap: 8px; }
+            .auto-clue-card-btn { font-size: 0.75rem; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="window.location.replace('/hub.html');" class="nav-back-hub-btn">⬅ BACK TO LOBBY</button>
+
+    <div class="game-mainframe-card">
+        <h1 class="game-title">NAAN YAARUNU KANDU PUDI 🕵️‍♂️</h1>
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;" id="room-code-display-label">ROOM CODE: SECURING...</div>
+        <div id="gameTimerBanner" class="timer-countdown-banner" style="display:none;">⏱️ REMAINING TIME: 240s</div>
+        
+        <div id="role-badge-container-node" class="role-badge-glow">WAITING FOR ADMIN TO IGNITE GRID CONSOLE...</div>
+
+        <!-- 🤖 AUTOMATED PRESET QUESTIONS CARD CONTAINER GRID -->
+        <div id="automatedCluesBoxEngine" style="display:none;">
+            <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-align:left; text-transform:uppercase;">Option A: Auto Clue Cards Node ⚡</div>
+            <div id="autoCluesRenderGrid" class="auto-clues-grid-layout"></div>
+        </div>
+
+        <!-- ⌨️ CUSTOM INPUT QUESTION BLOCK -->
+        <div id="customQuestionInputBlock" style="display:none; margin: 10px 0; text-align:left;">
+            <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Option B: Custom Type Investigator Input ⌨️</div>
+            <input type="text" id="customClueInputField" class="answer-input-field" placeholder="Type custom investigation question string...">
+            <button onclick="submitInvestigatorClueAction();" class="action-tech-btn" style="background:#0f172a;">SUBMIT CUSTOM CLUE 🚀</button>
+        </div>
+
+        <!-- 🎯 FINAL SUBMIT GUESS PORT (FOR INVESTIGATORS ONLY) -->
+        <div id="finalGuessPlatformBlock" style="display:none; margin-top:15px; border-top:1px solid rgba(0,0,0,0.05); padding-top:12px;">
+            <input type="text" id="finalGuessInputField" class="answer-input-field" style="border-color:var(--tech-blue);" placeholder="CRACK THE SECRET WORD NAME HERE...">
+            <button onclick="executeFinalGuessRoute();" class="action-tech-btn">SUBMIT FINAL ABSOLUTE GUESS 🏁🏆</button>
+        </div>
+
+        <!-- 📋 LIVE ACTIVE QUESTIONS LOG STREAM -->
+        <div id="liveQuestionsLogHeader" style="display:none; font-size:0.75rem; font-weight:700; color:var(--text-main); text-align:left; margin-top:15px; text-transform:uppercase;">Live Investigation Datastream LOG</div>
+        <div id="questionsStreamViewport" class="questions-stream-box" style="display:none;"></div>
+
+        <button onclick="triggerAdminGameStartIgnition();" id="submitCanvasActionBtn" class="action-tech-btn" style="display:none;">IGNITE MATCH ROUND (ADMIN) 🚀</button>
+        <button onclick="triggerAdminPlayAgainAction();" id="adminPlayAgainBtn" class="action-tech-btn" style="display:none; background:#0f172a;">PLAY AGAIN (ADMIN) 🔄</button>
+
+        <h3 style="font-family:'Space Grotesk'; font-size:0.8rem; margin-top:15px; margin-bottom:6px;">LOBBY SECURITY MATRIX</h3>
+        <div id="lobbyPlayersDockGrid" class="lobby-players-grid-wrapper"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io(); const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('user') || "Macha_Player"; let targetRoomCodeKey = urlParams.get('room') || "DEFAULT";
+        let actionIntent = urlParams.get('action') || "join"; let isLobbyAdmin = false; let myCurrentRole = ""; let countdownTimerObject = null;
+
+        if (actionIntent === "create") { socket.emit('ny_createNewRoom', { roomCode: targetRoomCodeKey, username }); } 
+        else { socket.emit('ny_joinExistingRoom', { roomCode: targetRoomCodeKey, username }); }
+        document.getElementById('room-code-display-label').innerText = `LOBBY MATRIX ROOM CODE: ${targetRoomCodeKey}`;
+
+        socket.on('ny_roomError', (msg) => { alert(msg); window.location.replace('/hub.html'); });
+
+        socket.on('ny_roomData', ({ players, adminId }) => {
+            isLobbyAdmin = (socket.id === adminId);
+            const dock = document.getElementById('lobbyPlayersDockGrid');
+            
+            dock.innerHTML = players.map(p => {
+                const showKick = isLobbyAdmin && (p.id !== socket.id);
+                return `<div class="player-badge-node">
+                    <span>👤 ${p.name.toUpperCase()} ${p.id === adminId ? '⭐':''}</span>
+                    ${showKick ? `<button onclick="triggerKickExecutionG3('${p.id}')" class="kick-action-trigger">❌ KICK</button>` : ''}
+                </div>`;
+            }).join('');
+            
+            if (isLobbyAdmin && document.getElementById('role-badge-container-node').innerText.includes("WAITING")) {
+                document.getElementById('submitCanvasActionBtn').style.display = "block";
+            }
+        });
+
+        function triggerKickExecutionG3(pid) {
+            if(confirm("Kick player from Mayaavi console room?")) {
+                socket.emit('ny_kickPlayerCommand', { roomCode: targetRoomCodeKey, targetPlayerId: pid });
+            }
+        }
+
+        function triggerAdminGameStartIgnition() { document.getElementById('submitCanvasActionBtn').style.display = "none"; socket.emit('ny_startMatchTrigger', targetRoomCodeKey); }
+
+        socket.on('ny_assignedRoleEvent', ({ role, word, autoClues }) => {
+            myCurrentRole = role;
+            document.getElementById('role-badge-container-node').innerText = `YOUR ROLE: ${role.toUpperCase()} | TARGET VALUE: ${word}`;
+            document.getElementById('adminPlayAgainBtn').style.display = "none";
+            document.getElementById('liveQuestionsLogHeader').style.display = "block";
+            document.getElementById('questionsStreamViewport').style.display = "block";
+            document.getElementById('questionsStreamViewport').innerHTML = `<div style="font-size:0.75rem; color:var(--text-muted); font-style:italic; text-align:center;">No queries sifting in datastream array channels yet...</div>`;
+
+            // ⏱️ TIMER COUNTDOWN INITIALIZATION (240s)
+            clearInterval(countdownTimerObject); const timerBanner = document.getElementById('gameTimerBanner'); timerBanner.style.display = "inline-block";
+            let secondsRemaining = 240; timerBanner.innerText = `⏱️ TIME LEFT: ${secondsRemaining}s`;
+            countdownTimerObject = setInterval(() => { secondsRemaining--; timerBanner.innerText = `⏱️ TIME LEFT: ${secondsRemaining}s`; if(secondsRemaining<=0){ clearInterval(countdownTimerObject); } }, 1000);
+
+            if (role.includes("Secret Target")) {
+                document.getElementById('automatedCluesBoxEngine').style.display = "none";
+                document.getElementById('customQuestionInputBlock').style.display = "none";
+                document.getElementById('finalGuessPlatformBlock').style.display = "none";
+            } else {
+                // 🕵️‍♂️ Investigator Mode: Unlock full auto cards grid & manual type forms!
+                document.getElementById('automatedCluesBoxEngine').style.display = "block";
+                document.getElementById('customQuestionInputBlock').style.display = "block";
+                document.getElementById('finalGuessPlatformBlock').style.display = "block";
+                
+                const cluesGrid = document.getElementById('autoCluesRenderGrid');
+                cluesGrid.innerHTML = autoClues.map(cText => `<button onclick="submitAutoClueClickAction('${cText.replace(/'/g, "\\'")}')" class="auto-clue-card-btn">💬 ${cText}</button>`).join('');
+            }
+        });
+
+        function submitAutoClueClickAction(textStr) { socket.emit('ny_submitClueQuestion', { roomCode: targetRoomCodeKey, clueText: textStr }); }
+        function submitInvestigatorClueAction() { const box = document.getElementById('customClueInputField'); const val = box.value.trim(); if(!val) return; socket.emit('ny_submitClueQuestion', { roomCode: targetRoomCodeKey, clueText: val }); box.value = ""; }
+        function executeFinalGuessRoute() { const box = document.getElementById('finalGuessInputField'); const val = box.value.trim().toUpperCase(); if(!val) return; socket.emit('ny_submitFinalGuess', { roomCode: targetRoomCodeKey, guessedWord: val }); box.value = ""; }
+
+        socket.on('ny_wrongGuessNotification', (msg) => { alert(msg); });
+
+        // 📊 UNIFIED STREAM MAPPING UPDATE EVENTS FOR CARDS LOCKS
+        socket.on('ny_questionsLogUpdated', ({ log }) => {
+            const viewport = document.getElementById('questionsStreamViewport');
+            if(!log || log.length === 0) return;
+            
+            viewport.innerHTML = log.map(q => {
+                let statusBlock = "";
+                if (q.status === "MATCHED") { statusBlock = `<span class="status-badge-matched">MATCHED ✅</span>`; } 
+                else {
+                    statusBlock = myCurrentRole.includes("Secret Target") ? `<button onclick="triggerApprovalTick('${q.qnId}')" style="background:#00cc66; color:white; border:none; border-radius:4px; font-size:0.65rem; padding:3px 8px; font-family:'Space Grotesk'; font-weight:bold; cursor:pointer;">☑️ TICK</button>` : `<span style="color:var(--text-muted); font-size:0.7rem; font-weight:600;">PENDING</span>`;
+                }
+                return `<div class="qn-row-node">
+                    <div><span style="color:var(--tech-blue); font-weight:bold;">${q.senderName.toUpperCase()}:</span> <span>${q.text}</span></div>
+                    <div>${statusBlock}</div>
+                </div>`;
+            }).join('');
+        });
+
+        function triggerApprovalTick(qid) { socket.emit('ny_tickMatchApproval', { roomCode: targetRoomCodeKey, qnId: qid }); }
+
+        socket.on('ny_matchOverFinished', ({ winner, secretWord, players }) => {
+            clearInterval(countdownTimerObject); document.getElementById('gameTimerBanner').style.display = "none";
+            document.getElementById('role-badge-container-node').innerText = `MATCH OVER: INVESTIGATORS CRACKED THE MATRIX! 🏆`;
+            ny_renderFinalStandings(winner, secretWord, players);
+        });
+
+        socket.on('ny_matchOverExpired', ({ winner, secretWord, players }) => {
+            clearInterval(countdownTimerObject); document.getElementById('gameTimerBanner').style.display = "none";
+            document.getElementById('role-badge-container-node').innerText = `TIMEOUT EXPIRATION: TARGET OUTRUN THE DETECTION! 👑`;
+            ny_renderFinalStandings(winner, secretWord, players);
+        });
+
+        function ny_renderFinalStandings(winner, secretWord, players) {
+            document.getElementById('automatedCluesBoxEngine').style.display = "none";
+            document.getElementById('customQuestionInputBlock').style.display = "none";
+            document.getElementById('finalGuessPlatformBlock').style.display = "none";
+            
+            const viewport = document.getElementById('questionsStreamViewport');
+            viewport.innerHTML = `
+                <div style="background:#ffffff; padding:15px; border-radius:12px; text-align:left;">
+                    <h3 style="margin-top:0; font-family:'Space Grotesk'; color:var(--tech-blue);">WINNER: ${winner.toUpperCase()} 🎉</h3>
+                    <p style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">The Hidden Secret Word was: <span style="color:#ff3366; font-weight:800;">${secretWord.toUpperCase()}</span></p>
+                    <hr style="border-color:rgba(0,0,0,0.03); margin:10px 0;">
+                    <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:5px;">LOBBY LEADERBOARD ARRAY</div>
+                    ${players.map(p => `<div style="display:flex; justify-content:space-between; font-size:0.78rem; padding:4px 0;"><span style="font-weight:500;">👤 ${p.name.toUpperCase()}</span><span style="font-weight:700; color:var(--tech-blue);">${p.currentWins || 0} WINS</span></div>`).join('')}
+                </div>
+            `;
+            if(isLobbyAdmin) document.getElementById('adminPlayAgainBtn').style.display = "block";
+        }
+
+        function triggerAdminPlayAgainAction() { document.getElementById('adminPlayAgainBtn').style.display = "none"; socket.emit('ny_playAgainAction', targetRoomCodeKey); }
+    </script>
+</body>
+</html>

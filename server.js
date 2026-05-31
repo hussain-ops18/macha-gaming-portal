@@ -46,6 +46,7 @@ const connectWordsData = JSON.parse(fs.readFileSync('public/games/takkunu-paaru/
 
 let rooms = {}; 
 let takkunuRooms = {}; 
+let nyRooms = {}; 
 
 // ================= AUTHENTICATION APIS =================
 app.post('/api/signup', async (req, res) => {
@@ -87,55 +88,94 @@ function executeGameLogicEngine(roomCode) {
     const room = rooms[roomCode];
     if (!room || !room.players || room.players.length === 0) return;
     
-    room.gameStarted = true; 
-    room.drawings = {}; 
-    room.votes = {};
-
+    room.gameStarted = true; room.drawings = {}; room.votes = {};
     if (!room.usedWordsHistoryList) room.usedWordsHistoryList = [];
 
     const thingsCategoryPackageNode = wordsData.categories[0]; 
     let availableFreshWordsPool = thingsCategoryPackageNode.items.filter(word => !room.usedWordsHistoryList.includes(word));
     
-    if (availableFreshWordsPool.length < 2) {
-        room.usedWordsHistoryList = [];
-        availableFreshWordsPool = [...thingsCategoryPackageNode.items];
-    }
+    if (availableFreshWordsPool.length < 2) { room.usedWordsHistoryList = []; availableFreshWordsPool = [...thingsCategoryPackageNode.items]; }
 
     let fullyShuffledWordTokens = shuffleArray([...availableFreshWordsPool]);
     const ultimateTeamTargetMainWord = fullyShuffledWordTokens[0];
     const ultimateSpyContextDecoyWord = fullyShuffledWordTokens[1];
 
-    room.usedWordsHistoryList.push(ultimateTeamTargetMainWord);
-    room.usedWordsHistoryList.push(ultimateSpyContextDecoyWord);
+    room.usedWordsHistoryList.push(ultimateTeamTargetMainWord); room.usedWordsHistoryList.push(ultimateSpyContextDecoyWord);
 
     let masterPoolOfPlayers = room.players.filter(p => p.isActive !== false);
     let randomizedPlayersArrayMatrix = shuffleArray(masterPoolOfPlayers);
     const totalLobbySizeCount = randomizedPlayersArrayMatrix.length;
 
-    let assignedDetectivesCount = 2;
-    if (totalLobbySizeCount <= 4) assignedDetectivesCount = 1; 
+    let assignedDetectivesCount = 2; if (totalLobbySizeCount <= 4) assignedDetectivesCount = 1; 
 
     const globalDetectivesIdsArray = [];
-    for (let d = 0; d < assignedDetectivesCount; d++) {
-        if(randomizedPlayersArrayMatrix[d]) globalDetectivesIdsArray.push(randomizedPlayersArrayMatrix[d].id);
-    }
+    for (let d = 0; d < assignedDetectivesCount; d++) { if(randomizedPlayersArrayMatrix[d]) globalDetectivesIdsArray.push(randomizedPlayersArrayMatrix[d].id); }
     
     const spyTargetObject = randomizedPlayersArrayMatrix[assignedDetectivesCount] || randomizedPlayersArrayMatrix[0];
     const globalSpyImpostorPlayerId = spyTargetObject.id;
 
     room.players.forEach((player) => {
-        if (globalDetectivesIdsArray.includes(player.id)) {
-            player.role = "Detective 🔍";
-            player.word = "வார்த்தைகள் மறைக்கப்பட்டுள்ளது. வரைபட பலகையை கவனித்து துப்பு துலக்குங்கள்! 🧠";
-        } else if (player.id === globalSpyImpostorPlayerId) {
-            player.role = "Spy 🕵️‍♂️";
-            player.word = ultimateSpyContextDecoyWord; 
-        } else {
-            player.role = "Team Member 🎨";
-            player.word = ultimateTeamTargetMainWord; 
-        }
+        if (globalDetectivesIdsArray.includes(player.id)) { player.role = "Detective 🔍"; player.word = "வார்த்தைகள் மறைக்கப்பட்டுள்ளது. வரைபட பலகையை கவனித்து துப்பு துலக்குங்கள்! 🧠"; } 
+        else if (player.id === globalSpyImpostorPlayerId) { player.role = "Spy 🕵️‍♂️"; player.word = ultimateSpyContextDecoyWord; } 
+        else { player.role = "Team Member 🎨"; player.word = ultimateTeamTargetMainWord; }
         io.to(player.id).emit('assignRole', { role: player.role, word: player.word });
     });
+}
+
+// --- CORE NATIVE TAMIL OBFUSCATION ENGINE FOR GAME 3 (NAAN YAARUNU KANDU PUDI) ---
+function ny_runEngineInit(roomCode) {
+    const room = nyRooms[roomCode]; if (!room) return;
+    room.gameStarted = true; room.questionsLog = []; room.revealedWinner = null;
+    if(room.gameTimeout) clearTimeout(room.gameTimeout);
+    if (!room.usedSecretWordsHistory) room.usedSecretWordsHistory = [];
+
+    // ⚡ ANTI-REPEAT WORD MATRIX POOL WITH INDIRECT METAPHOR CLUES
+    const secretNyBank = [
+        { answer: "VIRAT KOHLI", autoClues: ["இது உயிருள்ள ஒரு மனிதரா? 👤", "இவரை மைதானத்துல எல்லாரும் பார்ப்பாங்களா? 🏟️", "இவருக்கு ரத்தமும் சதையும் இருக்கா?", "இவர் எல்லாரோட மொபைல் டிவிலயும் வருவாரா? 📺"] },
+        { answer: "ROYAL ENFIELD", autoClues: ["இதுக்கு உயிர் இருக்கா? ❌", "இது ரோட்ல வேகமா ஓடுமா? 🛣️", "இதுல பெட்ரோல் ஊத்துனா தான் வேலை செய்யுமா?", "இது சத்தம் போட்டுக்கிட்டே போகுமா? 🏍️"] },
+        { answer: "CHESS", autoClues: ["இது ஒரு வெல்வெட் அல்லது மரப்பலகையா? 🪵", "இதுக்குள்ள கட்டம் கட்டமா கோடு இருக்குமா?", "இதுல சண்டை போடுறதுக்கு சிப்பாய்ங்க இருப்பாங்களா? ♟️", "இதை வீட்டுக்குள்ள உக்காந்து மட்டும் தான் ஆட முடியுமா? 🧠"] },
+        { answer: "FREE FIRE", autoClues: ["இது கண்ணுக்குத் தெரியாத ஒரு டிஜிட்டல் உலகமா? 🌐", "இதுக்குள்ள கேரக்டர்ஸ் எல்லாரும் சுட்டுப்பாங்களா? 🔫", "இதை நெட் ஆன் பண்ணி தான் விளையாட முடியுமா?", "இது உன்னோட மொபைல் ஸ்க்ரீன்க்குள்ள மட்டும் தான் இருக்குமா? 🕹️"] },
+        { answer: "நாற்காலி", autoClues: ["இதுக்கு நாலு கால் இருக்குமா? 🪑", "ஆனா இதால தானா நடந்து போக முடியுமா? ❌", "இது மேல மனுஷங்க உட்காருவாங்களா?", "இது மரம் அல்லது பிளாஸ்டிக்ல செஞ்சதா? 🪵"] },
+        { answer: "கைபேசி", autoClues: ["இது எப்பவும் மனுஷங்களோட கைகளிலேயே இருக்குமா? 📱", "இதுக்கு சார்ஜ் தீர்ந்து போனா ஆஃப் ஆகிடுமா?", "இதுல பேசுனா உலகம் ஃபுல்லா கேக்குமா?", "இதுக்குள்ள இன்ஸ்டாகிராம், வாட்ஸ்அப் ஓடுமா? 🌐"] },
+        { answer: "சூரியன்", autoClues: ["இது வானத்துல இருக்குற ஒரு நெருப்பு பந்தா? ☀️", "இது பகல்ல மட்டும் தான் கண்ணுக்குத் தெரியுமா?", "இது வெளிச்சமும் பயங்கர ஹீட்டும் தருமா?", "இதை தொட்டா கருகி சாம்பல் ஆகிடுவோமா? 🔥"] },
+        { answer: "பிரியாணி", autoClues: ["இதை பார்த்தாலே நாக்குல எச்சில் ஊறுமா? 🍲", "இதுல சிக்கன் அல்லது மட்டன் பீஸ் இருக்குமா?", "இது சமைக்கும்போது பக்கத்து தெரு வரைக்கும் வாசம் அடிக்குமா?", "இதை லெக் பீஸோட சேர்த்து லபக்னு சாப்பிடுவோமா? 🍗"] }
+    ];
+
+    // Filter out already used words to prevent repetitions
+    let freshAvailableWords = secretNyBank.filter(item => !room.usedSecretWordsHistory.includes(item.answer));
+    if (freshAvailableWords.length === 0) {
+        room.usedSecretWordsHistory = []; // Reset history if all words have been exhausted
+        freshAvailableWords = [...secretNyBank];
+    }
+
+    const selectedTargetItem = freshAvailableWords[Math.floor(Math.random() * freshAvailableWords.length)];
+    room.secretWord = selectedTargetItem.answer;
+    room.defaultAutoClues = selectedTargetItem.autoClues;
+    room.usedSecretWordsHistory.push(room.secretWord); // Lock word in history logs
+
+    let activePack = room.players.filter(p => p.isActive !== false);
+    let shuffledPack = shuffleArray(activePack);
+    const targetSecretPlayerId = shuffledPack[0].id;
+
+    room.players.forEach(p => {
+        if(p.id === targetSecretPlayerId) { p.role = "Secret Target 👑"; p.word = room.secretWord; } 
+        else { p.role = "Investigator 🕵️‍♂️"; p.word = "FIND THE SECRET TARGET NAME!"; }
+        io.to(p.id).emit('ny_assignedRoleEvent', { role: p.role, word: p.word, autoClues: room.defaultAutoClues });
+    });
+
+    room.gameTimeout = setTimeout(() => {
+        if (!room.revealedWinner) {
+            const secretPlayerNode = room.players.find(p => p.role.includes("Secret Target"));
+            room.revealedWinner = secretPlayerNode ? secretPlayerNode.name : "Secret Target";
+            room.players.forEach(p => {
+                const dbUser = localUserDatabase[p.name.toLowerCase().trim()];
+                if(dbUser && p.role.includes("Secret Target")) dbUser.matchWins += 1;
+                p.currentWins = dbUser ? dbUser.matchWins : 0;
+            });
+            commitActiveMemoryChangesToDiskStorage();
+            io.to(roomCode).emit('ny_matchOverExpired', { winner: room.revealedWinner, secretWord: room.secretWord, players: room.players });
+        }
+    }, 240000);
 }
 
 // ================= MULTIPLAYER SOCKET NETWORK LOGIC MATRIX =================
@@ -144,8 +184,7 @@ io.on('connection', (socket) => {
     socket.on('omnitrix_searchAndVerifyUserUid', (requestedUidKey) => {
         if (!requestedUidKey) return;
         const cleanTargetUid = requestedUidKey.toString().trim().toUpperCase();
-        let foundRealUserMatch = null;
-        const dbUserKeysCollection = Object.keys(localUserDatabase);
+        let foundRealUserMatch = null; const dbUserKeysCollection = Object.keys(localUserDatabase);
         for (let i = 0; i < dbUserKeysCollection.length; i++) {
             const structuralProfileRecordNode = localUserDatabase[dbUserKeysCollection[i]];
             if (structuralProfileRecordNode && structuralProfileRecordNode.userUID) {
@@ -154,209 +193,123 @@ io.on('connection', (socket) => {
             }
         }
         if (foundRealUserMatch && foundRealUserMatch.name) { socket.emit('omnitrix_searchUidResultSuccess', foundRealUserMatch); } 
-        else { socket.emit('omnitrix_searchUidResultFailure', `Apdi oru real player validation tag code (${cleanTargetUid}) database collections layout-le illai macha! 🔍❌`); }
+        else { socket.emit('omnitrix_searchUidResultFailure', `UID Key இல்லவே இல்லை மச்சா! 🔍❌`); }
     });
 
-    // --- GAME 1 HIGH RESILIENCE PORTS ---
+    // --- GAME 1 PORTS ---
     socket.on('createNewRoomAction', ({ roomCode, username }) => {
-        if (rooms && rooms[roomCode] && rooms[roomCode].players && rooms[roomCode].players.length > 0) {
-            return socket.emit('roomAccessError', `டேய் மச்சா, இந்த ரூம் கோடு [${roomCode}] ஏற்கனவே ஆன்லைன்ல லைவா ஓடிக்கிட்டு இருக்குடா! வேற கஸ்டம் நம்பர் போடு! ❌`);
-        }
-        
+        if (rooms && rooms[roomCode] && rooms[roomCode].players && rooms[roomCode].players.length > 0) { return socket.emit('roomAccessError', `ரூம் ஏற்கனவே ஆன்லைன்ல லைவா ஓடிக்கிட்டு இருக்குடா! ❌`); }
         rooms[roomCode] = { players: [], gameStarted: false, adminId: socket.id, drawings: {}, votes: {} };
         rooms[roomCode].players.push({ id: socket.id, name: username, role: '', word: '', currentWins: 0, isActive: true });
-        socket.join(roomCode); 
-        socket.emit('roomAccessSuccess');
+        socket.join(roomCode); socket.emit('roomAccessSuccess');
         io.to(roomCode).emit('roomData', { players: rooms[roomCode].players, adminId: rooms[roomCode].adminId });
-        console.log(`🚀 Fresh Custom Room Created: [${roomCode}] by Admin: [${username}]`);
     });
-
     socket.on('joinExistingRoomAction', ({ roomCode, username }) => {
-        const room = rooms[roomCode]; 
-        if (!room) return socket.emit('roomAccessError', `Macha, intha code-la (${roomCode}) ippo active-ah endha room-me illai! 🛑`);
-        
+        const room = rooms[roomCode]; if (!room) return socket.emit('roomAccessError', `Active room edhuvum illai! 🛑`);
         room.players = room.players.filter(p => p.name.toLowerCase() !== username.toLowerCase() || p.isActive === true);
         room.players.push({ id: socket.id, name: username, role: '', word: '', currentWins: 0, isActive: true });
-        socket.join(roomCode); 
-        socket.emit('roomAccessSuccess');
+        socket.join(roomCode); socket.emit('roomAccessSuccess');
         io.to(roomCode).emit('roomData', { players: room.players, adminId: room.adminId });
     });
+    socket.on('startGame', (roomCode) => { const room = rooms[roomCode]; if (!room) return; executeGameLogicEngine(roomCode); });
+    socket.on('triggerPlayAgainAction', (roomCode) => { const room = rooms[roomCode]; if (!room) return; room.gameStarted = false; room.drawings = {}; room.votes = {}; io.to(roomCode).emit('reMatchInitiatedByAdmin'); executeGameLogicEngine(roomCode); });
+    socket.on('g1_kickPlayerCommand', ({ roomCode, targetPlayerId }) => { const room = rooms[roomCode]; if (!room || room.adminId !== socket.id) return; io.to(targetPlayerId).emit('roomAccessError', "அட்மின் உன்னை இந்த ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪"); const kickedSocket = io.sockets.sockets.get(targetPlayerId); if (kickedSocket) kickedSocket.leave(roomCode); room.players = room.players.filter(p => p.id !== targetPlayerId); io.to(roomCode).emit('roomData', { players: room.players, adminId: room.adminId }); });
+    socket.on('submitDrawing', ({ roomCode, drawingData }) => { const room = rooms[roomCode]; if (!room) return; const player = room.players.find(p => p.id === socket.id); if (player) room.drawings[player.id] = { name: player.name, data: drawingData, role: player.role }; const requiredDrawersLobbyLimit = room.players.filter(p => (p.role.includes("Team Member") || p.role.includes("Spy")) && p.isActive !== false).length; if (Object.keys(room.drawings).length >= requiredDrawersLobbyLimit) { io.to(roomCode).emit('startVotingPhase', { drawings: room.drawings }); } });
+    socket.on('castVote', ({ roomCode, targetPlayerId }) => { const room = rooms[roomCode]; if (!room) return; if (!targetPlayerId || targetPlayerId === "null" || targetPlayerId === undefined) return; room.votes[socket.id] = targetPlayerId; const detectivesActiveVotersCount = room.players.filter(p => p.role.includes("Detective") && p.isActive !== false).length; if (Object.keys(room.votes).length >= detectivesActiveVotersCount) { const spyObjectTargetProfileNode = room.players.find(p => p.role.includes("Spy")); let isSpyIdentifiedAndBlocked = true; const detectiveVotesValuesCollection = Object.values(room.votes); for (let v = 0; v < detectiveVotesValuesCollection.length; v++) { if (spyObjectTargetProfileNode && detectiveVotesValuesCollection[v] !== spyObjectTargetProfileNode.id) { isSpyIdentifiedAndBlocked = false; break; } } let finalMatchVerdictText = isSpyIdentifiedAndBlocked ? "Detectives Guess is Correct! Team Wins! 🏆🎉" : "Spy Escaped Detection Securely! The Spy Wins Solo! 🕵️‍♂️🔥"; let winningGroupIdentifier = isSpyIdentifiedAndBlocked ? "Team_Group" : "Spy_Solo"; room.players.forEach(p => { const searchStringKey = p.name.toString().trim().toLowerCase(); const dbUser = localUserDatabase[searchStringKey]; if (dbUser) { if (winningGroupIdentifier === "Team_Group" && !p.role.includes("Spy")) { dbUser.matchWins = (dbUser.matchWins || 0) + 1; } else if (winningGroupIdentifier === "Spy_Solo" && p.role.includes("Spy")) { dbUser.matchWins = (dbUser.matchWins || 0) + 1; } p.currentWins = dbUser.matchWins; } else { p.currentWins = 0; } }); commitActiveMemoryChangesToDiskStorage(); io.to(roomCode).emit('gameOver', { result: finalMatchVerdictText, spyName: spyObjectTargetProfileNode ? spyObjectTargetProfileNode.name : "Unknown", scores: room.players.map(p => ({ name: p.name, totalWins: p.currentWins || 0 })), adminId: room.adminId }); } });
 
-    socket.on('startGame', (roomCode) => {
-        const room = rooms[roomCode]; 
-        if (!room) return;
-        executeGameLogicEngine(roomCode);
-    });
-
-    // 🔄 STATE FREEZE FIXED PIPELINE (GAME 1)
-    socket.on('triggerPlayAgainAction', (roomCode) => {
-        const room = rooms[roomCode]; if (!room) return;
-        room.gameStarted = false; 
-        room.drawings = {}; // 🧼 CRITICAL FIX: Explicitly flush old remnants to unlock client UI stacks!
-        room.votes = {};
-        io.to(roomCode).emit('reMatchInitiatedByAdmin');
-        executeGameLogicEngine(roomCode);
-    });
-
-    // 🔥 ADMIN KICK COMMAND MATRIX (GAME 1)
-    socket.on('g1_kickPlayerCommand', ({ roomCode, targetPlayerId }) => {
-        const room = rooms[roomCode];
-        if (!room || room.adminId !== socket.id) return; // Only true verified admin can execute!
-        
-        io.to(targetPlayerId).emit('roomAccessError', "டேய் மச்சா! அட்மின் உன்னை இந்த ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪");
-        const kickedSocket = io.sockets.sockets.get(targetPlayerId);
-        if (kickedSocket) kickedSocket.leave(roomCode);
-        
-        room.players = room.players.filter(p => p.id !== targetPlayerId);
-        io.to(roomCode).emit('roomData', { players: room.players, adminId: room.adminId });
-    });
-
-    socket.on('submitDrawing', ({ roomCode, drawingData }) => {
-        const room = rooms[roomCode]; if (!room) return;
-        const player = room.players.find(p => p.id === socket.id);
-        if (player) room.drawings[player.id] = { name: player.name, data: drawingData, role: player.role };
-        
-        const requiredDrawersLobbyLimit = room.players.filter(p => (p.role.includes("Team Member") || p.role.includes("Spy")) && p.isActive !== false).length;
-        if (Object.keys(room.drawings).length >= requiredDrawersLobbyLimit) {
-            io.to(roomCode).emit('startVotingPhase', { drawings: room.drawings });
-        }
-    });
-
-    socket.on('castVote', ({ roomCode, targetPlayerId }) => {
-        const room = rooms[roomCode]; if (!room) return;
-        if (!targetPlayerId || targetPlayerId === "null" || targetPlayerId === undefined) return; 
-        
-        room.votes[socket.id] = targetPlayerId;
-        const detectivesActiveVotersCount = room.players.filter(p => p.role.includes("Detective") && p.isActive !== false).length;
-        
-        if (Object.keys(room.votes).length >= detectivesActiveVotersCount) {
-            const spyObjectTargetProfileNode = room.players.find(p => p.role.includes("Spy"));
-            let isSpyIdentifiedAndBlocked = true;
-
-            const detectiveVotesValuesCollection = Object.values(room.votes);
-            for (let v = 0; v < detectiveVotesValuesCollection.length; v++) {
-                if (spyObjectTargetProfileNode && detectiveVotesValuesCollection[v] !== spyObjectTargetProfileNode.id) {
-                    isSpyIdentifiedAndBlocked = false;
-                    break;
-                }
-            }
-
-            let finalMatchVerdictText = isSpyIdentifiedAndBlocked ? "Detectives Guess is Correct! Team Wins! 🏆🎉" : "Spy Escaped Detection Securely! The Spy Wins Solo! 🕵️‍♂️🔥";
-            let winningGroupIdentifier = isSpyIdentifiedAndBlocked ? "Team_Group" : "Spy_Solo";
-
-            room.players.forEach(p => {
-                const searchStringKey = p.name.toString().trim().toLowerCase();
-                const dbUser = localUserDatabase[searchStringKey];
-                if (dbUser) {
-                    if (winningGroupIdentifier === "Team_Group" && !p.role.includes("Spy")) {
-                        dbUser.matchWins = (dbUser.matchWins || 0) + 1;
-                    } else if (winningGroupIdentifier === "Spy_Solo" && p.role.includes("Spy")) {
-                        dbUser.matchWins = (dbUser.matchWins || 0) + 1;
-                    }
-                    p.currentWins = dbUser.matchWins;
-                } else {
-                    p.currentWins = 0;
-                }
-            });
-            
-            commitActiveMemoryChangesToDiskStorage();
-            io.to(roomCode).emit('gameOver', { result: finalMatchVerdictText, spyName: spyObjectTargetProfileNode ? spyObjectTargetProfileNode.name : "Unknown", scores: room.players.map(p => ({ name: p.name, totalWins: p.currentWins || 0 })), adminId: room.adminId });
-        }
-    });
-
-    // --- GAME 2 RESILIENT LOGIC PORTS ---
+    // --- GAME 2 PORTS ---
     socket.on('tp_createNewRoom', ({ roomCode, username }) => {
-        if (takkunuRooms && takkunuRooms[roomCode] && takkunuRooms[roomCode].players && takkunuRooms[roomCode].players.length > 0) {
-            return socket.emit('tp_roomError', `டேய் மச்சா, இந்த பஸ்ஸர் ரூம் கோடு [${roomCode}] ஏற்கனவே ஆன்லைன்ல லைவா ஓடுதுடா! வேற நம்பர் போடு! ❌`);
-        }
-        
+        if (takkunuRooms && takkunuRooms[roomCode] && takkunuRooms[roomCode].players && takkunuRooms[roomCode].players.length > 0) { return socket.emit('tp_roomError', `பஸ்ஸர் ரூம் கோடு ஏற்கனவே ஆன்லைன்ல லைவா ஓடுதுடா! ❌`); }
         let pureFreshPool = [...connectWordsData.categories].sort(() => 0.5 - Math.random());
         takkunuRooms[roomCode] = { players: [], currentRound: 0, maxRounds: 10, adminId: socket.id, buzzerLockedBy: null, currentWordPair: null, wordsPool: pureFreshPool.slice(0, 10), roundTimeout: null };
         takkunuRooms[roomCode].players.push({ id: socket.id, name: username, score: 0, isActive: true });
-        socket.join(roomCode); 
-        socket.emit('tp_roomSuccess');
+        socket.join(roomCode); socket.emit('tp_roomSuccess');
         io.to(roomCode).emit('tp_roomData', { players: takkunuRooms[roomCode].players, adminId: takkunuRooms[roomCode].adminId });
-        console.log(`🚀 Custom Game-2 Room Created: [${roomCode}] by Admin: [${username}]`);
     });
-
     socket.on('tp_joinExistingRoom', ({ roomCode, username }) => {
-        const room = takkunuRooms[roomCode]; 
-        if (!room) return socket.emit('tp_roomError', `Macha, intha code-la (${roomCode}) ippo active buzzer room edhuvum illai! 🛑`);
-        
+        const room = takkunuRooms[roomCode]; if (!room) return socket.emit('tp_roomError', `Active buzzer room edhuvum illai! 🛑`);
         room.players = room.players.filter(p => p.name.toLowerCase() !== username.toLowerCase() || p.isActive === true);
         room.players.push({ id: socket.id, name: username, score: 0, isActive: true });
-        socket.join(roomCode); 
-        socket.emit('tp_roomSuccess');
+        socket.join(roomCode); socket.emit('tp_roomSuccess');
         io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId });
     });
-
-    // 🔥 ADMIN KICK COMMAND MATRIX (GAME 2)
-    socket.on('tp_kickPlayerCommand', ({ roomCode, targetPlayerId }) => {
-        const room = takkunuRooms[roomCode];
-        if (!room || room.adminId !== socket.id) return;
-        
-        io.to(targetPlayerId).emit('tp_roomError', "டேய் மச்சா! அட்மின் உன்னை இந்த பஸ்ஸர் ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪");
-        const kickedSocket = io.sockets.sockets.get(targetPlayerId);
-        if (kickedSocket) kickedSocket.leave(roomCode);
-        
-        room.players = room.players.filter(p => p.id !== targetPlayerId);
-        io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId });
-    });
-
-    function tp_startNextRoundEngine(roomCode) {
-        const room = takkunuRooms[roomCode]; if (!room) return;
-        room.buzzerLockedBy = null; room.currentRound += 1; if (room.roundTimeout) clearTimeout(room.roundTimeout);
-        if (room.currentRound > room.maxRounds) { io.to(roomCode).emit('tp_gameFinished', { leaderboard: room.players.filter(p => p.isActive !== false).sort((a,b) => b.score - a.score) }); return; }
-        room.currentWordPair = room.wordsPool[room.currentRound - 1];
-        io.to(roomCode).emit('tp_nextRoundStarted', { round: room.currentRound, clues: room.currentWordPair.clues, type: room.currentWordPair.type });
-        room.roundTimeout = setTimeout(() => { if (!room.buzzerLockedBy) { io.to(roomCode).emit('tp_roundTimeoutExpired', { actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(roomCode); }, 4000); } }, 15000); 
-    }
+    socket.on('tp_kickPlayerCommand', ({ roomCode, targetPlayerId }) => { const room = takkunuRooms[roomCode]; if (!room || room.adminId !== socket.id) return; io.to(targetPlayerId).emit('tp_roomError', "அட்மின் உன்னை இந்த பஸ்ஸர் ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪"); const kickedSocket = io.sockets.sockets.get(targetPlayerId); if (kickedSocket) kickedSocket.leave(roomCode); room.players = room.players.filter(p => p.id !== targetPlayerId); io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); });
+    function tp_startNextRoundEngine(roomCode) { const room = takkunuRooms[roomCode]; if (!room) return; room.buzzerLockedBy = null; room.currentRound += 1; if (room.roundTimeout) clearTimeout(room.roundTimeout); if (room.currentRound > room.maxRounds) { io.to(roomCode).emit('tp_gameFinished', { leaderboard: room.players.filter(p => p.isActive !== false).sort((a,b) => b.score - a.score) }); return; } room.currentWordPair = room.wordsPool[room.currentRound - 1]; io.to(roomCode).emit('tp_nextRoundStarted', { round: room.currentRound, clues: room.currentWordPair.clues, type: room.currentWordPair.type }); room.roundTimeout = setTimeout(() => { if (!room.buzzerLockedBy) { io.to(roomCode).emit('tp_roundTimeoutExpired', { actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(roomCode); }, 4000); } }, 15000); }
     socket.on('tp_startMatchTrigger', (roomCode) => { const room = takkunuRooms[roomCode]; if (!room) return; tp_startNextRoundEngine(roomCode); });
     socket.on('tp_buzzerPressed', (roomCode) => { const room = takkunuRooms[roomCode]; if (!room || room.buzzerLockedBy) return; if (room.roundTimeout) clearTimeout(room.roundTimeout); const player = room.players.find(p => p.id === socket.id); if (!player) return; room.buzzerLockedBy = socket.id; io.to(roomCode).emit('tp_buzzerLockedEvent', { winnerId: socket.id, winnerName: player.name }); });
     socket.on('tp_submitAnswer', ({ roomCode, submittedAnswer }) => { const room = takkunuRooms[roomCode]; if (!room || room.buzzerLockedBy !== socket.id) return; const player = room.players.find(p => p.id === socket.id); if (!player) return; let isCorrect = (submittedAnswer.toString().trim().toLowerCase() === room.currentWordPair.answer.toString().trim().toLowerCase()); if (isCorrect) player.score += 1; else player.score -= 1; io.to(roomCode).emit('tp_roundOutcome', { playerName: player.name, isCorrect, actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(roomCode); }, 4000); });
-    
-    // 🔄 STATE FREEZE FIXED PIPELINE (GAME 2)
-    socket.on('tp_playAgainAction', (roomCode) => { 
-        const room = takkunuRooms[roomCode]; if (!room) return;
-        if (room.roundTimeout) clearTimeout(room.roundTimeout); // 🧼 Clean static hooks
-        room.currentRound = 0; 
-        room.buzzerLockedBy = null;
-        let pureFreshPool = [...connectWordsData.categories].sort(() => 0.5 - Math.random()); 
-        room.wordsPool = pureFreshPool.slice(0, 10); 
-        room.players.forEach(p => p.score = 0); 
-        io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); 
-        tp_startNextRoundEngine(roomCode); 
+    socket.on('tp_playAgainAction', (roomCode) => { const room = takkunuRooms[roomCode]; if (!room) return; if (room.roundTimeout) clearTimeout(room.roundTimeout); room.currentRound = 0; room.buzzerLockedBy = null; let pureFreshPool = [...connectWordsData.categories].sort(() => 0.5 - Math.random()); room.wordsPool = pureFreshPool.slice(0, 10); room.players.forEach(p => p.score = 0); io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); tp_startNextRoundEngine(roomCode); });
+
+    // ================= GAME 3 SOCKET PORTS (NAAN YAARUNU KANDU PUDI) =================
+    socket.on('ny_createNewRoom', ({ roomCode, username }) => {
+        if (nyRooms && nyRooms[roomCode] && nyRooms[roomCode].players && nyRooms[roomCode].players.length > 0) { return socket.emit('ny_roomError', `மாயாவி ரூம் ஏற்கனவே ஆன்லைன்ல லைவா ஓடுதுடா மச்சா! ❌`); }
+        nyRooms[roomCode] = { players: [], gameStarted: false, adminId: socket.id, secretWord: '', defaultAutoClues: [], questionsLog: [], revealedWinner: null, gameTimeout: null, usedSecretWordsHistory: [] };
+        nyRooms[roomCode].players.push({ id: socket.id, name: username, scoreWins: 0, isActive: true });
+        socket.join(roomCode); socket.emit('ny_roomSuccess');
+        io.to(roomCode).emit('ny_roomData', { players: nyRooms[roomCode].players, adminId: nyRooms[roomCode].adminId });
     });
 
+    socket.on('ny_joinExistingRoom', ({ roomCode, username }) => {
+        const room = nyRooms[roomCode]; if (!room) return socket.emit('ny_roomError', `இந்த கோடுல மாயாவி ரூம் எதுவும் இப்போதைக்கு இல்லை மச்சா! 🛑`);
+        room.players = room.players.filter(p => p.name.toLowerCase() !== username.toLowerCase() || p.isActive === true);
+        room.players.push({ id: socket.id, name: username, scoreWins: 0, isActive: true });
+        socket.join(roomCode); socket.emit('ny_roomSuccess');
+        io.to(roomCode).emit('ny_roomData', { players: room.players, adminId: room.adminId });
+    });
+
+    socket.on('ny_kickPlayerCommand', ({ roomCode, targetPlayerId }) => {
+        const room = nyRooms[roomCode]; if (!room || room.adminId !== socket.id) return;
+        io.to(targetPlayerId).emit('ny_roomError', "அட்மின் உன்னை மாயாவி ரூமிலிருந்து கிக் பண்ணிட்டான்டா! 🛑🚪");
+        const kickedSocket = io.sockets.sockets.get(targetPlayerId); if (kickedSocket) kickedSocket.leave(roomCode);
+        room.players = room.players.filter(p => p.id !== targetPlayerId);
+        io.to(roomCode).emit('ny_roomData', { players: room.players, adminId: room.adminId });
+    });
+
+    socket.on('ny_startMatchTrigger', (roomCode) => { const room = nyRooms[roomCode]; if (!room) return; ny_runEngineInit(roomCode); });
+
+    socket.on('ny_submitClueQuestion', ({ roomCode, clueText }) => {
+        const room = nyRooms[roomCode]; if (!room || !clueText) return;
+        const player = room.players.find(p => p.id === socket.id); if (!player) return;
+        const structuralQnNode = { qnId: "QID-" + Math.floor(Math.random() * 10000), senderId: socket.id, senderName: player.name, text: clueText, status: "PENDING" };
+        room.questionsLog.push(structuralQnNode);
+        io.to(roomCode).emit('ny_questionsLogUpdated', { log: room.questionsLog });
+    });
+
+    socket.on('ny_tickMatchApproval', ({ roomCode, qnId }) => {
+        const room = nyRooms[roomCode]; if (!room || room.revealedWinner) return;
+        const targetedQn = room.questionsLog.find(q => q.qnId === qnId); if (!targetedQn || targetedQn.status !== "PENDING") return;
+        targetedQn.status = "MATCHED"; 
+        io.to(roomCode).emit('ny_questionsLogUpdated', { log: room.questionsLog });
+    });
+
+    socket.on('ny_submitFinalGuess', ({ roomCode, guessedWord }) => {
+        const room = nyRooms[roomCode]; if (!room || room.revealedWinner) return;
+        const player = room.players.find(p => p.id === socket.id); if (!player) return;
+
+        let cleanGuess = guessedWord.toString().trim().toUpperCase();
+        let cleanActual = room.secretWord.toString().trim().toUpperCase();
+
+        if (cleanGuess === cleanActual) {
+            if(room.gameTimeout) clearTimeout(room.gameTimeout);
+            room.revealedWinner = player.name;
+            room.players.forEach(p => {
+                const dbUser = localUserDatabase[p.name.toLowerCase().trim()];
+                if (dbUser && !p.role.includes("Secret Target")) dbUser.matchWins += 1;
+                p.currentWins = dbUser ? dbUser.matchWins : 0;
+            });
+            commitActiveMemoryChangesToDiskStorage();
+            io.to(roomCode).emit('ny_matchOverFinished', { winner: room.revealedWinner, secretWord: room.secretWord, players: room.players });
+        } else {
+            socket.emit('ny_wrongGuessNotification', "தப்பான வார்த்தை மச்சா! நல்லா யோசிச்சு கண்டுபிடி! ❌");
+        }
+    });
+
+    socket.on('ny_playAgainAction', (roomCode) => { const room = nyRooms[roomCode]; if (!room) return; ny_runEngineInit(roomCode); });
+
     socket.on('disconnect', () => {
-        Object.keys(rooms).forEach(c => {
-            const r = rooms[c];
-            if (r && r.players) {
-                let p = r.players.find(pl => pl.id === socket.id);
-                if (p) {
-                    p.isActive = false; 
-                    setTimeout(() => { 
-                        if (rooms && rooms[c] && rooms[c].players) {
-                            let freshCheckPlayer = rooms[c].players.find(pl => pl.id === socket.id);
-                            if (freshCheckPlayer && freshCheckPlayer.isActive === false) {
-                                rooms[c].players = rooms[c].players.filter(pl => pl.id !== socket.id);
-                                if (rooms[c].players.length === 0) delete rooms[c];
-                                else io.to(c).emit('roomData', { players: r.players, adminId: r.adminId });
-                            }
-                        }
-                    }, 15000);
-                }
-            }
-        });
-        
-        Object.keys(takkunuRooms).forEach(code => {
-            const r = takkunuRooms[code];
-            if (r && r.players) {
-                r.players = r.players.filter(p => p.id !== socket.id);
-                if (r.players.length === 0) { if (r.roundTimeout) clearTimeout(r.roundTimeout); delete takkunuRooms[code]; } 
-                else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(code).emit('tp_roomData', { players: r.players, adminId: r.adminId }); }
-            }
-        });
+        Object.keys(rooms).forEach(c => { const r = rooms[c]; if (r && r.players) { let p = r.players.find(pl => pl.id === socket.id); if (p) { p.isActive = false; setTimeout(() => { if (rooms && rooms[c] && rooms[c].players) { let freshCheckPlayer = rooms[c].players.find(pl => pl.id === socket.id); if (freshCheckPlayer && freshCheckPlayer.isActive === false) { rooms[c].players = rooms[c].players.filter(pl => pl.id !== socket.id); if (rooms[c].players.length === 0) delete rooms[c]; else io.to(c).emit('roomData', { players: r.players, adminId: r.adminId }); } } }, 15000); } } });
+        Object.keys(takkunuRooms).forEach(code => { const r = takkunuRooms[code]; if (r && r.players) { r.players = r.players.filter(p => p.id !== socket.id); if (r.players.length === 0) { if (r.roundTimeout) clearTimeout(r.roundTimeout); delete takkunuRooms[code]; } else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(code).emit('tp_roomData', { players: r.players, adminId: r.adminId }); } } });
+        Object.keys(nyRooms).forEach(c => { const r = nyRooms[c]; if (r && r.players) { r.players = r.players.filter(p => p.id !== socket.id); if (r.players.length === 0) { if(r.gameTimeout) clearTimeout(r.gameTimeout); delete nyRooms[c]; } else { if (r.adminId === socket.id) r.adminId = r.players[0].id; io.to(code).emit('ny_roomData', { players: r.players, adminId: r.adminId }); } } });
     });
 });
 
