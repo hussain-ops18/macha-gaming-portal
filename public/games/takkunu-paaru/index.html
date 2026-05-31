@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Takkunu Paaru - Tech Light Buzzer ⚡✨</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
         
         :root {
             --body-bg: radial-gradient(circle at top left, #f8fafc 0%, #f1f5f9 40%, #e2e8f0 100%);
@@ -28,12 +28,7 @@
         .clue-badge-box { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.05); padding: 10px 16px; border-radius: 12px; margin: 12px 0; box-shadow: var(--card-shadow); display: inline-block; width: 100%; max-width: 420px; }
         .clue-text-element { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--text-main); display: block; margin-top: 4px; }
         
-        .premium-buzzer-circle-node {
-            width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-            border: 5px solid #e2e8f0; margin: 15px auto; display: flex; align-items: center; justify-content: center;
-            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--text-muted);
-            cursor: pointer; box-shadow: 0 12px 30px -10px rgba(15,23,42,0.1); transition: all 0.2s; -webkit-tap-highlight-color: transparent;
-        }
+        .premium-buzzer-circle-node { width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); border: 5px solid #e2e8f0; margin: 15px auto; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--text-muted); cursor: pointer; box-shadow: 0 12px 30px -10px rgba(15,23,42,0.1); transition: all 0.2s; -webkit-tap-highlight-color: transparent; }
         .premium-buzzer-circle-node.buzzer-unlocked-state { border-color: var(--tech-blue); color: var(--tech-blue); }
         .premium-buzzer-circle-node.buzzer-locked-out { border-color: #ff3366; color: #ff3366; background: #fff5f7; }
 
@@ -41,23 +36,18 @@
         button.action-tech-btn { background: var(--text-main); color: #ffffff; border: none; padding: 11px 22px; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; width: 100%; max-width: 340px; }
 
         .leaderboard-dock-card { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.05); border-radius: 14px; padding: 12px; box-shadow: var(--card-shadow); margin-top: 20px; text-align: left; }
-        .leaderboard-row-node { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 5px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.02); }
+        
+        /* 🛑 KICK CONTAINER SYSTEM FOR BUZZER LOBBY */
+        .leaderboard-row-node { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; padding: 6px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.02); }
+        .kick-action-trigger { background: rgba(255, 51, 102, 0.1); color: #ff3366; border: none; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: bold; cursor: pointer; font-family: 'Space Grotesk'; margin-left: 10px; }
+
         button.nav-back-hub-btn { background: transparent; color: var(--text-muted); border: 1px solid rgba(15, 23, 42, 0.1); padding: 6px 14px; border-radius: 6px; font-size: 0.75rem; margin-bottom: 12px; }
 
-        /* 📱 GAME 2 RESPONSIVE BREAKPOINT FILTERS OVERRIDES */
         @media (max-width: 480px) {
             .game-mainframe-card { padding: 15px 12px; border-radius: 16px; }
             h1.game-title { font-size: 1.3rem; }
-            .timer-countdown-banner { font-size: 0.85rem; padding: 4px 12px; }
-            .clue-badge-box { padding: 8px 12px; margin: 10px 0; }
-            .clue-text-element { font-size: 1.05rem; }
-            #tp-category-type-label { font-size: 0.68rem; }
-            .premium-buzzer-circle-node { width: 130px; height: 130px; font-size: 0.92rem; margin: 12px auto; border-width: 4px; }
-            .answer-input-field { max-width: 280px; padding: 9px; font-size: 0.85rem; }
-            button.action-tech-btn { max-width: 280px; padding: 10px; font-size: 0.82rem; }
-            .leaderboard-dock-card { padding: 10px; border-radius: 12px; margin-top: 15px; }
-            .leaderboard-dock-card h4 { font-size: 0.8rem; margin-bottom: 6px; }
-            .leaderboard-row-node { font-size: 0.78rem; padding: 4px 0; }
+            .premium-buzzer-circle-node { width: 130px; height: 130px; font-size: 0.92rem; }
+            button.action-tech-btn { max-width: 280px; }
         }
     </style>
 </head>
@@ -69,7 +59,7 @@
         <div id="tpVisualTimerBanner" class="timer-countdown-banner" style="display:none;">⏱️ BUZZER TIME: 15s</div>
 
         <div class="clue-badge-box">
-            <span style="font-size:0.7rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; letter-spacing:0.5px;" id="tp-category-type-label">CATEGORY INDICATORS</span>
+            <span style="font-size:0.7rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;" id="tp-category-type-label">CATEGORY INDICATORS</span>
             <span class="clue-text-element" id="tp-active-clues-display-node">WAITING TO IGNITE DATASTREAM...</span>
         </div>
 
@@ -104,11 +94,28 @@
 
         socket.on('tp_roomData', ({ players, adminId }) => {
             isLobbyAdmin = (socket.id === adminId); const pad = document.getElementById('tpLeaderboardRenderPad');
-            pad.innerHTML = players.map(p => `<div class="leaderboard-row-node"><span style="font-weight:500;">👤 ${p.name.toUpperCase()}</span><span style="font-weight:700; color:var(--tech-blue);">${p.score} PTS</span></div>`).join('');
+            
+            // 🛑 RENDERING KICK BUTTON SPECIFICALLY IN GAME 2 LIST FOR ADMINS
+            pad.innerHTML = players.map(p => {
+                const showKick = isLobbyAdmin && (p.id !== socket.id);
+                return `<div class="leaderboard-row-node">
+                    <span style="font-weight:500;">👤 ${p.name.toUpperCase()} ${p.id === adminId ? '⭐':''}
+                        ${showKick ? `<button onclick="triggerKickExecutionG2('${p.id}')" class="kick-action-trigger">❌ KICK</button>` : ''}
+                    </span>
+                    <span style="font-weight:700; color:var(--tech-blue);">${p.score} PTS</span>
+                </div>`;
+            }).join('');
+            
             if (isLobbyAdmin && document.getElementById('tp-active-clues-display-node').innerText.includes("WAITING")) {
                 document.getElementById('tpAdminStartBtn').style.display = "inline-block";
             }
         });
+
+        function triggerKickExecutionG2(pid) {
+            if(confirm("Kick this player from buzzer lobby?")) {
+                socket.emit('tp_kickPlayerCommand', { roomCode: targetRoomCodeKey, targetPlayerId: pid });
+            }
+        }
 
         function triggerAdminGameStartIgnition() { document.getElementById('tpAdminStartBtn').style.display = "none"; socket.emit('tp_startMatchTrigger', targetRoomCodeKey); }
 

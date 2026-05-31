@@ -74,7 +74,6 @@ app.post('/api/login', async (req, res) => {
     } catch (err) { res.status(500).json({ error: "Login error!" }); }
 });
 
-// High-Performance array random shuffle utility
 function shuffleArray(arr) {
     let cloned = [...arr];
     for (let i = cloned.length - 1; i > 0; i--) {
@@ -109,8 +108,6 @@ function executeGameLogicEngine(roomCode) {
     room.usedWordsHistoryList.push(ultimateTeamTargetMainWord);
     room.usedWordsHistoryList.push(ultimateSpyContextDecoyWord);
 
-    // ⚡ ROLE ROTATION ALLOCATION LOCK FIXED:
-    // Shuffles player array list randomly before assign logic executes to ensure absolute variation every single round!
     let masterPoolOfPlayers = room.players.filter(p => p.isActive !== false);
     let randomizedPlayersArrayMatrix = shuffleArray(masterPoolOfPlayers);
     const totalLobbySizeCount = randomizedPlayersArrayMatrix.length;
@@ -171,7 +168,7 @@ io.on('connection', (socket) => {
         socket.join(roomCode); 
         socket.emit('roomAccessSuccess');
         io.to(roomCode).emit('roomData', { players: rooms[roomCode].players, adminId: rooms[roomCode].adminId });
-        console.log(`🚀 Fresh Custom Room Created Successfully: [${roomCode}] by Admin: [${username}]`);
+        console.log(`🚀 Fresh Custom Room Created: [${roomCode}] by Admin: [${username}]`);
     });
 
     socket.on('joinExistingRoomAction', ({ roomCode, username }) => {
@@ -191,11 +188,27 @@ io.on('connection', (socket) => {
         executeGameLogicEngine(roomCode);
     });
 
+    // 🔄 STATE FREEZE FIXED PIPELINE (GAME 1)
     socket.on('triggerPlayAgainAction', (roomCode) => {
         const room = rooms[roomCode]; if (!room) return;
         room.gameStarted = false; 
+        room.drawings = {}; // 🧼 CRITICAL FIX: Explicitly flush old remnants to unlock client UI stacks!
+        room.votes = {};
         io.to(roomCode).emit('reMatchInitiatedByAdmin');
         executeGameLogicEngine(roomCode);
+    });
+
+    // 🔥 ADMIN KICK COMMAND MATRIX (GAME 1)
+    socket.on('g1_kickPlayerCommand', ({ roomCode, targetPlayerId }) => {
+        const room = rooms[roomCode];
+        if (!room || room.adminId !== socket.id) return; // Only true verified admin can execute!
+        
+        io.to(targetPlayerId).emit('roomAccessError', "டேய் மச்சா! அட்மின் உன்னை இந்த ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪");
+        const kickedSocket = io.sockets.sockets.get(targetPlayerId);
+        if (kickedSocket) kickedSocket.leave(roomCode);
+        
+        room.players = room.players.filter(p => p.id !== targetPlayerId);
+        io.to(roomCode).emit('roomData', { players: room.players, adminId: room.adminId });
     });
 
     socket.on('submitDrawing', ({ roomCode, drawingData }) => {
@@ -231,8 +244,6 @@ io.on('connection', (socket) => {
             let finalMatchVerdictText = isSpyIdentifiedAndBlocked ? "Detectives Guess is Correct! Team Wins! 🏆🎉" : "Spy Escaped Detection Securely! The Spy Wins Solo! 🕵️‍♂️🔥";
             let winningGroupIdentifier = isSpyIdentifiedAndBlocked ? "Team_Group" : "Spy_Solo";
 
-            // ⚡ WINNING COUNT PERSISTENCE STORAGE MATRIX FIXED:
-            // Force normalizes dynamic casing values string parsing identifiers to update memory records accurately!
             room.players.forEach(p => {
                 const searchStringKey = p.name.toString().trim().toLowerCase();
                 const dbUser = localUserDatabase[searchStringKey];
@@ -279,6 +290,19 @@ io.on('connection', (socket) => {
         io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId });
     });
 
+    // 🔥 ADMIN KICK COMMAND MATRIX (GAME 2)
+    socket.on('tp_kickPlayerCommand', ({ roomCode, targetPlayerId }) => {
+        const room = takkunuRooms[roomCode];
+        if (!room || room.adminId !== socket.id) return;
+        
+        io.to(targetPlayerId).emit('tp_roomError', "டேய் மச்சா! அட்மின் உன்னை இந்த பஸ்ஸர் ரூமை விட்டு கிக் பண்ணிட்டான்டா! 🛑🚪");
+        const kickedSocket = io.sockets.sockets.get(targetPlayerId);
+        if (kickedSocket) kickedSocket.leave(roomCode);
+        
+        room.players = room.players.filter(p => p.id !== targetPlayerId);
+        io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId });
+    });
+
     function tp_startNextRoundEngine(roomCode) {
         const room = takkunuRooms[roomCode]; if (!room) return;
         room.buzzerLockedBy = null; room.currentRound += 1; if (room.roundTimeout) clearTimeout(room.roundTimeout);
@@ -290,7 +314,19 @@ io.on('connection', (socket) => {
     socket.on('tp_startMatchTrigger', (roomCode) => { const room = takkunuRooms[roomCode]; if (!room) return; tp_startNextRoundEngine(roomCode); });
     socket.on('tp_buzzerPressed', (roomCode) => { const room = takkunuRooms[roomCode]; if (!room || room.buzzerLockedBy) return; if (room.roundTimeout) clearTimeout(room.roundTimeout); const player = room.players.find(p => p.id === socket.id); if (!player) return; room.buzzerLockedBy = socket.id; io.to(roomCode).emit('tp_buzzerLockedEvent', { winnerId: socket.id, winnerName: player.name }); });
     socket.on('tp_submitAnswer', ({ roomCode, submittedAnswer }) => { const room = takkunuRooms[roomCode]; if (!room || room.buzzerLockedBy !== socket.id) return; const player = room.players.find(p => p.id === socket.id); if (!player) return; let isCorrect = (submittedAnswer.toString().trim().toLowerCase() === room.currentWordPair.answer.toString().trim().toLowerCase()); if (isCorrect) player.score += 1; else player.score -= 1; io.to(roomCode).emit('tp_roundOutcome', { playerName: player.name, isCorrect, actualAnswer: room.currentWordPair.answer, players: room.players }); setTimeout(() => { tp_startNextRoundEngine(roomCode); }, 4000); });
-    socket.on('tp_playAgainAction', (roomCode) => { const room = takkunuRooms[roomCode]; if (!room) return; room.currentRound = 0; let pureFreshPool = [...connectWordsData.categories].sort(() => 0.5 - Math.random()); room.wordsPool = pureFreshPool.slice(0, 10); room.players.forEach(p => p.score = 0); io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); tp_startNextRoundEngine(roomCode); });
+    
+    // 🔄 STATE FREEZE FIXED PIPELINE (GAME 2)
+    socket.on('tp_playAgainAction', (roomCode) => { 
+        const room = takkunuRooms[roomCode]; if (!room) return;
+        if (room.roundTimeout) clearTimeout(room.roundTimeout); // 🧼 Clean static hooks
+        room.currentRound = 0; 
+        room.buzzerLockedBy = null;
+        let pureFreshPool = [...connectWordsData.categories].sort(() => 0.5 - Math.random()); 
+        room.wordsPool = pureFreshPool.slice(0, 10); 
+        room.players.forEach(p => p.score = 0); 
+        io.to(roomCode).emit('tp_roomData', { players: room.players, adminId: room.adminId }); 
+        tp_startNextRoundEngine(roomCode); 
+    });
 
     socket.on('disconnect', () => {
         Object.keys(rooms).forEach(c => {

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vaanga Kandu Pidikkalaam - Premium Responsive Glass 🕵️‍♂️✨</title>
+    <title>Vaanga Kandu Pidikkalaam - Frosted Control 🕵️‍♂️✨</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
         
@@ -13,99 +13,52 @@
             --text-muted: #64748b;
             --tech-blue: #0066ff;
             --tech-blue-hover: #0052cc;
-            
-            /* 💎 PREMIUM PURE GLASSMORPHISM MATRIX SPEC */
             --glass-surface: rgba(255, 255, 255, 0.6);
             --glass-border: rgba(255, 255, 255, 0.7);
             --glass-reflection: inset 0 1px 1px rgba(255, 255, 255, 0.8);
-            
-            --thin-border: rgba(15, 23, 42, 0.05);
             --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
         }
 
-        body { 
-            font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text-main); 
-            margin: 0; padding: 15px; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
-            box-sizing: border-box; overflow-x: hidden;
-        }
+        body { font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text-main); margin: 0; padding: 15px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; overflow-x: hidden; }
         *, *::before, *::after { box-sizing: border-box; }
 
-        button.nav-back-hub-btn { 
-            background: var(--glass-surface); color: var(--text-muted); border: 1px solid var(--glass-border); 
-            padding: 8px 16px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; margin-bottom: 15px; 
-            cursor: pointer; transition: all 0.2s; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            box-shadow: var(--card-shadow), var(--glass-reflection);
-        }
-        button.nav-back-hub-btn:hover { background: #ffffff; color: var(--text-main); }
+        button.nav-back-hub-btn { background: var(--glass-surface); color: var(--text-muted); border: 1px solid var(--glass-border); padding: 8px 16px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; margin-bottom: 15px; cursor: pointer; backdrop-filter: blur(10px); box-shadow: var(--card-shadow), var(--glass-reflection); }
 
-        /* ✨ EXCLUSIVE RE-ALIGNED GLASSMORPHIC GAME MAIN CARD */
-        .game-mainframe-card {
-            width: 100%; max-width: 520px; background: var(--glass-surface); border: 1px solid var(--glass-border);
-            border-radius: 24px; padding: 25px; box-shadow: var(--card-shadow), var(--glass-reflection); 
-            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); text-align: center;
-        }
-
-        h1.game-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin: 0 0 4px 0; letter-spacing: -0.3px; }
-        
-        .timer-countdown-banner {
-            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem;
-            color: #ff3366; background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.12);
-            padding: 5px 14px; border-radius: 8px; display: inline-block; margin-bottom: 8px;
-        }
-
+        .game-mainframe-card { width: 100%; max-width: 520px; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 24px; padding: 25px; box-shadow: var(--card-shadow), var(--glass-reflection); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); text-align: center; }
+        h1.game-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin: 0 0 4px 0; }
+        .timer-countdown-banner { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; color: #ff3366; background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.12); padding: 5px 14px; border-radius: 8px; display: inline-block; margin-bottom: 8px; }
         .role-badge-glow { display: inline-block; background: rgba(255,255,255,0.7); color: var(--tech-blue); border: 1px solid var(--glass-border); padding: 10px 14px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 8px auto; font-size: 0.9rem; width: 100%; box-shadow: var(--card-shadow); }
 
-        /* 🎨 CANVAS SHIELD VIEWPORT WITH ABSOLUTE PACK RESIZING */
-        .canvas-container-shield {
-            width: 100%; max-width: 100%; aspect-ratio: 1; margin: 12px auto; background: #ffffff;
-            border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 18px; box-shadow: inset 0 2px 8px rgba(15,23,42,0.02);
-            overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
-        }
+        .canvas-container-shield { width: 100%; max-width: 100%; aspect-ratio: 1; margin: 12px auto; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 18px; position: relative; display: flex; align-items: center; justify-content: center; }
         canvas.drawing-matrix-board { width: 100%; height: 100%; background: transparent; cursor: crosshair; touch-action: none; }
 
-        /* 🧽 PERFECTLY INTEGRATED SLICK TOOLBAR TOOL DECK */
-        .canvas-toolbar-palette {
-            display: flex; justify-content: center; gap: 8px; margin: 0 auto 12px auto; width: 100%;
-        }
-        .tool-btn {
-            flex: 1; padding: 10px; border: 1px solid rgba(15, 23, 42, 0.08); background: rgba(255,255,255,0.8);
-            color: var(--text-main); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem;
-            border-radius: 10px; cursor: pointer; transition: all 0.2s ease;
-        }
+        .canvas-toolbar-palette { display: flex; justify-content: center; gap: 8px; margin: 0 auto 12px auto; width: 100%; }
+        .tool-btn { flex: 1; padding: 10px; border: 1px solid rgba(15, 23, 42, 0.08); background: rgba(255,255,255,0.8); color: var(--text-main); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem; border-radius: 10px; cursor: pointer; }
         .tool-btn.tool-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
         .btn-clear-canvas { background: rgba(255, 51, 102, 0.05); color: #ff3366; border-color: rgba(255, 51, 102, 0.1); }
-        .btn-clear-canvas:hover { background: #ff3366; color: #fff; }
 
-        /* ⚡ 100% SYMMETRICAL ALIGNED ACTION TECH BUTTONS RAIL */
-        button.action-tech-btn {
-            background: var(--tech-blue); color: #ffffff; border: none; padding: 13px 24px;
-            border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem;
-            cursor: pointer; transition: all 0.2s ease; width: 100%; margin-top: 4px;
-            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.15); display: block;
-        }
-        button.action-tech-btn:hover { background: var(--tech-blue-hover); transform: translateY(-1px); }
+        button.action-tech-btn { background: var(--tech-blue); color: #ffffff; border: none; padding: 13px 24px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; width: 100%; margin-top: 4px; box-shadow: 0 4px 12px rgba(0, 102, 255, 0.15); display: block; }
         
         .lobby-players-grid-wrapper { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
-        .player-badge-node { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.04); padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
-        .player-badge-node.is-active-admin { border-color: rgba(0,102,255,0.15); background: #ffffff; color: var(--tech-blue); font-weight: bold; }
         
-        /* 🗳️ VOTING INTERFACE GRID TILES OVERLAY */
+        /* 🛑 SLEEK DOCK KICK COMPONENT LABELS */
+        .player-badge-node { background: rgba(255, 255, 255, 0.8); border: 1px solid var(--glass-border); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; box-shadow: var(--card-shadow); }
+        .kick-action-trigger { background: rgba(255, 51, 102, 0.1); color: #ff3366; border: none; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: bold; cursor: pointer; font-family: 'Space Grotesk'; }
+        .kick-action-trigger:hover { background: #ff3366; color: #fff; }
+
         .voting-interface-grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 15px; width: 100%; }
-        .canvas-preview-glass-tile { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.06); border-radius: 14px; padding: 10px; box-shadow: var(--card-shadow); text-align: center; }
-        .preview-thumbnail-frame { width: 100%; aspect-ratio: 1; background: #fafafa; border-radius: 8px; border: 1px solid rgba(0,0,0,0.01); }
+        .canvas-preview-glass-tile { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.06); border-radius: 14px; padding: 10px; text-align: center; }
+        .preview-thumbnail-frame { width: 100%; aspect-ratio: 1; background: #fafafa; border-radius: 8px; }
         .action-icon-btn { background: var(--tech-blue); color: white; border: none; padding: 8px; border-radius: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: bold; font-size: 0.78rem; width: 100%; cursor: pointer; margin-top: 6px; }
 
-        /* 📱 RESPONSIVE BREAKPOINT SCALES */
         @media (max-width: 480px) {
             .game-mainframe-card { padding: 18px 14px; border-radius: 20px; }
             h1.game-title { font-size: 1.25rem; }
-            .timer-countdown-banner { font-size: 0.82rem; padding: 4px 10px; }
-            .role-badge-glow { font-size: 0.8rem; padding: 8px 10px; border-radius: 10px; }
-            .tool-btn { padding: 8px 4px; font-size: 0.72rem; border-radius: 8px; }
-            button.action-tech-btn { padding: 11px 20px; font-size: 0.82rem; border-radius: 10px; }
+            .canvas-container-shield { max-width: 290px; }
+            .canvas-toolbar-palette { max-width: 290px; }
+            .tool-btn { padding: 8px 4px; font-size: 0.72rem; }
+            button.action-tech-btn { padding: 11px 20px; font-size: 0.82rem; }
             .voting-interface-grid-layout { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .canvas-preview-glass-tile { padding: 8px; border-radius: 10px; }
-            .player-badge-node { font-size: 0.72rem; padding: 4px 8px; }
         }
     </style>
 </head>
@@ -116,9 +69,7 @@
     <div class="game-mainframe-card">
         <h1 class="game-title">VAANGA KANDU PIDIKKALAAM</h1>
         <div style="font-size:0.8rem; color:var(--text-muted); font-weight:500;" id="room-code-display-label">ROOM CODE: SECURING...</div>
-        
         <div id="gameTimerBanner" class="timer-countdown-banner" style="display:none;">⏱️ REMAINING TIME: 60s</div>
-        
         <div id="role-badge-container-node" class="role-badge-glow">WAITING FOR ADMIN TO START ROUND...</div>
         
         <div id="canvasDrawingToolbar" class="canvas-toolbar-palette" style="display:none;">
@@ -137,51 +88,24 @@
 
         <h3 style="font-family:'Space Grotesk'; font-size:0.85rem; margin-top:15px; margin-bottom:8px; color:var(--text-main);">LOBBY SECURITY MATRIX</h3>
         <div id="lobbyPlayersDockGrid" class="lobby-players-grid-wrapper"></div>
-        
         <div id="votingInterfaceArena" class="voting-interface-grid-layout" style="display:none;"></div>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
-        const socket = io();
-        const urlParams = new URLSearchParams(window.location.search);
-        const username = urlParams.get('user') || "Macha_Player";
-        let targetRoomCodeKey = urlParams.get('room') || "DEFAULT";
-        let actionIntent = urlParams.get('action') || "join"; 
-        let isLobbyAdmin = false;
-        let myCurrentRole = "";
-        let countdownTimerObject = null;
+        const socket = io(); const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('user') || "Macha_Player"; let targetRoomCodeKey = urlParams.get('room') || "DEFAULT";
+        let actionIntent = urlParams.get('action') || "join"; let isLobbyAdmin = false; let myCurrentRole = ""; let countdownTimerObject = null;
 
-        const canvas = document.getElementById('drawingMatrixBoard');
-        const ctx = canvas.getContext('2d');
-        let drawingModeActive = false;
-        let selectedActiveTool = "pencil";
+        const canvas = document.getElementById('drawingMatrixBoard'); const ctx = canvas.getContext('2d');
+        let drawingModeActive = false; let selectedActiveTool = "pencil";
 
-        function resizeCanvasToContainer() {
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
-            resetDrawingStrokeStyles();
-        }
-        window.addEventListener('load', resizeCanvasToContainer);
-        window.addEventListener('resize', resizeCanvasToContainer);
+        function resizeCanvasToContainer() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; resetDrawingStrokeStyles(); }
+        window.addEventListener('load', resizeCanvasToContainer); window.addEventListener('resize', resizeCanvasToContainer);
 
-        function resetDrawingStrokeStyles() {
-            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-            if (selectedActiveTool === "pencil") { ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; } 
-            else { ctx.lineWidth = 18; ctx.strokeStyle = '#ffffff'; }
-        }
-
-        function selectDrawingTool(toolType) {
-            selectedActiveTool = toolType;
-            document.getElementById('toolBtnPencil').classList.toggle('tool-active', toolType === 'pencil');
-            document.getElementById('toolBtnEraser').classList.toggle('tool-active', toolType === 'eraser');
-            resetDrawingStrokeStyles();
-        }
-
-        function clearCanvasContextOnCommand() {
-            if(myCurrentRole === "Detective 🔍") return;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+        function resetDrawingStrokeStyles() { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (selectedActiveTool === "pencil") { ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; } else { ctx.lineWidth = 18; ctx.strokeStyle = '#ffffff'; } }
+        function selectDrawingTool(toolType) { selectedActiveTool = toolType; document.getElementById('toolBtnPencil').classList.toggle('tool-active', toolType === 'pencil'); document.getElementById('toolBtnEraser').classList.toggle('tool-active', toolType === 'eraser'); resetDrawingStrokeStyles(); }
+        function clearCanvasContextOnCommand() { if(myCurrentRole === "Detective 🔍") return; ctx.clearRect(0, 0, canvas.width, canvas.height); }
 
         canvas.addEventListener('mousedown', (e) => { drawingModeActive = true; drawStrokeAction(e); });
         canvas.addEventListener('mouseup', () => { drawingModeActive = false; ctx.beginPath(); });
@@ -190,18 +114,10 @@
         canvas.addEventListener('touchend', () => { drawingModeActive = false; ctx.beginPath(); });
         canvas.addEventListener('touchmove', (e) => { drawStrokeAction(e.touches[0]); e.preventDefault(); });
 
-        function drawStrokeAction(e) {
-            if (!drawingModeActive || myCurrentRole === "Detective 🔍") return;
-            const rect = canvas.getBoundingClientRect();
-            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-            ctx.stroke(); ctx.beginPath(); ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
-        }
+        function drawStrokeAction(e) { if (!drawingModeActive || myCurrentRole === "Detective 🔍") return; const rect = canvas.getBoundingClientRect(); ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top); ctx.stroke(); ctx.beginPath(); ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top); }
 
-        if (actionIntent === "create") {
-            socket.emit('createNewRoomAction', { roomCode: targetRoomCodeKey, username });
-        } else {
-            socket.emit('joinExistingRoomAction', { roomCode: targetRoomCodeKey, username });
-        }
+        if (actionIntent === "create") { socket.emit('createNewRoomAction', { roomCode: targetRoomCodeKey, username }); } 
+        else { socket.emit('joinExistingRoomAction', { roomCode: targetRoomCodeKey, username }); }
         document.getElementById('room-code-display-label').innerText = `LOBBY MATRIX ROOM CODE: ${targetRoomCodeKey}`;
 
         socket.on('roomAccessError', (msg) => { alert(msg); window.location.replace('/hub.html'); });
@@ -209,7 +125,15 @@
         socket.on('roomData', ({ players, adminId }) => {
             isLobbyAdmin = (socket.id === adminId);
             const dock = document.getElementById('lobbyPlayersDockGrid');
-            dock.innerHTML = players.map(p => `<div class="player-badge-node ${p.id === adminId ? 'is-active-admin':''}">${p.name.toUpperCase()}</div>`).join('');
+            
+            // 🛑 LIVE RENDERING KICK BUTTON LINE (EXCLUSIVELY FOR ADMIN NODES)
+            dock.innerHTML = players.map(p => {
+                const showKick = isLobbyAdmin && (p.id !== socket.id);
+                return `<div class="player-badge-node">
+                    <span>👤 ${p.name.toUpperCase()} ${p.id === adminId ? '⭐':''}</span>
+                    ${showKick ? `<button onclick="triggerKickExecutionG1('${p.id}')" class="kick-action-trigger">❌ KICK</button>` : ''}
+                </div>`;
+            }).join('');
             
             if (isLobbyAdmin && document.getElementById('role-badge-container-node').innerText.includes("WAITING")) {
                 document.getElementById('submitCanvasActionBtn').style.display = "block";
@@ -218,87 +142,58 @@
             }
         });
 
+        function triggerKickExecutionG1(pid) {
+            if(confirm("Are you sure you want to kick this agent?")) {
+                socket.emit('g1_kickPlayerCommand', { roomCode: targetRoomCodeKey, targetPlayerId: pid });
+            }
+        }
+
         function triggerGameStartIgnition() { socket.emit('startGame', targetRoomCodeKey); }
 
         socket.on('assignRole', ({ role, word }) => {
-            myCurrentRole = role;
-            document.getElementById('role-badge-container-node').innerText = `ROLE: ${role.toUpperCase()} | TARGET VALUE: ${word}`;
-            document.getElementById('votingInterfaceArena').style.display = "none";
-            document.getElementById('canvas-lock-overlay-mask').style.display = "none";
-            document.getElementById('adminPlayAgainBtn').style.display = "none";
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            selectDrawingTool('pencil');
+            myCurrentRole = role; document.getElementById('role-badge-container-node').innerText = `ROLE: ${role.toUpperCase()} | TARGET VALUE: ${word}`;
+            document.getElementById('votingInterfaceArena').style.display = "none"; document.getElementById('canvas-lock-overlay-mask').style.display = "none";
+            document.getElementById('adminPlayAgainBtn').style.display = "none"; ctx.clearRect(0, 0, canvas.width, canvas.height); selectDrawingTool('pencil');
 
-            clearInterval(countdownTimerObject);
-            const timerBanner = document.getElementById('gameTimerBanner');
-            timerBanner.style.display = "inline-block";
-            let secondsRemaining = 60;
-            timerBanner.innerText = `⏱️ REMAINING TIME: ${secondsRemaining}s`;
+            clearInterval(countdownTimerObject); const timerBanner = document.getElementById('gameTimerBanner'); timerBanner.style.display = "inline-block";
+            let secondsRemaining = 60; timerBanner.innerText = `⏱️ REMAINING TIME: ${secondsRemaining}s`;
 
             countdownTimerObject = setInterval(() => {
-                secondsRemaining--;
-                timerBanner.innerText = `⏱️ REMAINING TIME: ${secondsRemaining}s`;
-                if(secondsRemaining <= 0) {
-                    clearInterval(countdownTimerObject);
-                    if(myCurrentRole !== "Detective 🔍") executeCanvasSubmissionAction();
-                }
+                secondsRemaining--; timerBanner.innerText = `⏱️ REMAINING TIME: ${secondsRemaining}s`;
+                if(secondsRemaining <= 0) { clearInterval(countdownTimerObject); if(myCurrentRole !== "Detective 🔍") executeCanvasSubmissionAction(); }
             }, 1000);
 
             if (role === "Detective 🔍") {
-                document.getElementById('canvasDrawingToolbar').style.display = "none";
-                document.getElementById('canvas-lock-overlay-mask').style.display = "flex";
-                document.getElementById('canvas-lock-overlay-mask').innerText = "DETECTIVE VIEW: MONITOR DRAWING STROKES GRID ANIMATIONS! 👁️✨";
-                document.getElementById('submitCanvasActionBtn').style.display = "none";
+                document.getElementById('canvasDrawingToolbar').style.display = "none"; document.getElementById('canvas-lock-overlay-mask').style.display = "flex";
+                document.getElementById('canvas-lock-overlay-mask').innerText = "DETECTIVE VIEW: MONITOR DRAWING STROKES GRID ANIMATIONS! 👁️✨"; document.getElementById('submitCanvasActionBtn').style.display = "none";
             } else {
-                document.getElementById('canvasDrawingToolbar').style.display = "flex";
-                document.getElementById('submitCanvasActionBtn').style.display = "block";
-                document.getElementById('submitCanvasActionBtn').innerText = "SUBMIT DRAWING CANVAS ⚡";
-                document.getElementById('submitCanvasActionBtn').onclick = executeCanvasSubmissionAction;
+                document.getElementById('canvasDrawingToolbar').style.display = "flex"; document.getElementById('submitCanvasActionBtn').style.display = "block";
+                document.getElementById('submitCanvasActionBtn').innerText = "SUBMIT DRAWING CANVAS ⚡"; document.getElementById('submitCanvasActionBtn').onclick = executeCanvasSubmissionAction;
             }
         });
 
-        function executeCanvasSubmissionAction() {
-            clearInterval(countdownTimerObject);
-            document.getElementById('gameTimerBanner').style.display = "none";
-            const dataUrlString = canvas.toDataURL();
-            socket.emit('submitDrawing', { roomCode: targetRoomCodeKey, drawingData: dataUrlString });
-            document.getElementById('canvasDrawingToolbar').style.display = "none";
-            document.getElementById('canvas-lock-overlay-mask').style.display = "flex";
-            document.getElementById('canvas-lock-overlay-mask').innerText = "DRAWING LOCKED IN DATABASE ARRAY CIRCUITS! 🔒";
-            document.getElementById('submitCanvasActionBtn').style.display = "none";
-        }
+        function executeCanvasSubmissionAction() { clearInterval(countdownTimerObject); document.getElementById('gameTimerBanner').style.display = "none"; const dataUrlString = canvas.toDataURL(); socket.emit('submitDrawing', { roomCode: targetRoomCodeKey, drawingData: dataUrlString }); document.getElementById('canvasDrawingToolbar').style.display = "none"; document.getElementById('canvas-lock-overlay-mask').style.display = "flex"; document.getElementById('canvas-lock-overlay-mask').innerText = "DRAWING LOCKED IN DATABASE ARRAY CIRCUITS! 🔒"; document.getElementById('submitCanvasActionBtn').style.display = "none"; }
 
         socket.on('startVotingPhase', ({ drawings }) => {
-            clearInterval(countdownTimerObject);
-            document.getElementById('gameTimerBanner').style.display = "none";
-            document.getElementById('canvas-lock-overlay-mask').style.display = "none";
-            const arena = document.getElementById('votingInterfaceArena');
-            arena.style.display = "grid"; arena.innerHTML = "";
+            clearInterval(countdownTimerObject); document.getElementById('gameTimerBanner').style.display = "none"; document.getElementById('canvas-lock-overlay-mask').style.display = "none";
+            const arena = document.getElementById('votingInterfaceArena'); arena.style.display = "grid"; arena.innerHTML = "";
 
             Object.keys(drawings).forEach(playerId => {
-                const node = drawings[playerId];
-                const tile = document.createElement('div');
-                tile.className = "canvas-preview-glass-tile";
+                const node = drawings[playerId]; const tile = document.createElement('div'); tile.className = "canvas-preview-glass-tile";
                 tile.innerHTML = `
-                    <img src="${node.data}" class="preview-thumbnail-frame" alt="Lobby structural frame">
-                    <div style="font-weight:700; font-size:0.75rem; color:var(--text-main); margin-top:5px;">${node.name.toUpperCase()}</div>
+                    <img src="${node.data}" class="preview-thumbnail-frame" alt="Lobby frame">
+                    <div style="font-weight:700; font-size:0.75rem; color:var(--text-main); font-family:'Space Grotesk'; margin-top:5px;">${node.name.toUpperCase()}</div>
                     ${myCurrentRole === "Detective 🔍" ? `<button onclick="submitTargetVoteAction('${playerId}');" class="action-icon-btn">REPORT SUSPECT 🗳️</button>` : `<span style="font-size:0.7rem; color:var(--text-muted); font-weight:700; display:block; margin-top:5px;">TEAM SKETCH</span>`}
                 `;
                 arena.appendChild(tile);
             });
         });
 
-        function submitTargetVoteAction(targetId) {
-            socket.emit('castVote', { roomCode: targetRoomCodeKey, targetPlayerId: targetId });
-            document.getElementById('votingInterfaceArena').innerHTML = `<div style="grid-column:1/-1; padding:30px; font-weight:700; color:var(--tech-blue); text-align:center; font-size:0.85rem;">VOTE CASTED SECURELY! Syncing with live server... 🗳️🦅</div>`;
-        }
+        function submitTargetVoteAction(targetId) { socket.emit('castVote', { roomCode: targetRoomCodeKey, targetPlayerId: targetId }); document.getElementById('votingInterfaceArena').innerHTML = `<div style="grid-column:1/-1; padding:30px; font-weight:700; color:var(--tech-blue); text-align:center; font-size:0.85rem;">VOTE CASTED SECURELY! Syncing with live server... 🗳️🦅</div>`; }
 
         socket.on('gameOver', ({ result, spyName, scores, adminId }) => {
-            clearInterval(countdownTimerObject);
-            document.getElementById('gameTimerBanner').style.display = "none";
-            document.getElementById('role-badge-container-node').innerText = `ROUND GAME OVER!`;
-            const arena = document.getElementById('votingInterfaceArena');
-            arena.style.display = "block";
+            clearInterval(countdownTimerObject); document.getElementById('gameTimerBanner').style.display = "none"; document.getElementById('role-badge-container-node').innerText = `ROUND GAME OVER!`;
+            const arena = document.getElementById('votingInterfaceArena'); arena.style.display = "block";
             arena.innerHTML = `
                 <div style="background:#ffffff; border:1px solid rgba(15,23,42,0.08); padding:18px; border-radius:16px; box-shadow:var(--card-shadow); text-align:left;">
                     <h2 style="font-family:'Space Grotesk'; color:var(--tech-blue); margin-top:0; font-size:1.15rem;">${result}</h2>
@@ -307,15 +202,10 @@
                     ${scores.map(s => `<div style="display:flex; justify-content:space-between; font-size:0.78rem; padding:5px 0; border-bottom:1px solid rgba(0,0,0,0.01);"><span style="font-weight:500;">👤 ${s.name.toUpperCase()}</span><span style="font-weight:700; color:var(--tech-blue);">${s.totalWins} WINS</span></div>`).join('')}
                 </div>
             `;
-            if (socket.id === adminId) {
-                document.getElementById('adminPlayAgainBtn').style.display = "block";
-            }
+            if (socket.id === adminId) document.getElementById('adminPlayAgainBtn').style.display = "block";
         });
 
-        function triggerAdminRematchIgnition() {
-            document.getElementById('adminPlayAgainBtn').style.display = "none";
-            socket.emit('triggerPlayAgainAction', targetRoomCodeKey);
-        }
+        function triggerAdminRematchIgnition() { document.getElementById('adminPlayAgainBtn').style.display = "none"; socket.emit('triggerPlayAgainAction', targetRoomCodeKey); }
     </script>
 </body>
 </html>
