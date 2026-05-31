@@ -2,7 +2,7 @@
   "khadhar": {
     "rawUsername": "khadhar",
     "passwordHash": "$2b$10$UBgaEwj.NY0ITJ1RtpRc7u8dF.xW/udPwk/DGWvFBbZNRwPu/3Ol.",
-    "matchWins": 14,
+    "matchWins": 16,
     "userUID": "UID-3442"
   },
   "dino": {
@@ -14,7 +14,7 @@
   "kelly": {
     "rawUsername": "kelly",
     "passwordHash": "$2b$10$sQ1z4xTkZc8VeiJ6SVfuW.IYVBVmEsy96qlrnBkAgPhaig74t4Gb.",
-    "matchWins": 3,
+    "matchWins": 7,
     "userUID": "UID-4375"
   }
 }
