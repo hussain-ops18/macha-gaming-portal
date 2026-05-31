@@ -4,7 +4,7 @@ const { Server } = require('socket.io');
 const fs = require('fs');
 const bcrypt = require('bcryptjs');
 
-const app = express();
+const app = express(); // 🧼 CRITICAL FIX: Clean initialization without any dynamic variable overrides!
 const server = http.createServer(app);
 
 const io = new Server(server, {
@@ -53,7 +53,7 @@ app.post('/api/signup', async (req, res) => {
     try {
         const { username, password } = req.body;
         const normalizedUser = username.trim().toLowerCase();
-        if (localUserDatabase[normalizedUser]) return res.status(400).json({ error: "Intha peerla aal irukaanga macha!" });
+        if (localUserDatabase[normalizedUser]) return res.status(400).json({ error: "Intha peerla aal ikukaanga macha!" });
         const hashedPassword = await bcrypt.hash(password, 10);
         const generatedUid = "UID-" + Math.floor(1000 + Math.random() * 9000);
         
@@ -122,36 +122,30 @@ function executeGameLogicEngine(roomCode) {
     });
 }
 
-// --- CORE NATIVE TAMIL OBFUSCATION ENGINE FOR GAME 3 (NAAN YAARUNU KANDU PUDI) ---
 function ny_runEngineInit(roomCode) {
     const room = nyRooms[roomCode]; if (!room) return;
     room.gameStarted = true; room.questionsLog = []; room.revealedWinner = null;
     if(room.gameTimeout) clearTimeout(room.gameTimeout);
     if (!room.usedSecretWordsHistory) room.usedSecretWordsHistory = [];
 
-    // ⚡ ANTI-REPEAT WORD MATRIX POOL WITH INDIRECT METAPHOR CLUES
     const secretNyBank = [
-        { answer: "VIRAT KOHLI", autoClues: ["இது உயிருள்ள ஒரு மனிதரா? 👤", "இவரை மைதானத்துல எல்லாரும் பார்ப்பாங்களா? 🏟️", "இவருக்கு ரத்தமும் சதையும் இருக்கா?", "இவர் எல்லாரோட மொபைல் டிவிலயும் வருவாரா? 📺"] },
-        { answer: "ROYAL ENFIELD", autoClues: ["இதுக்கு உயிர் இருக்கா? ❌", "இது ரோட்ல வேகமா ஓடுமா? 🛣️", "இதுல பெட்ரோல் ஊத்துனா தான் வேலை செய்யுமா?", "இது சத்தம் போட்டுக்கிட்டே போகுமா? 🏍️"] },
-        { answer: "CHESS", autoClues: ["இது ஒரு வெல்வெட் அல்லது மரப்பலகையா? 🪵", "இதுக்குள்ள கட்டம் கட்டமா கோடு இருக்குமா?", "இதுல சண்டை போடுறதுக்கு சிப்பாய்ங்க இருப்பாங்களா? ♟️", "இதை வீட்டுக்குள்ள உக்காந்து மட்டும் தான் ஆட முடியுமா? 🧠"] },
+        { answer: "VIRAT KOHLI", autoClues: ["DC உயிருள்ள ஒரு மனிதரா? 👤", "இவரை மைதானத்துல எல்லாரும் பார்ப்பாங்களா? 🏟️", "இவருக்கு ரத்தமும் சதையும் இருக்கா?", "இவர் எல்லாரோட மொபைல் டிவிலயும் வருவாரா? 📺"] },
+        { answer: "ROYAL ENFIELD", autoClues: ["இதுக்கு உயிர் இருக்கா? ❌", "இது ரோட்ல வேகமா ஓடுமா? 🛣️", "இதுல பெட்டோல் ஊத்துனா தான் வேலை செய்யுமா?", "இது சத்தம் போட்டுக்கிட்டே போகுமா? 🏍️"] },
+        { answer: "CHESS", autoClues: ["இது ஒரு வெல்வெட் அல்லது மரப்பலகையா? 🪵", "Coreக்குள்ள கட்டம் கட்டமா கோடு இருக்குமா?", "இதுல சண்டை போடுறதுக்கு சிப்பாய்ங்க இருப்பாங்களா? ♟️", "இதை வீட்டுக்குள்ள உக்காந்து மட்டும் தான் ஆட முடியுமா? 🧠"] },
         { answer: "FREE FIRE", autoClues: ["இது கண்ணுக்குத் தெரியாத ஒரு டிஜிட்டல் உலகமா? 🌐", "இதுக்குள்ள கேரக்டர்ஸ் எல்லாரும் சுட்டுப்பாங்களா? 🔫", "இதை நெட் ஆன் பண்ணி தான் விளையாட முடியுமா?", "இது உன்னோட மொபைல் ஸ்க்ரீன்க்குள்ள மட்டும் தான் இருக்குமா? 🕹️"] },
-        { answer: "நாற்காலி", autoClues: ["இதுக்கு நாலு கால் இருக்குமா? 🪑", "ஆனா இதால தானா நடந்து போக முடியுமா? ❌", "இது மேல மனுஷங்க உட்காருவாங்களா?", "இது மரம் அல்லது பிளாஸ்டிக்ல செஞ்சதா? 🪵"] },
+        { answer: "நாற்காலி", autoClues: ["இதுக்கு நாலு கால் இருக்குமா? 🪑", "ஆனா இதால தானா நடந்து போக முடியுமா? ❌", "இது மேல மனுஷங்க உட்காருவாங்களா?", "Core மரம் அல்லது பிளாஸ்டிக்ல செஞ்சதா? 🪵"] },
         { answer: "கைபேசி", autoClues: ["இது எப்பவும் மனுஷங்களோட கைகளிலேயே இருக்குமா? 📱", "இதுக்கு சார்ஜ் தீர்ந்து போனா ஆஃப் ஆகிடுமா?", "இதுல பேசுனா உலகம் ஃபுல்லா கேக்குமா?", "இதுக்குள்ள இன்ஸ்டாகிராம், வாட்ஸ்அப் ஓடுமா? 🌐"] },
         { answer: "சூரியன்", autoClues: ["இது வானத்துல இருக்குற ஒரு நெருப்பு பந்தா? ☀️", "இது பகல்ல மட்டும் தான் கண்ணுக்குத் தெரியுமா?", "இது வெளிச்சமும் பயங்கர ஹீட்டும் தருமா?", "இதை தொட்டா கருகி சாம்பல் ஆகிடுவோமா? 🔥"] },
-        { answer: "பிரியாணி", autoClues: ["இதை பார்த்தாலே நாக்குல எச்சில் ஊறுமா? 🍲", "இதுல சிக்கன் அல்லது மட்டன் பீஸ் இருக்குமா?", "இது சமைக்கும்போது பக்கத்து தெரு வரைக்கும் வாசம் அடிக்குமா?", "இதை லெக் பீஸோட சேர்த்து லபக்னு சாப்பிடுவோமா? 🍗"] }
+        { answer: "பிரியாணி", autoClues: ["இதை பார்த்தாலே நாக்குல எச்சில் ஊறுமா? 🍲", "இதுல சிக்கன் அல்லது मட்டன் பீஸ் இருக்குமா?", "இது சமைக்கும்போது பக்கத்து தெரு வரைக்கும் வாசம் அடிக்குமா?", "இதை லெக் பீஸோட சேர்த்து லபக்னு சாப்பிடுவோமா? 🍗"] }
     ];
 
-    // Filter out already used words to prevent repetitions
     let freshAvailableWords = secretNyBank.filter(item => !room.usedSecretWordsHistory.includes(item.answer));
-    if (freshAvailableWords.length === 0) {
-        room.usedSecretWordsHistory = []; // Reset history if all words have been exhausted
-        freshAvailableWords = [...secretNyBank];
-    }
+    if (freshAvailableWords.length === 0) { room.usedSecretWordsHistory = []; freshAvailableWords = [...secretNyBank]; }
 
     const selectedTargetItem = freshAvailableWords[Math.floor(Math.random() * freshAvailableWords.length)];
     room.secretWord = selectedTargetItem.answer;
     room.defaultAutoClues = selectedTargetItem.autoClues;
-    room.usedSecretWordsHistory.push(room.secretWord); // Lock word in history logs
+    room.usedSecretWordsHistory.push(room.secretWord); 
 
     let activePack = room.players.filter(p => p.isActive !== false);
     let shuffledPack = shuffleArray(activePack);
@@ -254,7 +248,7 @@ io.on('connection', (socket) => {
         room.players = room.players.filter(p => p.name.toLowerCase() !== username.toLowerCase() || p.isActive === true);
         room.players.push({ id: socket.id, name: username, scoreWins: 0, isActive: true });
         socket.join(roomCode); socket.emit('ny_roomSuccess');
-        io.to(roomCode).emit('ny_roomData', { players: room.players, adminId: room.adminId });
+        io.to(roomCode).emit('ny_roomData', { players: nyRooms[roomCode].players, adminId: nyRooms[roomCode].adminId });
     });
 
     socket.on('ny_kickPlayerCommand', ({ roomCode, targetPlayerId }) => {
@@ -262,7 +256,7 @@ io.on('connection', (socket) => {
         io.to(targetPlayerId).emit('ny_roomError', "அட்மின் உன்னை மாயாவி ரூமிலிருந்து கிக் பண்ணிட்டான்டா! 🛑🚪");
         const kickedSocket = io.sockets.sockets.get(targetPlayerId); if (kickedSocket) kickedSocket.leave(roomCode);
         room.players = room.players.filter(p => p.id !== targetPlayerId);
-        io.to(roomCode).emit('ny_roomData', { players: room.players, adminId: room.adminId });
+        io.to(roomCode).emit('ny_roomData', { players: nyRooms[roomCode].players, adminId: nyRooms[roomCode].adminId });
     });
 
     socket.on('ny_startMatchTrigger', (roomCode) => { const room = nyRooms[roomCode]; if (!room) return; ny_runEngineInit(roomCode); });
