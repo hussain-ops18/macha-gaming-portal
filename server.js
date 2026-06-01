@@ -150,7 +150,7 @@ function ny_runEngineInit(roomCode) {
     if(room.turnTimeout) clearTimeout(room.turnTimeout);
     if (!room.usedSecretWordsHistory) room.usedSecretWordsHistory = [];
 
-    // ⚡ KHADHAR'S COMMAND: STRICT ATRIBUTE TRAIT FILTER CHANNELS ONLY
+    // ⚡ FIXED TRAIT MAP LOCK
     const globalFixedQuestionsPool = [
         "இது உயிருள்ள ஒன்றா? ❓",
         "இதால தானா ஓடவோ அல்லது நடந்து போகவோ முடியுமா? ❓",
@@ -158,7 +158,7 @@ function ny_runEngineInit(roomCode) {
         "இது நிலத்தில் வாழுமா அல்லது நிலத்தில் நிலையா இருக்குற ஒரு பொருளா? ❓"
     ];
 
-    // ⚡ 80+ MASTER DATABASE: DENSELY TRACKED WITH EVERY PHONETIC THANGLISH VARIANT SLANG
+    // ⚡ 80+ SPECIFIC CATEGORY MASTER DICTIONARY
     const secretNyBank = [
         // 🎬 ACTORS
         { answerDisplay: "VIRAT KOHLI (விராட் கோலி)", validAnswers: ["VIRAT KOHLI", "VIRAT", "KOHLI", "விராட் கோலி", "கோலி", "விராட்", "VIRATKOHLI", "VIRAAT"] },
@@ -191,7 +191,7 @@ function ny_runEngineInit(roomCode) {
         { answerDisplay: "PAROTTA (பரோட்டா)", validAnswers: ["PAROTTA", "POROTTA", "பரோட்டா", "புரோட்டா", "BAROTTA", "PAROTA"] },
         { answerDisplay: "DOSA (தோசை)", validAnswers: ["DOSA", "தோசை", "தோஸை", "DOSAI", "THOSAI", "THOSA"] },
         { answerDisplay: "ICE CREAM (ஐஸ்கிரீம்)", validAnswers: ["ICE CREAM", "ICECREAM", "ஐஸ்கிரீம்", "குல்பி", "ICE CRAM", "AYIS KREEM", "AYISKREEM"] },
-        { answerDisplay: "COFFEE (காபி)", validAnswers: ["COFFEE", "காபி", "TEA", "டீ", "CHA", "KAAPI", "KAPI", "COFI"] },
+        { answerDisplay: "COFFEE (கா比)", validAnswers: ["COFFEE", "காபி", "TEA", "டீ", "CHA", "KAAPI", "KAPI", "COFI"] },
         { answerDisplay: "MILK (பால்)", validAnswers: ["MILK", "பால்", "PAAL"] },
         { answerDisplay: "EGG (முட்டை)", validAnswers: ["EGG", "முட்டை", "முட்டே", "MUTTAI", "MUTTE"] },
         { answerDisplay: "BREAD (பிரெட் / ரொட்டி)", validAnswers: ["BREAD", "பிரெட்", "ரொட்டி", "BERAD", "ROTTI", "ROTI"] },
@@ -207,7 +207,7 @@ function ny_runEngineInit(roomCode) {
         { answerDisplay: "JACKFRUIT (பலாப்பழம்)", validAnswers: ["JACKFRUIT", "பலாப்பழம்", "பலா", "PALAAPAZHAM", "PALAPALAM", "PALAA"] },
         
         // 📱 PRODUCTS & GADGETS
-        { answerDisplay: "ROYAL ENFIELD (புலետ / ராயல் என்பீல்ட்)", validAnswers: ["ROYAL ENFIELD", "BULLET", "RE", "புலெட்", "ராயல் என்பீல்ட்", "பைக்", "ROYALENFIELD", "BIKE", "ROIYAL", "POLET"] },
+        { answerDisplay: "ROYAL ENFIELD (புலெட் / ராயல் என்பீல்ட்)", validAnswers: ["ROYAL ENFIELD", "BULLET", "RE", "புலெட்", "ராயல் என்பீல்ட்", "பைக்", "ROYALENFIELD", "BIKE", "ROIYAL", "POLET"] },
         { answerDisplay: "OPPO (ஒப்போ மொபைல்)", validAnswers: ["OPPO", "ஒப்போ", "OPPO PHONE", "OPO"] },
         { answerDisplay: "VIVO (விவோ மொபைல்)", validAnswers: ["VIVO", "விவோ", "VIVO PHONE", "WIWO"] },
         { answerDisplay: "IPHONE (ஐபோன் / ஆப்பிள் போன்)", validAnswers: ["IPHONE", "APPLE PHONE", "ஐபோன்", "AIPL PHONE", "EYEPHONE"] },
@@ -215,7 +215,7 @@ function ny_runEngineInit(roomCode) {
         { answerDisplay: "BICYCLE (சைக்கிள் / மிதிவண்டி)", validAnswers: ["BICYCLE", "CYCLE", "சைக்கிள்", "மிதிவண்டி", "SAIKIL", "MITHIVANDI"] },
         { answerDisplay: "GOLD (தங்கம்)", validAnswers: ["GOLD", "தங்கம்", "JEWELRY", "THANGAM", "GOLDU"] },
         { answerDisplay: "WATCH (கடிகாரம் / வாட்ச்)", validAnswers: ["WATCH", "SMARTWATCH", "கடிகாரம்", "வாட்ச்", "TIME", "VAATCH", "KADIGARAM"] },
-        { answerDisplay: "PEN (பேனா)", validAnswers: ["PEN", "பேனா", "PENCIL", "பென்சில்", "PAENA", "PAENAA", "PENSIL"] },
+        { answerDisplay: "PEN (பேனா)", validAnswers: ["PEN", "பேனா", "PENCIL", "பெンசில்", "PAENA", "PAENAA", "PENSIL"] },
         { answerDisplay: "SHOES (காலணி / ஷூ)", validAnswers: ["SHOES", "SHOE", "ஷூ", "காலணி", "SNEAKERS", "SHOO", "KAALANI"] },
         
         // 📺 APPLIANCES
@@ -273,9 +273,14 @@ function ny_runEngineInit(roomCode) {
     room.defaultAutoClues = [...globalFixedQuestionsPool]; 
     room.usedSecretWordsHistory.push(room.secretWordDisplay); 
 
+    // 🧼 NEW PURE DEEP-MEMORY OBJECT BREAK DESTRUCTURING
     let activePack = room.players.filter(p => p.isActive !== false);
-    let shuffledPack = shuffleArray(activePack);
-    const targetSecretPlayerId = shuffledPack[0].id;
+    
+    // 🧬 THE FIX: Break references completely to ensure 100% dynamic randomization!
+    let pureClonedPlayersList = activePack.map(player => ({ id: player.id, name: player.name, scoreWins: player.scoreWins || 0, isActive: true }));
+    let thoroughlyShuffledPlayers = shuffleArray(shuffleArray(shuffleArray(pureClonedPlayersList)));
+    
+    const targetSecretPlayerId = thoroughlyShuffledPlayers[0].id;
 
     room.players.forEach(p => {
         if(p.id === targetSecretPlayerId) { p.role = "Secret Target 👑"; p.word = room.secretWordDisplay; } 
@@ -426,7 +431,6 @@ io.on('connection', (socket) => {
         io.to(cleanCode).emit('ny_questionsLogUpdated', { log: room.questionsLog });
     });
 
-    // 🌟 THE PHONETIC THANGLISH EXTENSION MAPPING INTERCEPTOR LIVE
     socket.on('ny_submitFinalGuess', ({ roomCode, guessedWord }) => {
         const cleanCode = roomCode.toString().trim().toUpperCase(); 
         const room = nyRooms[cleanCode]; 
@@ -434,7 +438,7 @@ io.on('connection', (socket) => {
         if (!room || room.revealedWinner) return;
         const player = room.players.find(p => p.id === socket.id); if (!player) return;
 
-        let cleanGuess = guessedWord.toString().trim().toUpperCase().replace(/\s+/g, ""); // Remove interior whitespace
+        let cleanGuess = guessedWord.toString().trim().toUpperCase().replace(/\s+/g, ""); 
         let isCorrectMatch = false;
 
         if (room.secretWordValidList && room.secretWordValidList.length > 0) {
