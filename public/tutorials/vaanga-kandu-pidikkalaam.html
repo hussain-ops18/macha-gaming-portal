@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Field Guide · Vaanga Kandu Pidikkalaam</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
+</head>
+<body class="tutorial-page" data-tutorial="spy">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/games/vaanga-kandu-pidikkalaam/index.html">← Game room</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <main class="tutorial-shell">
+        <section class="tutorial-hero" data-mark="01">
+            <div class="tutorial-hero-copy">
+                <div class="tutorial-eyebrow">Field guide 01 · sketchbook deduction</div>
+                <h1>Read the sketches.<br>Find the spy.</h1>
+                <p>Everyone who draws sees a prompt—but the spy gets a different one. Detectives wait for the sketches, compare what they see, and decide who drew the odd clue.</p>
+            </div>
+            <aside class="tutorial-stamp">
+                <span>DRAWING WINDOW</span>
+                <strong>60 sec</strong>
+                <small>Sketching ends before detectives receive the submitted drawings for the vote.</small>
+            </aside>
+        </section>
+        <nav class="tutorial-nav" aria-label="Field guide sections">
+            <a href="#roles">The roles</a><a href="#round">Round flow</a><a href="#example">Example</a><a href="#finish">How it ends</a>
+        </nav>
+        <section class="tutorial-section" id="roles">
+            <div class="tutorial-section-heading">
+                <h2>Three roles. One mismatch.</h2>
+                <p>The server assigns roles at the start of the round. The prompts stay private while the drawings are being made.</p>
+            </div>
+            <div class="tutorial-roles">
+                <article class="tutorial-card"><span class="tutorial-card-mark">T</span><h3>The drawing team</h3><p>Receive the team target and draw it without giving the spy an easy tell.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">S</span><h3>The spy</h3><p>Receive a different decoy prompt and draw along, trying to blend in with the team.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">D</span><h3>The detectives</h3><p>Do not receive either prompt or draw. Wait for the submitted sketches, then vote for the spy.</p></article>
+            </div>
+        </section>
+        <section class="tutorial-section" id="round">
+            <div class="tutorial-section-heading">
+                <h2>How a round unfolds</h2>
+                <p>Keep your prompt to yourself. The reveal happens after the drawing phase—not live.</p>
+            </div>
+            <ol class="tutorial-steps">
+                <li><div><h3>Get your role and prompt</h3><p>The team receives one target, while the spy receives a different decoy. Detectives are assigned separately.</p></div></li>
+                <li><div><h3>Draw before time runs out</h3><p>Team members and the spy use the 60-second drawing window. Detectives cannot draw in this phase.</p></div></li>
+                <li><div><h3>Compare the submitted sketches</h3><p>When drawing ends, the detective view receives the drawings that were submitted. Look for the sketch that fits the decoy instead of the team's prompt.</p></div></li>
+                <li><div><h3>Cast the detective vote</h3><p>Detectives choose the player they believe is the spy. The result is calculated from the detective votes.</p></div></li>
+            </ol>
+        </section>
+        <section class="tutorial-section" id="example">
+            <div class="tutorial-example" data-example-mark="SKETCH">
+                <div class="tutorial-example-label">A table-side example</div>
+                <h3>Two clues look close—one is still wrong.</h3>
+                <p>Suppose the team draws its shared target while the spy draws the decoy. Once both sketches are submitted, detectives compare them and vote for the player whose drawing fits the odd prompt. Detectives only see the submitted drawings in the voting phase.</p>
+            </div>
+        </section>
+        <section class="tutorial-section" id="finish">
+            <div class="tutorial-section-heading">
+                <h2>What decides the winner?</h2>
+                <p>The team's vote must be unanimous among the detectives assigned for that round.</p>
+            </div>
+            <div class="tutorial-facts">
+                <article class="tutorial-card"><span class="tutorial-card-mark">✓</span><h3>Team victory</h3><p>Every recorded detective vote identifies the spy.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">×</span><h3>Spy victory</h3><p>At least one detective vote does not identify the spy.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">!</span><h3>Remember</h3><p>Detectives do not receive live drawing strokes or the secret prompt.</p></article>
+            </div>
+        </section>
+        <footer class="tutorial-footer">
+            <p>Ready to read between the lines?</p>
+            <a class="game-guide-link" href="/hub.html">Choose a game <span class="arrow" aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
+</body>
+</html>

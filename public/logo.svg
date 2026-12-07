@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Macha Arena logo">
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF21A"/>
+      <stop offset="1" stop-color="#A66BFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 4 82 18v27c0 22-13 38-34 47C27 83 14 67 14 45V18L48 4Z" fill="#171717" stroke="url(#g)" stroke-width="4"/>
+  <path d="M27 64V32l21 20 21-20v32" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="5" fill="#FFF21A"/>
+</svg>

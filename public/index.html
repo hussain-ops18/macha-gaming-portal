@@ -1,76 +1,321 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Macha Gaming Portal - Authentication Entry 🎮🔐</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Macha Arena - Enter the Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
     <style>
-        body { font-family: 'Poppins', sans-serif; background: radial-gradient(circle, #111e36 0%, #070d1a 100%); color: #fff; text-align: center; margin: 0; padding: 15px; min-height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-        .auth-container { max-width: 420px; width: 100%; padding: 30px; background: rgba(22, 36, 71, 0.7); backdrop-filter: blur(12px); border-radius: 20px; border: 2px solid rgba(0, 255, 245, 0.2); box-shadow: 0 15px 35px rgba(0,0,0,0.5); box-sizing: border-box; }
-        h1 { color: #00fff5; margin-top: 0; font-size: 1.8rem; text-shadow: 0 0 10px rgba(0, 255, 245, 0.3); }
-        input.auth-field { padding: 14px; margin: 10px 0; border: 2px solid #1f4068; background: #162447; color: #fff; border-radius: 10px; width: 100%; font-size: 1rem; outline: none; box-sizing: border-box; text-align: center; }
-        input.auth-field:focus { border-color: #00fff5; }
-        button.auth-btn { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: black; border: none; padding: 14px; border-radius: 10px; width: 100%; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top: 15px; box-shadow: 0 5px 15px rgba(56, 239, 125, 0.3); transition: 0.2s; }
-        button.auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(56, 239, 125, 0.5); }
-        .toggle-link { color: #00fff5; cursor: pointer; margin-top: 15px; display: inline-block; font-size: 0.9rem; text-decoration: underline; }
+        body {
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 18px;
+        }
+        .shell {
+            width: min(1040px, 100%);
+            min-height: min(720px, calc(100svh - 36px));
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            overflow: hidden;
+            background: var(--arena-surface);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(24px);
+        }
+        .story {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 42px;
+            overflow: hidden;
+            border-right: 1px solid var(--line);
+        }
+        .story::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -150px;
+            bottom: -190px;
+            border-radius: 50%;
+            background: conic-gradient(from 160deg, var(--cyan), var(--violet), var(--pink), transparent 75%);
+            filter: blur(60px);
+            opacity: .22;
+        }
+        .brand-name { font-size: 25px; }
+        .story h1 {
+            max-width: 520px;
+            margin: 60px 0 16px;
+            font-size: clamp(42px, 6vw, 78px);
+            line-height: .96;
+            letter-spacing: -.065em;
+        }
+        .story h1 em { padding:0 .08em; color:var(--arena-black); background:var(--arena-yellow); border-radius:4px; font-style:normal; }
+        .story-copy { max-width: 510px; color: var(--muted); line-height: 1.75; }
+        .story-brand-row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+        .curiosity-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .curiosity {
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--arena-muted);
+            background: var(--arena-surface-raised);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .auth-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 38px;
+        }
+        .auth-panel h2 { margin: 0 0 8px; font-size: 28px; }
+        .auth-subtitle { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+        .field { margin-top: 14px; }
+        .field label { display: block; margin: 0 0 7px 3px; color: var(--arena-muted); font-size: 12px; font-weight: 800; }
+        .control { position: relative; }
+        .auth-field {
+            width: 100%;
+            height: 52px;
+            padding: 0 48px 0 15px;
+            border-radius: 14px;
+            font-size: 14px;
+        }
+        .icon-field { padding-left: 44px; }
+        .field-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--arena-paper);
+            z-index: 2;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            color: var(--muted);
+            background: transparent;
+        }
+        #emailField { display: none; }
+        .password-rules {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 10px;
+        }
+        .password-rules.visible { display: grid; }
+        .rule {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .rule::before { content: "○ "; color: var(--arena-muted); }
+        .rule.valid { color: var(--success); }
+        .rule.valid::before { content: "● "; color: var(--success); }
+        .auth-btn {
+            width: 100%;
+            height: 54px;
+            margin-top: 22px;
+            border-radius: 14px;
+        }
+        .auth-links {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 18px;
+            font-size: 12px;
+        }
+        .link-button {
+            padding: 0;
+            color: var(--arena-paper);
+            background: none;
+            border:0;
+        }
+        .status {
+            min-height: 20px;
+            margin: 12px 0 0;
+            color: var(--arena-paper);
+            font-size: 12px;
+            text-align: center;
+            border-radius:8px;
+        }
+        @media (max-width: 820px) {
+            body { place-items: start center; }
+            .shell { grid-template-columns: 1fr; min-height: calc(100svh - 36px); }
+            .story { min-height: 260px; padding: 28px; border-right: 0; border-bottom: 1px solid var(--line); }
+            .story h1 { margin: 34px 0 12px; font-size: clamp(38px, 12vw, 58px); }
+            .story-copy { font-size: 13px; }
+            .curiosity-row { margin-top: 18px; }
+            .auth-panel { padding: 28px 22px; }
+        }
+        @media (max-width: 420px) {
+            body { padding: 0; }
+            .shell { min-height: 100svh; border: 0; border-radius: 0; }
+            .story { min-height: 220px; }
+            .story-brand-row { flex-wrap:wrap; }
+            .password-rules { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
+<main class="shell">
+    <section class="story">
+        <div class="story-brand-row">
+            <div class="brand-lockup">
+                <img src="/logo.svg" alt="" width="48" height="48">
+                <div class="brand-name">MACHA<span>ARENA</span></div>
+            </div>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+                <span data-theme-label>Switch to dark</span>
+            </button>
+        </div>
+        <div>
+            <h1>Every room holds a <em>story.</em></h1>
+            <p class="story-copy">Draw clues, catch a lie, crack a secret identity, or build the longest word chain. Invite your crew or enter a live public pool.</p>
+            <div class="curiosity-row">
+                <div class="curiosity">4 games to play</div>
+                <div class="curiosity">Private & public play</div>
+                <div class="curiosity">Made for your crew</div>
+            </div>
+        </div>
+    </section>
 
-    <div class="auth-container">
-        <h1 id="auth-title">MACHA ARENA LOGIN 🔐</h1>
-        <p id="auth-subtitle" style="color:#94a3b8; font-size:0.9rem; margin-bottom:20px;">Sign in to unlock your virtual gaming hub console.</p>
-        
-        <input type="text" id="usernameField" class="auth-field" placeholder="Enter Username"><br>
-        <input type="password" id="passwordField" class="auth-field" placeholder="Enter Password"><br>
-        
-        <button onclick="handleAuthenticationExecution();" id="submitActionBtn" class="auth-btn">ENTER PORTAL 🚀</button>
-        <br>
-        <span onclick="toggleAuthFormMode();" id="formToggleLabel" class="toggle-link">New user? Create account profile here 🔗</span>
-    </div>
+    <section class="auth-panel">
+        <h2 id="auth-title">Welcome back</h2>
+        <p class="auth-subtitle" id="auth-subtitle">Log in to continue your arena journey.</p>
 
-    <script>
-        let currentAuthModeIsLogin = true;
+        <div class="field">
+            <label for="usernameField">PLAYER NAME</label>
+            <div class="control">
+                <span class="field-icon">◎</span>
+                <input id="usernameField" class="auth-field icon-field" autocomplete="username" placeholder="Your username">
+            </div>
+        </div>
 
-        function toggleAuthFormMode() {
-            currentAuthModeIsLogin = !currentAuthModeIsLogin;
-            document.getElementById('auth-title').innerText = currentAuthModeIsLogin ? "MACHA ARENA LOGIN 🔐" : "CREATE NEW PROFILE 🚀";
-            document.getElementById('submitActionBtn').innerText = currentAuthModeIsLogin ? "ENTER PORTAL 🚀" : "SIGNUP PROFILE 👍";
-            document.getElementById('formToggleLabel').innerText = currentAuthModeIsLogin ? "New user? Create account profile here 🔗" : "Already have profiles? Log in here 🔗";
+        <div class="field" id="emailFieldWrap" style="display:none">
+            <label for="emailField">EMAIL ADDRESS</label>
+            <div class="control">
+                <span class="field-icon">@</span>
+                <input id="emailField" type="email" class="auth-field icon-field" autocomplete="email" placeholder="you@example.com">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="passwordField">PASSWORD</label>
+            <div class="control">
+                <span class="field-icon">◇</span>
+                <input id="passwordField" type="password" class="auth-field icon-field" autocomplete="current-password" placeholder="Enter your password">
+                <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">◉</button>
+            </div>
+            <div class="password-rules" id="passwordRules">
+                <div class="rule" data-rule="length">8+ characters</div>
+                <div class="rule" data-rule="upper">Uppercase letter</div>
+                <div class="rule" data-rule="lower">Lowercase letter</div>
+                <div class="rule" data-rule="number">A number</div>
+            </div>
+        </div>
+
+        <button class="auth-btn" id="submitActionBtn" type="button">ENTER THE ARENA</button>
+        <p class="status" id="authStatus" role="status"></p>
+        <div class="auth-links">
+            <button class="link-button" id="formToggleLabel" type="button">Create account</button>
+            <a class="link-button" href="/account-recovery.html">Forgot password?</a>
+        </div>
+    </section>
+</main>
+
+<script>
+let isLogin = true;
+
+function setStatus(message, isError = true) {
+    const status = document.getElementById('authStatus');
+    status.textContent = message;
+    status.style.color = isError ? 'var(--danger)' : 'var(--success)';
+}
+
+function toggleMode() {
+    isLogin = !isLogin;
+    document.getElementById('auth-title').textContent = isLogin ? 'Welcome back' : 'Create your player';
+    document.getElementById('auth-subtitle').textContent = isLogin ? 'Log in to continue your arena journey.' : 'Build a profile and start collecting wins.';
+    document.getElementById('submitActionBtn').textContent = isLogin ? 'ENTER THE ARENA' : 'CREATE PLAYER';
+    document.getElementById('formToggleLabel').textContent = isLogin ? 'Create account' : 'Back to login';
+    document.getElementById('emailFieldWrap').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('emailField').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('passwordRules').classList.toggle('visible', !isLogin);
+    document.getElementById('passwordField').autocomplete = isLogin ? 'current-password' : 'new-password';
+    setStatus('');
+}
+
+function updatePasswordRules() {
+    const value = document.getElementById('passwordField').value;
+    const checks = {
+        length: value.length >= 8,
+        upper: /[A-Z]/.test(value),
+        lower: /[a-z]/.test(value),
+        number: /\d/.test(value)
+    };
+    Object.entries(checks).forEach(([name, valid]) => {
+        document.querySelector(`[data-rule="${name}"]`).classList.toggle('valid', valid);
+    });
+    return Object.values(checks).every(Boolean);
+}
+
+document.getElementById('formToggleLabel').addEventListener('click', toggleMode);
+document.getElementById('passwordField').addEventListener('input', () => {
+    if (!isLogin) updatePasswordRules();
+});
+document.getElementById('passwordToggle').addEventListener('click', () => {
+    const password = document.getElementById('passwordField');
+    const nextType = password.type === 'password' ? 'text' : 'password';
+    password.type = nextType;
+    document.getElementById('passwordToggle').textContent = nextType === 'password' ? '◉' : '○';
+    document.getElementById('passwordToggle').setAttribute('aria-label', nextType === 'password' ? 'Show password' : 'Hide password');
+});
+
+document.getElementById('submitActionBtn').addEventListener('click', async () => {
+    const username = document.getElementById('usernameField').value.trim();
+    const password = document.getElementById('passwordField').value;
+    const email = document.getElementById('emailField').value.trim();
+    if (!username || !password) return setStatus('Enter both your player name and password.');
+    if (!isLogin && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus('Enter a valid email address.');
+    if (!isLogin && !updatePasswordRules()) return setStatus('Your password does not meet all requirements.');
+
+    const button = document.getElementById('submitActionBtn');
+    button.disabled = true;
+    button.textContent = 'CONNECTING...';
+    try {
+        const response = await fetch(isLogin ? '/api/login' : '/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password, email })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Authentication failed.');
+        if (data.pendingVerification) {
+            setStatus('Account created. Verify the email link before logging in.', false);
+            toggleMode();
+            return;
         }
-
-        async function handleAuthenticationExecution() {
-            const user = document.getElementById('usernameField').value.trim();
-            const pass = document.getElementById('passwordField').value.trim();
-            if (!user || !pass) return alert("Fill username and password fields macha!");
-
-            const endpointUrl = currentAuthModeIsLogin ? '/api/login' : '/api/signup';
-            
-            try {
-                const response = await fetch(endpointUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: user, password: pass })
-                });
-                const data = await response.json();
-                
-                if (data.success) {
-                    localStorage.setItem('machaUsername', data.username);
-                    localStorage.setItem('machaWins', data.wins || "0");
-                    
-                    // CRITICAL PARSING SYNCHRONIZATION FIX: Secure mapping validation tokens on BOTH states loops!
-                    if (data.uid) {
-                        localStorage.setItem('machaUserUID', data.uid);
-                    }
-                    
-                    window.location.replace("./hub.html");
-                } else {
-                    alert(data.error || "Authentication validation block mismatch!");
-                }
-            } catch (err) {
-                alert("Connection pipeline firewall error sync loop!");
-            }
-        }
-    </script>
+        localStorage.setItem('machaUsername', data.username);
+        localStorage.setItem('machaWins', data.wins || '0');
+        if (data.uid) localStorage.setItem('machaUserUID', data.uid);
+        window.location.replace('/hub.html');
+    } catch (error) {
+        setStatus(error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = isLogin ? 'ENTER THE ARENA' : 'CREATE PLAYER';
+    }
+});
+</script>
 </body>
 </html>

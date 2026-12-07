@@ -8,6 +8,8 @@ const finalLeaderboardScreen = document.getElementById('final-leaderboard-screen
 
 const urlParams = new URLSearchParams(window.location.search);
 const dashboardUser = urlParams.get('user') || "Player_" + Math.floor(Math.random() * 1000);
+const autoRoomCode = urlParams.get('room') || "";
+const autoAction = urlParams.get('action') || "";
 
 const roomCodeInput = document.getElementById('roomCode');
 const createBtn = document.getElementById('createBtn');
@@ -24,6 +26,14 @@ document.getElementById('welcome-label').innerHTML = `Welcome <b>${dashboardUser
 let currentRoom = ""; let currentAdminId = ""; let totalMatchRounds = 10;
 let uiTimerInterval = null;
 
+// 📡 AUTO LINK INTERCEPTOR GATING (Url actions handled seamlessly)
+if (autoRoomCode && autoAction === "join") {
+    currentRoom = autoRoomCode.trim().toLowerCase();
+    setTimeout(() => {
+        socket.emit('tp_joinExistingRoom', { roomCode: currentRoom, username: dashboardUser });
+    }, 500);
+}
+
 createBtn.addEventListener('click', () => {
     const code = roomCodeInput.value.trim().toLowerCase(); if (!code) return;
     currentRoom = code; socket.emit('tp_createNewRoom', { roomCode: code, username: dashboardUser });
@@ -35,60 +45,87 @@ joinBtn.addEventListener('click', () => {
 });
 
 socket.on('tp_roomError', (msg) => alert(msg));
-socket.on('tp_roomSuccess', () => { lobbyBox.style.display = "none"; gameArea.style.display = "block"; });
+socket.on('tp_roomSuccess', () => { 
+    lobbyBox.style.display = "none"; 
+    gameArea.style.display = "block"; 
+});
 
 startBtn.addEventListener('click', () => { socket.emit('tp_startMatchTrigger', currentRoom); });
 playAgainMasterBtn.addEventListener('click', () => { socket.emit('tp_playAgainAction', currentRoom); });
 
 socket.on('tp_roomData', ({ players, adminId }) => {
     currentAdminId = adminId;
-    document.getElementById('players-list-display').innerText = players.map(p => p.name).join(', ');
+    
+    const listDisp = document.getElementById('players-list-display');
+    if(listDisp) listDisp.innerText = players.map(p => p.name).join(', ');
+    
     updateLiveScorecardDisplay(players);
-    if (socket.id === adminId) startBtn.style.display = "inline-block";
+    
+    // Admin check logic to display start gate triggers
+    if (socket.id === adminId) {
+        startBtn.style.display = "inline-block";
+    } else {
+        startBtn.style.display = "none";
+    }
 });
 
 function updateLiveScorecardDisplay(playersList) {
-    document.getElementById('scorecard-elements-list').innerHTML = playersList.map(p => `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #ff007f; padding:4px 0;"><span>⚡ ${p.name.toUpperCase()}</span> <span style="color:#00f0ff;">${p.score} PX</span></div>`).join('');
+    const scoreList = document.getElementById('scorecard-elements-list');
+    if (scoreList) {
+        scoreList.innerHTML = playersList.map(p => `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #ff007f; padding:4px 0;"><span>⚡ ${p.name.toUpperCase()}</span> <span style="color:#00f0ff;">${p.score} PX</span></div>`).join('');
+    }
 }
 
 function startUiCountdownTracker(seconds) {
-    let clock = seconds; const disp = document.getElementById('timer-display'); disp.innerText = clock;
+    let clock = seconds; const disp = document.getElementById('timer-display'); 
+    if(disp) disp.innerText = clock;
     clearInterval(uiTimerInterval);
     uiTimerInterval = setInterval(() => {
-        clock--; disp.innerText = clock;
+        clock--; 
+        if(disp) disp.innerText = clock;
         if (clock <= 0) clearInterval(uiTimerInterval);
     }, 1000);
 }
 
 socket.on('tp_nextRoundStarted', ({ round, clues, type }) => {
-    roundFeedbackScreen.style.display = "none"; finalLeaderboardScreen.style.display = "none";
-    gameArea.style.display = "block"; buzzerInputPad.style.display = "none"; textAnswerField.value = "";
+    // Structural matrix updates on next round signal sequence
+    roundFeedbackScreen.style.display = "none"; 
+    finalLeaderboardScreen.style.display = "none";
+    gameArea.style.display = "block"; 
+    buzzerInputPad.style.display = "none"; 
+    textAnswerField.value = "";
     
     document.getElementById('round-title-pill').innerText = `ROUND MATRIX: ${round} / ${totalMatchRounds}`;
-    document.getElementById('category-display').innerText = type;
+    
+    const catDisp = document.getElementById('category-display');
+    if (catDisp) catDisp.innerText = type;
 
     const cluesContainer = document.getElementById('clues-container-layout');
-    cluesContainer.innerHTML = clues.map(clue => `<div class="neon-clue">${clue}</div>`).join(' <span style="font-size:2rem; font-weight:bold; color:#00f0ff;">+</span> ');
+    if (cluesContainer) {
+        cluesContainer.innerHTML = clues.map(clue => `<div class="neon-clue">${clue}</div>`).join(' <span style="font-size:2rem; font-weight:bold; color:#00f0ff;">+</span> ');
+    }
 
     buzzerTriggerBtn.disabled = false;
     buzzerTriggerBtn.innerText = "BUZZ 🚨";
-    startUiCountdownTracker(15); // Starts local 15s visual ticker sync
+    startUiCountdownTracker(15); 
 });
 
 buzzerTriggerBtn.addEventListener('click', () => { socket.emit('tp_buzzerPressed', currentRoom); });
 
 socket.on('tp_buzzerLockedEvent', ({ winnerId, winnerName }) => {
-    clearInterval(uiTimerInterval); // Freeze stopwatch immediately on buzzer strike
-    buzzerTriggerBtn.disabled = true; buzzerTriggerBtn.innerText = `LOCKED: ${winnerName.toUpperCase()} 🔒`;
+    clearInterval(uiTimerInterval); 
+    buzzerTriggerBtn.disabled = true; 
+    buzzerTriggerBtn.innerText = `LOCKED: ${winnerName.toUpperCase()} 🔒`;
 
     if (socket.id === winnerId) {
-        buzzerInputPad.style.display = "block"; document.getElementById('lock-winner-label').innerText = "You"; textAnswerField.focus();
+        buzzerInputPad.style.display = "block"; 
+        document.getElementById('lock-winner-label').innerText = "You"; 
+        textAnswerField.focus();
     } else {
         buzzerInputPad.style.display = "none";
     }
 });
 
-// ================= AUTOMATIC TIMEOUT FLUSH EVENT (No Points Penalty Rule) =================
 socket.on('tp_roundTimeoutExpired', ({ actualAnswer, players }) => {
     clearInterval(uiTimerInterval); buzzerInputPad.style.display = "none"; gameArea.style.display = "none";
     roundFeedbackScreen.style.display = "block";

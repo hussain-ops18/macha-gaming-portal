@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case Notes · Naan Yaarunu Kandu Pudi</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
+</head>
+<body class="tutorial-page" data-tutorial="mystery">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/games/naan-yaarunu-kandu-pudi/index.html">← Game room</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <main class="tutorial-shell">
+        <section class="tutorial-hero" data-mark="03">
+            <div class="tutorial-hero-copy">
+                <div class="tutorial-eyebrow">Case notes 03 · hidden identity</div>
+                <h1>Follow the answers.<br>Find the target.</h1>
+                <p>One player knows the secret identity. The investigators ask questions and read the target’s decisions; the shared log is your trail, not an automatic answer engine.</p>
+            </div>
+            <aside class="tutorial-stamp">
+                <span>MATCH CLOCK</span>
+                <strong>4 min</strong>
+                <small>Investigators take turns with a 30-second question window.</small>
+            </aside>
+        </section>
+        <nav class="tutorial-nav" aria-label="Case notes sections">
+            <a href="#roles">The roles</a><a href="#round">Investigation</a><a href="#example">Example</a><a href="#verdict">Verdict</a>
+        </nav>
+        <section class="tutorial-section" id="roles">
+            <div class="tutorial-section-heading">
+                <h2>One target. A room of questions.</h2>
+                <p>The secret identity is assigned by the server and remains hidden from the investigators.</p>
+            </div>
+            <div class="tutorial-roles">
+                <article class="tutorial-card"><span class="tutorial-card-mark">T</span><h3>Secret target</h3><p>Receives the hidden identity and decides whether each pending question is MATCHED or REJECTED.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">I</span><h3>Investigators</h3><p>Take turns asking a built-in clue or a custom question, then use the shared log to narrow the identity.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">G</span><h3>Anyone may guess</h3><p>A final guess can be submitted by a room player. A correct guess ends the match; wins go to non-target players.</p></article>
+            </div>
+        </section>
+        <section class="tutorial-section" id="round">
+            <div class="tutorial-section-heading">
+                <h2>Build the case, one turn at a time</h2>
+                <p>Questions and target decisions appear in the shared room log. Keep the four-minute match timer in view.</p>
+            </div>
+            <ol class="tutorial-steps">
+                <li><div><h3>Receive your role</h3><p>One player receives the secret target. The remaining players become investigators.</p></div></li>
+                <li><div><h3>Ask on your turn</h3><p>Investigators take turns in sequence. Choose an available clue or submit a custom question during the 30-second turn.</p></div></li>
+                <li><div><h3>Read the target's decision</h3><p>The secret target marks a pending question MATCHED or REJECTED. These labels are the target player's manual choices, not automatic truth checks.</p></div></li>
+                <li><div><h3>Submit a final guess</h3><p>Any room player may submit a guess. A correct guess ends the match; the server checks it against its accepted answer list.</p></div></li>
+                <li><div><h3>Watch the match clock</h3><p>If the full four minutes expire before a correct guess, the secret target wins.</p></div></li>
+            </ol>
+        </section>
+        <section class="tutorial-section" id="example">
+            <div class="tutorial-example" data-example-mark="CASE">
+                <div class="tutorial-example-label">A question path</div>
+                <h3>Start broad. Then narrow.</h3>
+                <p>An investigator asks “Is it alive?” The target chooses MATCHED or REJECTED. Investigators use that choice and the rest of the question log to shape a later guess. The game does not automatically infer or verify the answer to the question.</p>
+            </div>
+        </section>
+        <section class="tutorial-section" id="verdict">
+            <div class="tutorial-section-heading">
+                <h2>How the case closes</h2>
+                <p>There are two current end conditions. The secret target's MATCHED/REJECTED choices are not themselves a win verdict.</p>
+            </div>
+            <div class="tutorial-facts">
+                <article class="tutorial-card"><span class="tutorial-card-mark">✓</span><h3>Correct guess</h3><p>A guess accepted by the server ends the game and awards wins to non-target players.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">4m</span><h3>Time expires</h3><p>If no correct guess ends the round before the four-minute clock, the target wins.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">30s</span><h3>Turn expires</h3><p>The question turn has its own 30-second timer, separate from the total match clock.</p></article>
+            </div>
+        </section>
+        <footer class="tutorial-footer">
+            <p>Keep the questions coming—and keep the target thinking.</p>
+            <a class="game-guide-link" href="/hub.html">Choose a game <span class="arrow" aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
+</body>
+</html>

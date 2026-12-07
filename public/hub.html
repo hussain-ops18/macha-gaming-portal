@@ -1,230 +1,475 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Macha Gaming Portal - Ultra Glass Center 🎮💎</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Macha Arena - Player Hub</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
-        
-        :root {
-            --body-bg: radial-gradient(circle at top left, #f3f7fa 0%, #eef2f7 40%, #e2e8f0 100%);
-            --panel-bg: rgba(255, 255, 255, 0.85);
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --tech-blue: #0066ff;
-            --tech-blue-hover: #0052cc;
-            --glass-surface: rgba(255, 255, 255, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.7);
-            --glass-reflection: inset 0 1px 1px rgba(255, 255, 255, 0.8);
-            --thin-border: rgba(15, 23, 42, 0.05);
-            --premium-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+        body { min-height: 100svh; padding: 18px; }
+        .app-shell { width: min(1180px, 100%); margin: 0 auto; }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
         }
+        .brand-name { font-size: 21px; }
+        .top-actions { display:flex; gap:8px; }
+        .icon-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            color: var(--muted);
+            background: var(--panel);
+            border: 1px solid var(--line);
+        }
+        .dashboard {
+            display:grid;
+            grid-template-columns: 240px minmax(0,1fr) 280px;
+            gap:14px;
+        }
+        .panel {
+            border:1px solid var(--line);
+            border-radius:22px;
+            background:var(--panel);
+            box-shadow:var(--shadow);
+            backdrop-filter:blur(22px);
+        }
+        .games-panel { padding:16px; }
+        .section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+        .section-head h1 { margin:0; font-size:24px; }
+        .section-head span { padding:6px 9px; color:var(--arena-black); background:var(--arena-yellow); border-radius:999px; font-size:10px; font-weight:800; }
+        .game-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .game-card {
+            position:relative;
+            min-height:210px;
+            overflow:hidden;
+            padding:18px;
+            border:1px solid var(--line);
+            border-radius:18px;
+            background:var(--arena-surface-raised);
+            cursor:pointer;
+            transition:.22s ease;
+        }
+        .game-card:hover { transform:translateY(-4px); border-color:rgba(255,242,26,.38); }
+        .game-launch:focus-visible,
+        .icon-button:focus-visible,
+        .room-grid input:focus-visible,
+        .room-grid button:focus-visible {
+            outline:3px solid var(--arena-yellow);
+            outline-offset:3px;
+        }
+        .game-card-actions { display:flex; align-items:center; gap:9px; margin-top:17px; }
+        .game-launch { min-height:38px; padding:0 13px; border:0; border-radius:10px; color:var(--arena-black); background:var(--arena-yellow); font-size:11px; }
+        .game-card-guide { color:var(--arena-paper); font-size:11px; font-weight:700; text-decoration:none; }
+        .game-card-guide:hover { text-decoration:underline; text-decoration-color:var(--arena-violet); text-underline-offset:4px; }
+        .game-card h2 { margin:22px 0 7px; font-size:17px; line-height:1.1; }
+        .game-card p { max-width:240px; margin:0; color:var(--muted); font-size:11px; line-height:1.55; }
+        .game-meta { display:flex; gap:6px; margin-top:14px; }
+        .pill { padding:6px 8px; border:1px solid var(--line); border-radius:999px; color:var(--arena-muted); font-size:9px; font-weight:800; }
 
-        body { font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text-main); margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; box-sizing: border-box; padding-bottom: 90px; }
-        *, *::before, *::after { box-sizing: border-box; }
-
-        .macha-whatsapp-bottom-dock { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 440px; height: 62px; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 18px; display: flex; flex-direction: row; justify-content: space-around; align-items: center; z-index: 900; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); box-shadow: 0 12px 35px -10px rgba(15, 23, 42, 0.12), var(--glass-reflection); padding: 0 8px; }
-        .dock-action-tab-node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 60px; height: 48px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease; color: var(--text-muted); -webkit-tap-highlight-color: transparent; }
-        .dock-action-icon { font-size: 1.2rem; }
-        .dock-action-label { font-size: 0.65rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
-        .dock-action-tab-node.active-dock-tab-glow { color: var(--tech-blue); background: rgba(255,255,255,0.8); border-color: var(--glass-border); }
-
-        .vscode-expanded-sliding-panel { position: fixed; left: 50%; transform: translateX(-50%) translateY(120%); bottom: 90px; width: calc(100% - 32px); max-width: 440px; height: 55vh; max-height: 420px; background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 20px; z-index: 850; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 -15px 40px rgba(15, 23, 42, 0.05), var(--glass-reflection); transition: transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); text-align: left; overflow-y: auto; }
-        .vscode-expanded-sliding-panel.active-panel-slide { transform: translateX(-50%) translateY(0); }
-
-        .panel-block-heading { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: var(--text-main); border-bottom: 1px solid var(--thin-border); padding-bottom: 8px; font-weight: 700; margin-top: 0; }
-        .profile-avatar-row { display: flex; align-items: center; gap: 12px; }
-        .profile-avatar-circle { width: 42px; height: 42px; border-radius: 10px; background: var(--tech-blue); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
-        .stat-grid-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.82rem; border-bottom: 1px solid rgba(15, 23, 42, 0.02); }
-        .document-text-container-block { font-size: 0.78rem; line-height: 1.5; color: var(--text-muted); background: rgba(255, 255, 255, 0.4); padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); border-left: 3px solid var(--tech-blue); text-align: justify; }
-
-        .macha-mainframe-wrapper { width: 100%; max-width: 760px; padding: 30px 20px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; }
-        h1.portal-main-heading { font-family: 'Space Grotesk', sans-serif; color: var(--text-main); font-size: 2.1rem; letter-spacing: -0.5px; margin: 0 0 4px 0; font-weight: 700; text-align: left; }
-        div.portal-sub-caption { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px; text-align: left; }
-
-        .premium-deck-stripes-container { display: flex; flex-direction: column; gap: 14px; width: 100%; text-align: left; margin-bottom: 25px; }
-
-        .sleek-horizontal-ribbon-card { width: 100%; background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 20px; transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: var(--premium-shadow), var(--glass-reflection); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-        .ribbon-meta-info-block { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-        h2.ribbon-game-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0; font-size: 1.1rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-        p.ribbon-game-desc { color: var(--text-muted); font-size: 0.82rem; line-height: 1.4; margin: 0; }
-
-        .omnitrix-ignition-btn { min-width: 120px; border: none; background: #0f172a; color: #ffffff; padding: 11px 18px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; text-transform: uppercase; transition: all 0.2s ease; text-align: center; }
-        .sleek-horizontal-ribbon-card:hover .omnitrix-ignition-btn { background: var(--tech-blue); box-shadow: 0 4px 10px rgba(0, 102, 255, 0.15); }
-
-        .recent-crew-sub-panel { background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px 20px; box-shadow: var(--premium-shadow), var(--glass-reflection); width: 100%; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); text-align: left; }
-        .recent-crew-sub-panel h3 { font-family: 'Space Grotesk', sans-serif; margin: 0 0 10px 0; font-size: 0.9rem; color: var(--text-main); border-bottom: 1px solid var(--thin-border); padding-bottom: 6px; font-weight: 700; }
-        
-        .social-list-container { max-height: 120px; overflow-y: auto; line-height: 1.5; min-height: 45px; }
-        .social-row-node { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.01); font-size: 0.85rem; }
-        .node-uid-label { font-family: monospace; color: var(--text-muted); font-size: 0.72rem; margin-left: 4px; font-weight: bold; background: rgba(15,23,42,0.03); padding: 2px 4px; border-radius: 4px; }
-        
-        .search-trigger-badge-btn { background: var(--text-main); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-weight: 700; width: 100%; margin-top: 8px; }
-        .add-friend-field { width: 100%; background: rgba(15, 23, 42, 0.02); border: 1px solid rgba(15, 23, 42, 0.06); padding: 10px; color: var(--text-main); border-radius: 8px; font-family: monospace; font-size: 0.85rem; outline: none; text-align: center; }
-        .action-icon-btn { background: rgba(0, 102, 255, 0.04); border: 1px solid rgba(0, 102, 255, 0.1); color: var(--tech-blue); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
-
-        .room-manager-overlay-pane { display: none; position: fixed; width: 100%; height: 100%; top: 0; left: 0; background: rgba(15, 23, 42, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 999; align-items: center; justify-content: center; }
-        .room-modal-box { background: rgba(255, 255, 255, 0.85); border: 1px solid var(--glass-border); border-radius: 22px; padding: 25px; width: 92%; max-width: 380px; box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.15), var(--glass-reflection); text-align: center; }
-        .modal-btn { width: 100%; padding: 11px; margin: 4px 0; border: none; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-        .btn-create { background: var(--tech-blue); color: #fff; }
-        .btn-join { background: #0f172a; color: #fff; }
-        .btn-close { background: rgba(15, 23, 42, 0.04); color: var(--text-muted); margin-top: 8px; }
-
-        @media (max-width: 480px) {
-            .macha-mainframe-wrapper { padding: 20px 14px; }
-            h1.portal-main-heading { font-size: 1.6rem; }
-            .sleek-horizontal-ribbon-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px 18px; border-radius: 16px; }
-            p.ribbon-game-desc { -webkit-line-clamp: 3; font-size: 0.78rem; }
-            .omnitrix-ignition-btn { width: 100%; padding: 10px; font-size: 0.8rem; }
-            .room-modal-box { padding: 20px 16px; border-radius: 18px; }
+        .modal {
+            position:fixed;
+            inset:0;
+            z-index:20;
+            display:none;
+            place-items:center;
+            padding:18px;
+            background:rgba(2,8,23,.76);
+            backdrop-filter:blur(16px);
+        }
+        .modal.open { display:grid; }
+        .modal-card { width:min(430px,100%); padding:22px; border:1px solid var(--line); border-radius:22px; background:var(--panel-strong); box-shadow:var(--shadow); }
+        .modal-card h2 { margin:0 0 6px; font-size:20px; }
+        .modal-card p { margin:0 0 16px; color:var(--muted); font-size:12px; }
+        .room-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .room-grid input { height:48px; width:100%; padding:0 12px; border-radius:12px; text-transform:uppercase; }
+        .room-grid button { min-height:48px; border-radius:12px; }
+        .public-btn { width:100%; height:48px; margin-top:10px; border-radius:12px; background:var(--arena-violet) !important; }
+        .close-btn { width:100%; height:42px; margin-top:8px; border-radius:12px; color:var(--muted); background:var(--arena-surface-raised); }
+        .toast {
+            position:fixed;
+            left:50%;
+            bottom:18px;
+            z-index:30;
+            max-width:min(420px,calc(100% - 36px));
+            transform:translate(-50%,130%);
+            padding:12px 16px;
+            border:1px solid var(--line);
+            border-radius:14px;
+            background:var(--panel-strong);
+            box-shadow:var(--shadow);
+            font-size:12px;
+            transition:.25s ease;
+        }
+        .toast.show { transform:translate(-50%,0); }
+        @media (max-width:980px) {
+            .dashboard { grid-template-columns:220px minmax(0,1fr); }
+        }
+        @media (max-width:720px) {
+            body { padding:10px 10px 24px; }
+            .dashboard { grid-template-columns:1fr; }
+            .game-grid { grid-template-columns:1fr; }
+            .game-card { min-height:180px; }
+            .room-grid { grid-template-columns:1fr; }
+        }
+        body.hub-page {
+            padding:16px clamp(12px,4vw,48px) 56px;
+            background:
+                radial-gradient(ellipse at 92% 8%,rgba(166,107,255,.14),transparent 30rem),
+                radial-gradient(ellipse at 8% 68%,rgba(255,242,26,.1),transparent 26rem),
+                var(--arena-canvas);
+        }
+        .hub-page .app-shell { width:min(1260px,100%); }
+        .hub-page .topbar { min-height:64px; margin-bottom:22px; }
+        .hub-page .brand-name { font-size:17px; }
+        .hub-nav { display:flex; align-items:center; gap:clamp(16px,3vw,34px); margin-left:auto; margin-right:28px; }
+        .hub-nav a {
+            color:var(--arena-muted);
+            font:700 11px "Space Grotesk",sans-serif;
+            text-decoration:none;
+            transition:color .18s ease;
+        }
+        .hub-nav a:hover,.hub-nav a:focus-visible { color:var(--arena-paper); }
+        .hub-nav a:focus-visible { outline:2px solid var(--arena-violet); outline-offset:5px; border-radius:2px; }
+        .hub-page .top-actions { align-items:center; }
+        .hub-page .icon-button {
+            display:grid; place-items:center;
+            color:var(--arena-paper); background:var(--arena-surface); border:1px solid var(--arena-line); text-decoration:none;
+        }
+        .dashboard { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:stretch; gap:18px; }
+        .games-panel {
+            position:relative;
+            isolation:isolate;
+            grid-column:1/-1;
+            padding:clamp(28px,5vw,58px) clamp(18px,4vw,48px) 42px;
+            overflow:hidden;
+            border:1px solid rgba(247,245,239,.1);
+            border-radius:30px;
+            color:#F7F5EF;
+            background:
+                radial-gradient(ellipse at 50% 1%,rgba(166,107,255,.32),transparent 27rem),
+                radial-gradient(ellipse at 100% 100%,rgba(255,242,26,.12),transparent 25rem),
+                #171717;
+            box-shadow:0 28px 80px rgba(23,23,23,.18);
+        }
+        .games-panel::before,.games-panel::after { position:absolute; z-index:-1; pointer-events:none; content:""; }
+        .games-panel::before {
+            width:310px; height:310px; top:27%; left:-210px;
+            border:1px solid rgba(166,107,255,.22); border-radius:50%;
+            box-shadow:0 0 0 34px rgba(166,107,255,.025),0 0 0 70px rgba(166,107,255,.02);
+        }
+        .games-panel::after {
+            width:180px; height:180px; right:-120px; bottom:10%;
+            border:1px solid rgba(255,242,26,.2); transform:rotate(35deg);
+            box-shadow:0 0 0 24px rgba(255,242,26,.025);
+        }
+        .section-head { flex-direction:column; gap:13px; margin:0 auto 46px; text-align:center; }
+        .section-head span { order:-1; padding:0; color:#FFF21A; background:transparent; font-size:10px; letter-spacing:.2em; }
+        .section-head h1 {
+            max-width:790px; margin:0; color:#F7F5EF;
+            font:700 clamp(38px,6.2vw,72px)/.98 "Space Grotesk",sans-serif;
+            letter-spacing:-.065em;
+        }
+        .section-head p { max-width:520px; margin:0; color:rgba(247,245,239,.7); font-size:14px; line-height:1.7; }
+        .game-grid { grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:clamp(12px,2.2vw,26px); }
+        .game-card {
+            min-height:0; padding:0; overflow:visible; border:0; border-radius:20px;
+            background:transparent; cursor:default; box-shadow:0 16px 34px rgba(0,0,0,.2);
+            transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;
+        }
+        .game-card:nth-child(1) { transform:translateY(13px) rotate(-2deg); }
+        .game-card:nth-child(2) { transform:translateY(-2px) rotate(1deg); }
+        .game-card:nth-child(3) { transform:translateY(16px) rotate(-1deg); }
+        .game-card:nth-child(4) { transform:translateY(1px) rotate(2deg); }
+        .game-card:hover { z-index:2; transform:translateY(-8px) rotate(0); box-shadow:0 24px 44px rgba(0,0,0,.3); }
+        .game-card:focus-within { z-index:3; }
+        .game-card-inner {
+            height:100%; overflow:hidden; border:1px solid rgba(23,23,23,.12); border-radius:20px;
+            color:var(--arena-paper); background:var(--arena-surface);
+        }
+        .game-art {
+            position:relative; display:grid; height:clamp(145px,17vw,205px); place-items:center; overflow:hidden;
+            background:
+                radial-gradient(circle at 75% 22%,rgba(255,242,26,.36),transparent 33%),
+                linear-gradient(145deg,#A66BFF 0%,#171717 85%);
+        }
+        .game-card[data-game="g2"] .game-art {
+            background:radial-gradient(circle at 50% 48%,rgba(255,242,26,.4),transparent 45%),linear-gradient(145deg,#171717,#A66BFF);
+        }
+        .game-card[data-game="g3"] .game-art {
+            background:radial-gradient(circle at 72% 20%,rgba(166,107,255,.55),transparent 45%),#171717;
+        }
+        .game-card[data-game="g4"] .game-art {
+            background:radial-gradient(circle at 25% 80%,rgba(255,242,26,.3),transparent 40%),linear-gradient(145deg,#A66BFF,#171717 78%);
+        }
+        .game-art::after {
+            position:absolute; right:14px; top:14px; width:8px; height:8px; content:"";
+            border:1px solid rgba(247,245,239,.55); border-radius:50%;
+            box-shadow:0 0 0 8px rgba(247,245,239,.07);
+        }
+        .game-artwork { width:100%; height:100%; }
+        .game-card-copy { display:flex; min-height:194px; flex-direction:column; padding:17px 17px 16px; }
+        .game-card h2 { min-height:40px; margin:0 0 7px; font:700 16px/1.2 "Space Grotesk",sans-serif; letter-spacing:-.035em; }
+        .game-card p { min-height:52px; max-width:none; margin:0; color:var(--arena-muted); font-size:11px; line-height:1.55; }
+        .game-meta { gap:5px; margin-top:12px; }
+        .pill { padding:5px 7px; color:var(--arena-muted); font-size:8px; letter-spacing:.045em; }
+        .game-card-actions { justify-content:space-between; gap:6px; margin-top:auto; padding-top:14px; }
+        .game-launch { min-height:36px; padding:0 11px; border-radius:9px; font-size:10px; }
+        .game-card-guide { color:var(--arena-paper); font-size:10px; white-space:nowrap; }
+        .game-launch:focus-visible,.icon-button:focus-visible,.room-grid input:focus-visible,.room-grid button:focus-visible {
+            outline:3px solid var(--arena-violet); outline-offset:3px;
+        }
+        html[data-theme="dark"] .game-card-inner { border-color:var(--arena-line); }
+        @media (max-width:1000px) {
+            .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+            .game-card:nth-child(n) { transform:none; }
+            .game-art { height:190px; }
+        }
+        @media (max-width:760px) {
+            .hub-page .topbar { margin-bottom:14px; }
+            .hub-nav { display:none; }
+            .dashboard { grid-template-columns:1fr; gap:14px; }
+            .games-panel { grid-column:1; grid-row:auto; }
+            .games-panel { padding:32px 18px 24px; border-radius:24px; }
+            .section-head { margin-bottom:28px; }
+            .section-head h1 { font-size:clamp(38px,10vw,58px); }
+            .section-head p { font-size:12px; }
+            .game-grid {
+                display:flex; gap:14px; overflow-x:auto; margin:0 -4px; padding:8px 4px 18px;
+                scroll-snap-type:x mandatory; scrollbar-color:var(--arena-violet) rgba(247,245,239,.12);
+            }
+            .game-card { flex:0 0 min(78vw,290px); scroll-snap-align:center; }
+            .game-card:nth-child(n) { transform:none; }
+            .game-card:hover { transform:translateY(-4px); }
+            .game-art { height:180px; }
+            .game-card-copy { min-height:190px; }
+        }
+        @media (max-width:520px) {
+            .hub-page .topbar { align-items:center; }
+            .hub-page .brand-lockup { gap:8px; }
+            .hub-page .brand-lockup img { width:40px; height:40px; }
+            .hub-page .brand-name { font-size:14px; }
+            .hub-page .top-actions { gap:6px; }
+            .hub-page .top-actions .theme-toggle { width:40px; min-height:40px; }
+            .hub-page .top-actions .theme-toggle [data-theme-label] { display:none; }
+            .hub-page .icon-button { width:40px; height:40px; }
         }
     </style>
 </head>
-<body>
+<body class="hub-page">
+<main class="app-shell">
+    <header class="topbar">
+        <div class="brand-lockup">
+            <img src="/logo.svg" alt="" width="48" height="48">
+            <div class="brand-name">MACHA<span>ARENA</span></div>
+        </div>
+        <nav class="hub-nav" aria-label="Hub navigation">
+            <a href="#games">Games</a>
+            <a href="/profile.html">Profile</a>
+        </nav>
+        <div class="top-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+                <span data-theme-label>Switch to dark</span>
+            </button>
+            <a class="icon-button" id="profileButton" href="/profile.html" title="Profile" aria-label="View profile">◎</a>
+            <button class="icon-button" id="logoutButton" title="Logout" aria-label="Log out">↗</button>
+        </div>
+    </header>
 
-    <!-- 📱 BOTTOM NAVIGATION DOCK -->
-    <div class="macha-whatsapp-bottom-dock">
-        <div class="dock-action-tab-node" onclick="executeTabSwitchOverlayToggle('profile');" id="dock-tab-profile">
-            <span class="dock-action-icon">👤</span><span class="dock-action-label">Profile</span>
-        </div>
-        <div class="dock-action-tab-node" onclick="executeTabSwitchOverlayToggle('search');" id="dock-tab-search">
-            <span class="dock-action-icon">🔍</span><span class="dock-action-label">Network</span>
-        </div>
-        <div class="dock-action-tab-node" onclick="executeTabSwitchOverlayToggle('settings');" id="dock-tab-settings">
-            <span class="dock-action-icon">⚙️</span><span class="dock-action-label">Settings</span>
-        </div>
-        <div class="dock-action-tab-node" onclick="triggerSystemCoreEject();" style="color:#ff3366;">
-            <span class="dock-action-icon">🔌</span><span class="dock-action-label">Logout</span>
-        </div>
-    </div>
-
-    <!-- PANEL DRAWER PANES -->
-    <div id="slidingPanelProfile" class="vscode-expanded-sliding-panel">
-        <h3 class="panel-block-heading">👤 Core Profile</h3>
-        <div class="profile-avatar-row">
-            <div class="profile-avatar-circle" id="avatar-initials-label">M</div>
-            <div>
-                <span style="font-family:'Space Grotesk'; font-weight:700; font-size:1rem; color:var(--text-main);" id="hud-username-display">LOADING...</span>
-                <div style="font-size:0.75rem; color:var(--tech-blue); font-weight:bold; font-family:monospace;" id="hud-uid-display">UID: FETCHING</div>
+    <div class="dashboard">
+        <section class="panel games-panel" id="games">
+            <div class="section-head">
+                <span>FOUR WAYS TO PLAY</span>
+                <h1>Pick a game.<br>Make a night of it.</h1>
+                <p>Bring your crew together for quick clues, clever guesses, and one more round.</p>
             </div>
-        </div>
-        <div class="stat-grid-row"><span class="stat-label-title">🏆 TOTAL WINS</span><span class="stat-value-indicator" id="hud-wins-counter">0</span></div>
-    </div>
-
-    <div id="slidingPanelSearch" class="vscode-expanded-sliding-panel">
-        <h3 class="panel-block-heading">📡 Network Search</h3>
-        <input type="text" id="friendUidInput" class="add-friend-field" placeholder="Enter Friend UID Key">
-        <button onclick="executeSearchAndLinkUidAction();" class="search-trigger-badge-btn">LINK CREW PROFILE 🔍</button>
-        <div class="social-list-container" id="friends-list-render-pad" style="margin-top:15px;"></div>
-    </div>
-
-    <div id="slidingPanelSettings" class="vscode-expanded-sliding-panel">
-        <h3 class="panel-block-heading">⚙️ Portal Information</h3>
-        <div class="document-text-container-block">Engineered By:<br><span style="color:var(--text-main); font-family:'Space Grotesk'; font-size:0.85rem; font-weight:700;">Khadhar Hussain A. 👑</span></div>
-    </div>
-
-    <!-- OVERLAY POPUP MODAL CONTROL -->
-    <div id="roomManagerOverlay" class="room-manager-overlay-pane">
-        <div class="room-modal-box">
-            <h3 style="font-family:'Space Grotesk'; margin-top:0; font-size:1rem;" id="modalGameTitleLabel">LAUNCH ROOM MODULE</h3>
-            <input type="text" id="adminCustomRoomCodeField" class="add-friend-field" placeholder="Create Room Code (Eg: SAKTHI100)" style="margin-bottom:6px;">
-            <button onclick="triggerRoomCreationRoute();" class="modal-btn btn-create">CREATE CUSTOM LOBBY 🚀</button>
-            <div style="margin: 8px 0; border-bottom: 1px solid rgba(15,23,42,0.05);"></div>
-            <input type="text" id="customRoomCodeInputField" class="add-friend-field" placeholder="Enter Friend's Room Code" style="margin-bottom:6px;">
-            <button onclick="triggerRoomJoinRoute();" class="modal-btn btn-join">JOIN MATCH LOBBY 🔑</button>
-            <button onclick="closeRoomManagerModal();" class="modal-btn btn-close">CANCEL ❌</button>
-        </div>
-    </div>
-
-    <!-- CENTRAL WORKSPACE HUB Wrapper -->
-    <div class="macha-mainframe-wrapper">
-        <h1 class="portal-main-heading">MACHA GAMING PORTAL</h1>
-        <div class="portal-sub-caption">Select operational ribbon modules below to engage cloud rooms network parameters</div>
-
-        <div class="premium-deck-stripes-container">
-            <!-- GAME 1 STRIP -->
-            <div class="sleek-horizontal-ribbon-card" onclick="openRoomManagerModal('g1');" style="cursor:pointer;">
-                <div class="ribbon-meta-info-block">
-                    <h2 class="ribbon-game-title"><span>🕵️‍♂️</span> VAANGA KANDU PIDIKKALAAM</h2>
-                    <p class="ribbon-game-desc">Identify the unique odd-word selector profile inside multi-agent coordinate networks canvas array pools matrix.</p>
-                </div>
-                <button class="omnitrix-ignition-btn">LAUNCH ⚡</button>
+            <div class="game-grid">
+                <article class="game-card" data-game="g1">
+                    <div class="game-card-inner">
+                        <div class="game-art" aria-hidden="true">
+                            <svg class="game-artwork" viewBox="0 0 260 190" fill="none">
+                                <path d="M37 33h119l38 38v91H37V33Z" fill="#F7F5EF"/>
+                                <path d="M156 33v39h38" stroke="#171717" stroke-opacity=".22" stroke-width="2"/>
+                                <path d="M58 67h68M58 82h82M58 97h57" stroke="#171717" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/>
+                                <path d="m122 132 64-73 16 14-64 73-25 8 9-22Z" fill="#FFF21A" stroke="#171717" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="m186 59 8-9 16 14-8 9" fill="#A66BFF" stroke="#171717" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="m122 132-9 22 25-8" fill="#171717"/>
+                                <circle cx="205" cy="40" r="13" fill="#A66BFF"/>
+                                <path d="m205 32 2.5 5.5 6 .8-4.3 4.1 1 5.9-5.2-2.8-5.3 2.8 1-5.9-4.2-4.1 5.9-.8 2.6-5.5Z" fill="#FFF21A"/>
+                            </svg>
+                        </div>
+                        <div class="game-card-copy">
+                            <h2>Vaanga Kandu Pidikkalaam</h2>
+                            <p>Draw the hidden clue. Outsmart the imposter. Trust no pencil.</p>
+                            <div class="game-meta"><span class="pill">3-8 PLAYERS</span><span class="pill">DEDUCTION</span></div>
+                            <div class="game-card-actions"><button class="game-launch" type="button" data-game="g1">Play this game</button><a class="game-card-guide" href="/tutorials/vaanga-kandu-pidikkalaam.html">How to play ↗</a></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="game-card" data-game="g2">
+                    <div class="game-card-inner">
+                        <div class="game-art" aria-hidden="true">
+                            <svg class="game-artwork" viewBox="0 0 260 190" fill="none">
+                                <circle cx="130" cy="94" r="70" stroke="#F7F5EF" stroke-opacity=".25" stroke-width="2"/>
+                                <circle cx="130" cy="94" r="53" stroke="#A66BFF" stroke-width="2"/>
+                                <circle cx="130" cy="94" r="38" fill="#FFF21A" stroke="#171717" stroke-width="5"/>
+                                <circle cx="130" cy="94" r="25" fill="#A66BFF" stroke="#171717" stroke-width="4"/>
+                                <path d="M115 96 126 107l22-27" stroke="#F7F5EF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="m130 15 0 14M130 159v14M51 94h14M195 94h14M74 38l10 10M176 140l10 10M186 38l-10 10M84 140l-10 10" stroke="#FFF21A" stroke-width="4" stroke-linecap="round"/>
+                                <path d="m47 59 9-2 2-9 4 9 9 2-7 5 1 9-7-5-8 4 3-9-6-4ZM191 128l8-2 2-8 4 8 8 2-6 5 1 8-7-4-7 4 2-8-5-5Z" fill="#F7F5EF"/>
+                            </svg>
+                        </div>
+                        <div class="game-card-copy">
+                            <h2>Takkunu Paaru Ushara Iru</h2>
+                            <p>Read the clues, strike the buzzer, and solve before the arena turns.</p>
+                            <div class="game-meta"><span class="pill">2-10 PLAYERS</span><span class="pill">BUZZER</span></div>
+                            <div class="game-card-actions"><button class="game-launch" type="button" data-game="g2">Play this game</button><a class="game-card-guide" href="/tutorials/takkunu-paaru.html">How to play ↗</a></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="game-card" data-game="g3">
+                    <div class="game-card-inner">
+                        <div class="game-art" aria-hidden="true">
+                            <svg class="game-artwork" viewBox="0 0 260 190" fill="none">
+                                <rect x="41" y="35" width="118" height="126" rx="8" fill="#F7F5EF" transform="rotate(-8 41 35)"/>
+                                <path d="m60 66 66-9M63 84l47-7M67 103l61-9M70 122l34-5" stroke="#171717" stroke-opacity=".23" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="166" cy="101" r="37" fill="#A66BFF" stroke="#171717" stroke-width="6"/>
+                                <circle cx="166" cy="101" r="23" stroke="#F7F5EF" stroke-width="3" stroke-dasharray="3 5"/>
+                                <path d="m192 128 28 28" stroke="#FFF21A" stroke-width="14" stroke-linecap="round"/>
+                                <path d="m192 128 28 28" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="166" cy="101" r="5" fill="#FFF21A"/>
+                                <path d="m195 42 3 8 9 1-7 6 2 9-7-5-8 4 3-8-6-6 9-1 2-8Z" fill="#FFF21A"/>
+                            </svg>
+                        </div>
+                        <div class="game-card-copy">
+                            <h2>Naan Yaarunu Kandu Pudi</h2>
+                            <p>Ask sharper questions, trace every answer, and reveal the secret target.</p>
+                            <div class="game-meta"><span class="pill">2-8 PLAYERS</span><span class="pill">INVESTIGATION</span></div>
+                            <div class="game-card-actions"><button class="game-launch" type="button" data-game="g3">Play this game</button><a class="game-card-guide" href="/tutorials/naan-yaarunu-kandu-pudi.html">How to play ↗</a></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="game-card" data-game="g4">
+                    <div class="game-card-inner">
+                        <div class="game-art" aria-hidden="true">
+                            <svg class="game-artwork" viewBox="0 0 260 190" fill="none">
+                                <g transform="rotate(-9 92 92)">
+                                    <rect x="43" y="57" width="78" height="78" rx="13" fill="#F7F5EF" stroke="#171717" stroke-width="5"/>
+                                    <path d="M82 77v39M64 96h37" stroke="#A66BFF" stroke-width="9" stroke-linecap="round"/>
+                                </g>
+                                <path d="M129 97h24" stroke="#FFF21A" stroke-width="6" stroke-linecap="round"/>
+                                <path d="m146 87 11 10-11 10" stroke="#FFF21A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <g transform="rotate(8 190 96)">
+                                    <rect x="160" y="57" width="62" height="78" rx="12" fill="#FFF21A" stroke="#171717" stroke-width="5"/>
+                                    <path d="M181 81h20M190 72v38" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
+                                </g>
+                                <circle cx="58" cy="39" r="8" fill="#FFF21A"/>
+                                <circle cx="211" cy="42" r="6" fill="#A66BFF"/>
+                                <path d="m126 37 2 6 7 1-5 4 1 7-5-4-6 3 2-6-4-5 7-1 1-5Z" fill="#F7F5EF"/>
+                                <path d="m132 151 2 6 7 1-5 4 1 7-5-4-6 3 2-6-4-5 7-1 1-5Z" fill="#FFF21A"/>
+                            </svg>
+                        </div>
+                        <div class="game-card-copy">
+                            <h2>Antakshari Word Chain</h2>
+                            <p>Link category words letter by letter. One weak link ends the chain.</p>
+                            <div class="game-meta"><span class="pill">2-8 PLAYERS</span><span class="pill">WORDPLAY</span></div>
+                            <div class="game-card-actions"><button class="game-launch" type="button" data-game="g4">Play this game</button><a class="game-card-guide" href="/tutorials/antakshari-word-chain.html">How to play ↗</a></div>
+                        </div>
+                    </div>
+                </article>
             </div>
+        </section>
 
-            <!-- GAME 2 STRIP -->
-            <div class="sleek-horizontal-ribbon-card" onclick="openRoomManagerModal('g2');" style="cursor:pointer;">
-                <div class="ribbon-meta-info-block">
-                    <h2 class="ribbon-game-title"><span>⚡</span> TAKKUNU PAARU USHARA IRU</h2>
-                    <p class="ribbon-game-desc">Fast-action regional Tamil connection flash buzzer battles. Integrated 15s decay automatic timeout loops.</p>
-                </div>
-                <button class="omnitrix-ignition-btn">STRIKE 🔥</button>
-            </div>
-
-            <!-- 🕵️‍♂️ ✨ NEW INTERACTED GAME 3 STRIP CARD RIBBON -->
-            <div class="sleek-horizontal-ribbon-card" onclick="openRoomManagerModal('g3');" style="cursor:pointer; border-color: rgba(0,102,255,0.2);">
-                <div class="ribbon-meta-info-block">
-                    <h2 class="ribbon-game-title" style="color:var(--tech-blue);"><span>👤</span> NAAN YAARUNU KANDU PUDI</h2>
-                    <p class="ribbon-game-desc">Psychological multi-agent deduction. Investigators pass dynamic custom or automated clues to isolate and map the hidden target profiles.</p>
-                </div>
-                <button class="omnitrix-ignition-btn" style="background:var(--tech-blue);">INSPECT 🔍</button>
-            </div>
-        </div>
-
-        <div class="recent-crew-sub-panel">
-            <h3>RECENTLY PLAYED CREW 👥</h3>
-            <div class="social-list-container" id="recent-players-render-pad"></div>
-        </div>
     </div>
+</main>
 
-    <script src="/socket.io/socket.io.js"></script>
-    <script>
-        const socket = io();
-        const activeUserSessionName = localStorage.getItem('machaUsername');
-        let userProfileUniqueIdKey = localStorage.getItem('machaUserUID');
+<div class="modal" id="roomModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+        <h2 id="modalTitle">Launch world</h2>
+        <p>Create a private room for your crew or enter the public pool.</p>
+        <div class="room-grid">
+            <input id="createCode" maxlength="12" placeholder="Room code">
+            <button id="createRoom">Create private</button>
+            <input id="joinCode" maxlength="12" placeholder="Friend code">
+            <button id="joinRoom">Join private</button>
+        </div>
+        <button class="public-btn" id="publicQueue">Enter public pool · 10 coins</button>
+        <button class="close-btn" id="closeModal">Close</button>
+    </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
-        if (!activeUserSessionName || activeUserSessionName === "undefined") { window.location.replace("./index.html"); }
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const username = localStorage.getItem('machaUsername');
+if (!username) window.location.replace('/index.html');
 
-        document.getElementById('hud-username-display').innerText = activeUserSessionName.toUpperCase();
-        document.getElementById('hud-uid-display').innerText = userProfileUniqueIdKey || "UID-UNKNOWN";
-        document.getElementById('hud-wins-counter').innerText = localStorage.getItem('machaWins') || "0";
-        document.getElementById('avatar-initials-label').innerText = activeUserSessionName.charAt(0).toUpperCase();
+const socket = io();
+let selectedGame = 'g1';
+const routes = {
+    g1:'./games/vaanga-kandu-pidikkalaam/index.html',
+    g2:'./games/takkunu-paaru/index.html',
+    g3:'./games/naan-yaarunu-kandu-pudi/index.html',
+    g4:'./games/word-chain/index.html'
+};
+const gameNames = {
+    g1:'Vaanga Kandu Pidikkalaam',
+    g2:'Takkunu Paaru Ushara Iru',
+    g3:'Naan Yaarunu Kandu Pudi',
+    g4:'Antakshari Word Chain'
+};
 
-        let activeOpenPanelType = null;
-        function executeTabSwitchOverlayToggle(panelType) {
-            const pProfile = document.getElementById('slidingPanelProfile'); const pSearch = document.getElementById('slidingPanelSearch'); const pSettings = document.getElementById('slidingPanelSettings');
-            const tBtnProfile = document.getElementById('dock-tab-profile'); const tBtnSearch = document.getElementById('dock-tab-search'); const tBtnSettings = document.getElementById('dock-tab-settings');
-            if (activeOpenPanelType === panelType) { pProfile.classList.remove('active-panel-slide'); pSearch.classList.remove('active-panel-slide'); pSettings.classList.remove('active-panel-slide'); tBtnProfile.classList.remove('active-dock-tab-glow'); tBtnSearch.classList.remove('active-dock-tab-glow'); tBtnSettings.classList.remove('active-dock-tab-glow'); activeOpenPanelType = null; } 
-            else { pProfile.classList.remove('active-panel-slide'); pSearch.classList.remove('active-panel-slide'); pSettings.classList.remove('active-panel-slide'); tBtnProfile.classList.remove('active-dock-tab-glow'); tBtnSearch.classList.remove('active-dock-tab-glow'); tBtnSettings.classList.remove('active-dock-tab-glow'); if (panelType === 'profile') { pProfile.classList.add('active-panel-slide'); tBtnProfile.classList.add('active-dock-tab-glow'); } else if (panelType === 'search') { pSearch.classList.add('active-panel-slide'); tBtnSearch.classList.add('active-dock-tab-glow'); } else if (panelType === 'settings') { pSettings.classList.add('active-panel-slide'); tBtnSettings.classList.add('active-dock-tab-glow'); } activeOpenPanelType = panelType; }
-        }
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+}
 
-        let selectedActiveGameTarget = ""; 
-        function openRoomManagerModal(gameId) {
-            selectedActiveGameTarget = gameId;
-            if(gameId === 'g1') document.getElementById('modalGameTitleLabel').innerText = "MODULE: VAANGA KANDU PIDIKKALAAM";
-            else if(gameId === 'g2') document.getElementById('modalGameTitleLabel').innerText = "MODULE: TAKKUNU PAARU";
-            else document.getElementById('modalGameTitleLabel').innerText = "MODULE: NAAN YAARUNU KANDU PUDI";
-            document.getElementById('roomManagerOverlay').style.display = "flex";
-        }
-        function closeRoomManagerModal() { document.getElementById('roomManagerOverlay').style.display = "none"; }
+document.querySelectorAll('.game-launch').forEach(button => {
+    button.addEventListener('click', () => {
+        selectedGame = button.dataset.game;
+        document.getElementById('modalTitle').textContent = gameNames[selectedGame];
+        document.getElementById('roomModal').classList.add('open');
+    });
+});
+document.getElementById('closeModal').addEventListener('click', () => document.getElementById('roomModal').classList.remove('open'));
+document.getElementById('roomModal').addEventListener('click', event => {
+    if (event.target.id === 'roomModal') event.currentTarget.classList.remove('open');
+});
 
-        function triggerRoomCreationRoute() {
-            const rCode = document.getElementById('adminCustomRoomCodeField').value.trim().toUpperCase(); if (!rCode) return alert("Type Room Code!");
-            closeRoomManagerModal();
-            if (selectedActiveGameTarget === 'g1') window.location.href = `./games/vaanga-kandu-pidikkalaam/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=create`;
-            else if (selectedActiveGameTarget === 'g2') window.location.href = `./games/takkunu-paaru/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=create`;
-            else window.location.href = `./games/naan-yaarunu-kandu-pudi/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=create`;
-        }
+function routeRoom(code, action) {
+    code = code.trim().toUpperCase();
+    if (!/^[A-Z0-9]{4,12}$/.test(code)) return showToast('Use 4-12 letters or numbers for the room code.');
+    window.location.href = `${routes[selectedGame]}?user=${encodeURIComponent(username)}&room=${encodeURIComponent(code)}&action=${action}`;
+}
+document.getElementById('createRoom').addEventListener('click', () => routeRoom(document.getElementById('createCode').value, 'create'));
+document.getElementById('joinRoom').addEventListener('click', () => routeRoom(document.getElementById('joinCode').value, 'join'));
 
-        function triggerRoomJoinRoute() {
-            const rCode = document.getElementById('customRoomCodeInputField').value.trim().toUpperCase(); if (!rCode) return alert("Type Room Code!");
-            closeRoomManagerModal();
-            if (selectedActiveGameTarget === 'g1') window.location.href = `./games/vaanga-kandu-pidikkalaam/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=join`;
-            else if (selectedActiveGameTarget === 'g2') window.location.href = `./games/takkunu-paaru/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=join`;
-            else window.location.href = `./games/naan-yaarunu-kandu-pudi/index.html?user=${encodeURIComponent(activeUserSessionName)}&room=${rCode}&action=join`;
-        }
+document.getElementById('publicQueue').addEventListener('click', () => {
+    socket.emit('public_joinQueue', { gameKey: `game${selectedGame.slice(1)}` });
+    showToast('Searching the public arena...');
+});
+socket.on('public_queueError', showToast);
+socket.on('public_queueTimeout', () => showToast('No nearby players joined in time.'));
+socket.on('public_queueJoined', () => showToast('You are waiting in the public pool.'));
+socket.on('public_matchAssigned', ({ gameKey, roomCode }) => {
+    const routeGame = `g${gameKey.replace('game','')}`;
+    window.location.href = `${routes[routeGame]}?user=${encodeURIComponent(username)}&room=${roomCode}&action=join&mode=public`;
+});
 
-        function triggerSystemCoreEject() { localStorage.clear(); window.location.replace("./index.html"); }
-    </script>
+document.getElementById('logoutButton').addEventListener('click', async () => {
+    await fetch('/api/logout', { method:'POST' }).catch(() => {});
+    const savedTheme = localStorage.getItem('macha-theme');
+    localStorage.clear();
+    if (savedTheme) localStorage.setItem('macha-theme', savedTheme);
+    window.location.replace('/index.html');
+});
+
+</script>
 </body>
 </html>

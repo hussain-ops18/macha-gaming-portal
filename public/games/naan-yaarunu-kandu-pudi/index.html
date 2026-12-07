@@ -64,9 +64,37 @@
             .qn-row-node div:last-child { align-self: flex-end; }
         }
     </style>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
 </head>
-<body>
-
+<body class="game-page" data-game="mystery">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/hub.html">← Back to games</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <section class="game-intro" data-mark="03">
+        <div class="game-intro-copy">
+            <div class="game-kicker">The dossier · hidden identity</div>
+            <h1>Ask well.<br>Find who they are.</h1>
+            <p>A secret target is hiding in plain sight. Build a trail of questions, read each response, and make your guess before the clock runs out.</p>
+            <div class="game-intro-actions">
+                <a class="game-guide-link" href="/tutorials/naan-yaarunu-kandu-pudi.html">Open the case notes <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <aside class="game-intro-aside"><strong>4 min</strong><span>Investigators take 30-second turns. The secret target decides whether each question matches.</span></aside>
+        <div class="game-intro-bottom">
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">01</span><span><strong>One secret target</strong>The rest of the room investigates</span></div>
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">30s</span><span><strong>Take turns</strong>Ask a clue or your own question</span></div>
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">4m</span><span><strong>Beat the clock</strong>Find the target before time is up</span></div>
+        </div>
+    </section>
     <button onclick="window.location.replace('/hub.html');" class="nav-back-hub-btn">⬅ BACK TO LOBBY</button>
 
     <div class="game-mainframe-card">

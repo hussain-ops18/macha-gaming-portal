@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Word Chain Arena - Ultra Glass Center 🎮🔗</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&family=Space+Grotesk:wght=500;700&display=swap');
+        
+        :root {
+            --body-bg: radial-gradient(circle at top left, #f3f7fa 0%, #eef2f7 40%, #e2e8f0 100%);
+            --panel-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --tech-blue: #0066ff;
+            --glass-surface: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --glass-reflection: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            --thin-border: rgba(15, 23, 42, 0.05);
+            --premium-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+        }
+
+        body { font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text-main); margin: 0; padding: 20px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: border-box; }
+
+        .container { width: 100%; max-width: 500px; background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 25px; box-shadow: var(--premium-shadow), var(--glass-reflection); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); text-align: center; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        
+        .badge { display: inline-block; background: var(--tech-blue); color: #fff; padding: 6px 14px; border-radius: 8px; font-weight: bold; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .timer-badge { font-size: 2rem; font-weight: 700; color: #ff3366; font-family: 'Space Grotesk', sans-serif; margin: 15px 0; display: inline-block; background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.1); padding: 5px 20px; border-radius: 14px; }
+        
+        .log-box { background: rgba(15, 23, 42, 0.02); border: 1px solid rgba(15, 23, 42, 0.06); padding: 15px; border-radius: 12px; max-height: 200px; overflow-y: auto; text-align: left; margin: 15px 0; font-size: 0.9rem; }
+        .log-item { padding: 8px; border-bottom: 1px solid rgba(15, 23, 42, 0.02); line-height: 1.4; }
+        
+        input.add-friend-field { width: 100%; background: #fff; border: 1px solid rgba(15, 23, 42, 0.1); padding: 12px; color: var(--text-main); border-radius: 10px; font-family: sans-serif; font-size: 0.95rem; outline: none; text-align: center; box-shadow: var(--premium-shadow); transition: border 0.2s; }
+        input.add-friend-field:focus { border-color: var(--tech-blue); }
+        
+        .btn { width: 100%; border: none; background: #0f172a; color: #ffffff; padding: 12px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; transition: all 0.2s ease; margin-top: 10px; }
+        .btn:hover { background: var(--tech-blue); }
+        .btn-danger { background: rgba(15, 23, 42, 0.04); color: var(--text-muted); margin-top: 10px; }
+        .btn-danger:hover { background: #ff3366; color: #fff; }
+
+        #chainPlayersStatusBox { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 15px 0; }
+        .status-tag { padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; font-family: 'Space Grotesk', sans-serif; }
+        .game-over-banner { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: #0066ff; margin: 15px 0; padding: 10px; border: 2px dashed #0066ff; border-radius: 10px; background: rgba(0, 102, 255, 0.02); }
+    </style>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
+</head>
+<body class="game-page" data-game="chain">
+<header class="game-topbar">
+    <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+        <img src="/logo.svg" width="42" height="42" alt="">
+        <span class="brand-name">MACHA<span>ARENA</span></span>
+    </a>
+    <a class="game-home-link" href="/hub.html">← Back to games</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+        <span data-theme-label>Switch to dark</span>
+    </button>
+</header>
+<section class="game-intro" data-mark="04">
+    <div class="game-intro-copy">
+        <div class="game-kicker">Wordplay · keep the chain alive</div>
+        <h1>Last letter in.<br>Next word out.</h1>
+        <p>Take the category, catch the starting letter, and keep your word chain moving. One repeated word or missed turn can end your run.</p>
+        <div class="game-intro-actions">
+            <a class="game-guide-link" href="/tutorials/antakshari-word-chain.html">Follow the chain guide <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+    <aside class="game-intro-aside"><strong>30 sec</strong><span>Each turn is checked against the selected category. Last player still in the chain wins.</span></aside>
+    <div class="game-intro-bottom">
+        <div class="game-intro-stat"><span class="game-intro-stat-mark">4×</span><span><strong>Four categories</strong>Songs, movies, fruits, or foods</span></div>
+        <div class="game-intro-stat"><span class="game-intro-stat-mark">↪</span><span><strong>Link the last letter</strong>Your next word begins where theirs ends</span></div>
+        <div class="game-intro-stat"><span class="game-intro-stat-mark">30s</span><span><strong>Keep the pace</strong>One word before the clock runs out</span></div>
+    </div>
+</section>
+
+<div class="container">
+    <h1 id="lobbyHeaderTitle">WORD CHAIN LOBBY 🔗</h1>
+    <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 15px;">Room: <span id="roomCodeText" style="color: var(--tech-blue); font-weight: 700;">-</span></p>
+
+    <!-- SETUP LOBBY LAYER VIEW -->
+    <div id="lobbySetupLayer">
+        <div id="adminPanelArea" style="display:none; background: rgba(0, 102, 255, 0.04); padding: 15px; border-radius: 12px; border: 1px solid rgba(0, 102, 255, 0.1); margin-bottom: 15px;">
+            <p style="font-size:0.82rem; font-weight:700; color:var(--tech-blue); margin:0 0 8px 0;">👑 YOU ARE THE LOBBY ADMIN</p>
+            <button class="btn" onclick="triggerStartGameCommand()" style="background: var(--tech-blue);">START MATCH 🚀</button>
+        </div>
+        <h4 style="font-family:'Space Grotesk'; text-align: left; margin: 10px 0 5px 0; font-size: 0.9rem;">CREW IN LOBBY:</h4>
+        <div class="log-box" id="lobbyPlayersRenderPad" style="text-align: center; font-weight: 600;">Waiting for crew...</div>
+        <button class="btn btn-danger" onclick="exitToMainPortalHub()">LEAVE ROOM 🚪</button>
+    </div>
+
+    <!-- ACTIVE GAMEPLAY LAYER VIEW -->
+    <div id="gameplayLayer" style="display:none;">
+        <div class="badge">CATEGORY: <span id="chainCategoryLabel">-</span></div><br>
+        <div class="timer-badge" id="chainTimerClock">30s</div>
+        
+        <h3 style="font-family:'Space Grotesk'; font-size:1.1rem; margin: 10px 0;">TURN: <span id="chainActivePlayerLabel" style="color:var(--tech-blue);">-</span></h3>
+        <p id="chainConstraintAlertText" style="font-size:0.85rem; color:#2ecc71; font-weight:700; margin-bottom:15px; min-height: 20px;"></p>
+        
+        <div id="chainActionInputPanel" style="display:none;">
+            <input type="text" id="chainInputField" class="add-friend-field" placeholder="Type category word here..." onkeydown="if(event.key==='Enter') submitChainWordPayload()"><br>
+            <button class="btn" onclick="submitChainWordPayload()">SUBMIT WORD ⚡</button>
+        </div>
+
+        <h4 style="font-family:'Space Grotesk'; text-align: left; margin: 15px 0 5px 0; font-size: 0.9rem;">LIVE FEED LOG:</h4>
+        <div class="log-box" id="chainLiveFeedLogs"></div>
+        <div class="log-box" id="chainPlayersStatusBox"></div>
+
+        <!-- 🌟 NEW INJECTED ACTION PANEL FOR GAME 4 PLAY AGAIN / EXIT LOBBY -->
+        <div id="chainMatchOverActionPanel" style="display:none; margin-top:20px; border-top:1px solid rgba(15,23,42,0.08); padding-top:15px;">
+            <div class="game-over-banner" id="chainVerdictBannerText">MATCH OVER!</div>
+            <button class="btn" id="chainAdminPlayAgainBtn" onclick="chain_triggerPlayAgainRoute()" style="display:none; background:var(--tech-blue);">PLAY AGAIN 🔄</button>
+            <button class="btn btn-danger" onclick="exitToMainPortalHub()" style="width:100%;">EXIT TO LOBBY 🚪</button>
+        </div>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+    const urlParams = new URLSearchParams(window.location.search);
+    const userSessionToken = urlParams.get('user');
+    const roomCodeToken = urlParams.get('room');
+    const actionIntent = urlParams.get('action');
+
+    document.getElementById('roomCodeText').innerText = roomCodeToken ? roomCodeToken.toUpperCase() : "-";
+    let gameTimerCountdownClock = null;
+    let currentLobbyAdminId = "";
+
+    if (roomCodeToken && userSessionToken) {
+        if (actionIntent === 'create') {
+            socket.emit('chain_createNewRoom', { roomCode: roomCodeToken, username: userSessionToken });
+        } else {
+            socket.emit('chain_joinExistingRoom', { roomCode: roomCodeToken, username: userSessionToken });
+        }
+    }
+
+    socket.on('chain_roomErrorEvent', (msg) => { alert(msg); exitToMainPortalHub(); });
+    socket.on('chain_roomSuccessEvent', () => { console.log("Connected to Word Chain Gate!"); });
+
+    socket.on('chain_roomDataEvent', ({ players, adminId, category }) => {
+        currentLobbyAdminId = adminId;
+        document.getElementById('lobbyPlayersRenderPad').innerHTML = players.map(p => `
+            <div style="padding:8px; background:#fff; margin:5px; border-radius:8px; border:1px solid rgba(15,23,42,0.05); font-size:0.85rem;">
+                👤 ${p.name.toUpperCase()} ${p.id === adminId ? '<span style="color:#0066ff; font-weight:bold;">[HOST]</span>' : ''}
+            </div>
+        `).join('');
+        document.getElementById('adminPanelArea').style.display = (socket.id === adminId) ? 'block' : 'none';
+    });
+
+    function triggerStartGameCommand() { socket.emit('chain_startMatchTrigger', roomCodeToken); }
+    function exitToMainPortalHub() { window.location.replace("../../hub.html"); }
+
+    // ================= DYNAMIC MULTI-AGENT INJECTION LOOPS =================
+    socket.on('chain_matchStartedBroadcast', ({ category, players }) => {
+        document.getElementById('lobbySetupLayer').style.display = 'none';
+        document.getElementById('gameplayLayer').style.display = 'block';
+        document.getElementById('chainMatchOverActionPanel').style.display = 'none'; // Reset during fresh match
+        document.getElementById('lobbyHeaderTitle').innerText = "WORD CHAIN ARENA";
+        document.getElementById('chainCategoryLabel').innerText = category.toUpperCase();
+        document.getElementById('chainLiveFeedLogs').innerHTML = `<div class="log-item" style="color:#0066ff; font-weight:700; text-align:center;">🚀 MATCH ENGAGED! CHANNELS SYNCED!</div>`;
+        updatePlayersHealthMatrixTags(players);
+    });
+
+    function updatePlayersHealthMatrixTags(players) {
+        document.getElementById('chainPlayersStatusBox').innerHTML = players.map(p => `
+            <span class="status-tag" style="background: ${p.isAlive ? 'rgba(46, 204, 113, 0.15)' : 'rgba(231, 76, 60, 0.15)'}; color: ${p.isAlive ? '#2ecc71' : '#e74c3c'}; border: 1px solid ${p.isAlive ? 'rgba(46,204,113,0.2)' : 'rgba(231,76,60,0.2)'};">
+                ${p.name.toUpperCase()} : ${p.isAlive ? 'ALIVE ❤️' : 'OUT ❌'}
+            </span>
+        `).join('');
+    }
+
+    socket.on('chain_turnUpdatedEvent', ({ activePlayerId, activePlayerName, lastLetter, secondsLeft }) => {
+        document.getElementById('chainActivePlayerLabel').innerText = activePlayerName.toUpperCase();
+        const inputArea = document.getElementById('chainActionInputPanel');
+        const inputField = document.getElementById('chainInputField');
+        const alertText = document.getElementById('chainConstraintAlertText');
+
+        if (lastLetter) alertText.innerText = `👉 MUST START WITH THE LETTER: '${lastLetter}'`;
+        else alertText.innerText = `🎉 YOU ARE FIRST! CHOOSE ANY WORD TO LINK CHAIN!`;
+
+        if (socket.id === activePlayerId) { inputArea.style.display = 'block'; inputField.value = ""; inputField.focus(); } 
+        else inputArea.style.display = 'none';
+
+        let clockTicks = secondsLeft; document.getElementById('chainTimerClock').innerText = `${clockTicks}s`;
+        if (gameTimerCountdownClock) clearInterval(gameTimerCountdownClock);
+        
+        gameTimerCountdownClock = setInterval(() => {
+            clockTicks--;
+            if (clockTicks >= 0) document.getElementById('chainTimerClock').innerText = `${clockTicks}s`;
+            if (clockTicks <= 0) clearInterval(gameTimerCountdownClock);
+        }, 1000);
+    });
+
+    function submitChainWordPayload() {
+        const val = document.getElementById('chainInputField').value.trim(); if (!val) return;
+        socket.emit('chain_submitWordPayload', { roomCode: roomCodeToken, submittedWord: val });
+        document.getElementById('chainInputField').value = "";
+    }
+
+    socket.on('chain_wordAcceptedBroadcast', ({ playerName, word, nextLetter }) => {
+        const box = document.getElementById('chainLiveFeedLogs');
+        box.innerHTML += `<div class="log-item">✅ <b>${playerName.toUpperCase()}</b>: <span style="color:var(--tech-blue); font-weight:700;">${word}</span> <span style="color:var(--text-muted); font-size:0.75rem;">(Next Letter: '${nextLetter}')</span></div>`;
+        box.scrollTop = box.scrollHeight;
+    });
+
+    socket.on('chain_wordRejectedEvent', ({ playerName, reason }) => {
+        const box = document.getElementById('chainLiveFeedLogs');
+        const entry = document.createElement('div');
+        entry.className = 'log-item log-info';
+        entry.textContent = `${playerName}: ${reason}`;
+        box.appendChild(entry);
+        box.scrollTop = box.scrollHeight;
+    });
+
+    socket.on('chain_playerEliminatedEvent', ({ playerName, reason }) => {
+        const box = document.getElementById('chainLiveFeedLogs');
+        box.innerHTML += `<div class="log-item" style="color:#e74c3c; font-weight:bold; background:rgba(231,76,60,0.02); border-radius:6px; padding:6px;">💥 ${playerName.toUpperCase()} ELIMINATED!<br><span style="font-size:0.78rem; font-weight:500; color:var(--text-muted);">${reason}</span></div>`;
+        box.scrollTop = box.scrollHeight;
+    });
+
+    socket.on('chain_gameOverEvent', ({ winnerName, players }) => {
+        if (gameTimerCountdownClock) clearInterval(gameTimerCountdownClock);
+        document.getElementById('chainActionInputPanel').style.display = 'none';
+        document.getElementById('chainConstraintAlertText').innerText = "";
+        updatePlayersHealthMatrixTags(players);
+        
+        // Unveil Game 4 Action UI Controls Symmetrically
+        document.getElementById('chainMatchOverActionPanel').style.display = 'block';
+        document.getElementById('chainVerdictBannerText').innerText = `🏆🏆 WINNER: ${winnerName.toUpperCase()} 🏆🏆`;
+        
+        if (socket.id === currentLobbyAdminId) {
+            document.getElementById('chainAdminPlayAgainBtn').style.display = 'block';
+        }
+    });
+
+    function chain_triggerPlayAgainRoute() {
+        socket.emit('chain_playAgainAction', roomCodeToken);
+    }
+</script>
+
+</body>
+</html>

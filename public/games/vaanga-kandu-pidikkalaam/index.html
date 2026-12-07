@@ -61,9 +61,37 @@
             .voting-interface-grid-layout { grid-template-columns: repeat(2, 1fr); gap: 8px; }
         }
     </style>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
 </head>
-<body>
-
+<body class="game-page" data-game="spy">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/hub.html">← Back to games</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <section class="game-intro" data-mark="01">
+        <div class="game-intro-copy">
+            <div class="game-kicker">Sketchbook · social deduction</div>
+            <h1>One odd sketch.<br>One spy among friends.</h1>
+            <p>Draw what you know, study the finished sketches, then decide who is pretending. Keep your clue hidden and your suspicions sharper.</p>
+            <div class="game-intro-actions">
+                <a class="game-guide-link" href="/tutorials/vaanga-kandu-pidikkalaam.html">Open the field guide <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <aside class="game-intro-aside"><strong>60 sec</strong><span>Draw together. Detectives review the submitted drawings in the voting round.</span></aside>
+        <div class="game-intro-bottom">
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">01</span><span><strong>Hidden roles</strong>Detectives, one spy, and the drawing team</span></div>
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">02</span><span><strong>Sixty seconds</strong>Draw before the sketches are revealed</span></div>
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">03</span><span><strong>One vote</strong>Detectives decide after the reveal</span></div>
+        </div>
+    </section>
     <button onclick="window.location.replace('/hub.html');" class="nav-back-hub-btn">⬅ BACK TO LOBBY</button>
 
     <div class="game-mainframe-card">

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Macha Gaming - Account Recovery</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
+</head>
+<body class="account-page">
+<main class="account-card">
+    <div class="account-brand-row">
+        <a class="brand-lockup account-brand" href="/index.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </div>
+    <h1>Account Recovery</h1>
+    <p>We'll send a password reset link to the address on your account.</p>
+    <p class="status" id="status"></p>
+    <form id="requestForm">
+        <input id="email" type="email" autocomplete="email" required placeholder="Registered email">
+        <button type="submit">Send reset link</button>
+    </form>
+</main>
+<script>
+document.getElementById('requestForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const status = document.getElementById('status');
+    try {
+        const response = await fetch('/api/request-password-reset', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({ email:document.getElementById('email').value })
+        });
+        const data = await response.json();
+        status.textContent = data.message || data.error || 'Request submitted.';
+    } catch (error) {
+        status.textContent = 'Could not reach the server. Please try again.';
+    }
+});
+</script>
+</body>
+</html>

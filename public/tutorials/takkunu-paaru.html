@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Round Playbook · Takkunu Paaru Ushara Iru</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
+</head>
+<body class="tutorial-page" data-tutorial="buzzer">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/games/takkunu-paaru/index.html">← Game room</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <main class="tutorial-shell">
+        <section class="tutorial-hero" data-mark="02">
+            <div class="tutorial-hero-copy">
+                <div class="tutorial-eyebrow">Round playbook 02 · quick wit</div>
+                <h1>Spot the clue.<br>Strike first.</h1>
+                <p>Read the category and clues as they appear. When you know the answer, take the buzzer—but the first player to lock it gets the only answer attempt that round.</p>
+            </div>
+            <aside class="tutorial-stamp">
+                <span>BUZZER WINDOW</span>
+                <strong>15 sec</strong>
+                <small>Ten rounds make up a match. Points add up on the leaderboard.</small>
+            </aside>
+        </section>
+        <nav class="tutorial-nav" aria-label="Playbook sections">
+            <a href="#setup">Before play</a><a href="#round">Round flow</a><a href="#example">Example</a><a href="#scoring">Scoring</a>
+        </nav>
+        <section class="tutorial-section" id="setup">
+            <div class="tutorial-section-heading">
+                <h2>Read quickly, answer cleanly.</h2>
+                <p>The host starts the match. Each round uses one clue-and-answer record from the game data.</p>
+            </div>
+            <div class="tutorial-roles">
+                <article class="tutorial-card"><span class="tutorial-card-mark">01</span><h3>Watch the clue</h3><p>The round shows its category or type along with the clue text.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">02</span><h3>Take the lock</h3><p>Buzz before the 15-second window closes. The first valid buzzer owns the answer attempt.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">03</span><h3>Commit to an answer</h3><p>Only the player holding the buzzer lock can submit the answer for that round.</p></article>
+            </div>
+        </section>
+        <section class="tutorial-section" id="round">
+            <div class="tutorial-section-heading">
+                <h2>From clue to leaderboard</h2>
+                <p>Stay ready after every result: the next round starts after a short reveal pause.</p>
+            </div>
+            <ol class="tutorial-steps">
+                <li><div><h3>The host starts the match</h3><p>The server loads a pool of up to ten rounds and sends the current category and clues to the room.</p></div></li>
+                <li><div><h3>Buzz within 15 seconds</h3><p>The first eligible player to buzz locks the round and receives the answer input. Other players cannot submit for that round.</p></div></li>
+                <li><div><h3>Submit the exact answer</h3><p>Checking trims spaces at the ends and ignores letter case. Otherwise, the answer must match exactly.</p></div></li>
+                <li><div><h3>Review the result</h3><p>A correct answer adds one point; an incorrect answer subtracts one. If nobody buzzes, the answer is revealed and the match moves on.</p></div></li>
+                <li><div><h3>Play through ten rounds</h3><p>After the tenth round, the active players are listed in descending score order.</p></div></li>
+            </ol>
+        </section>
+        <section class="tutorial-section" id="example">
+            <div class="tutorial-example" data-example-mark="BUZZ">
+                <div class="tutorial-example-label">A round at the table</div>
+                <h3>Know it? Claim the answer slot.</h3>
+                <p>Clues appear, and two players recognize the answer at nearly the same time. The server accepts the first buzzer event; that player submits. If the answer differs by more than outer spaces or letter case, it is still marked incorrect.</p>
+            </div>
+        </section>
+        <section class="tutorial-section" id="scoring">
+            <div class="tutorial-section-heading">
+                <h2>Every point moves the board.</h2>
+                <p>The match ends after ten rounds, then the leaderboard sorts players by score.</p>
+            </div>
+            <div class="tutorial-facts">
+                <article class="tutorial-card"><span class="tutorial-card-mark">+1</span><h3>Correct</h3><p>A correct answer adds one point to your score.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">−1</span><h3>Incorrect</h3><p>An incorrect answer subtracts one point.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">10</span><h3>No buzzer</h3><p>The answer is revealed when the 15-second window expires without a buzzer.</p></article>
+            </div>
+        </section>
+        <footer class="tutorial-footer">
+            <p>Keep your hand close and your answer closer.</p>
+            <a class="game-guide-link" href="/hub.html">Choose a game <span class="arrow" aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
+</body>
+</html>

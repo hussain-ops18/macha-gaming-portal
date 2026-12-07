@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chain Guide · Antakshari Word Chain</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
+</head>
+<body class="tutorial-page" data-tutorial="chain">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/games/word-chain/index.html">← Game room</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <main class="tutorial-shell">
+        <section class="tutorial-hero" data-mark="04">
+            <div class="tutorial-hero-copy">
+                <div class="tutorial-eyebrow">Chain guide 04 · wordplay</div>
+                <h1>Keep the word.<br>Pass the last letter.</h1>
+                <p>Stay inside the chosen category, follow the last character of the accepted word, and avoid repeats. The chain keeps moving until only one player remains.</p>
+            </div>
+            <aside class="tutorial-stamp">
+                <span>YOUR TURN</span>
+                <strong>30 sec</strong>
+                <small>Think of a category word that starts with the required character.</small>
+            </aside>
+        </section>
+        <nav class="tutorial-nav" aria-label="Chain guide sections">
+            <a href="#rules">The rules</a><a href="#round">Turn flow</a><a href="#example">Example</a><a href="#finish">Stay in</a>
+        </nav>
+        <section class="tutorial-section" id="rules">
+            <div class="tutorial-section-heading">
+                <h2>One category. One unbroken chain.</h2>
+                <p>The room selects a category. The starting character can be any character on the first turn.</p>
+            </div>
+            <div class="tutorial-roles">
+                <article class="tutorial-card"><span class="tutorial-card-mark">C</span><h3>Category</h3><p>The current choice is songs, movies, fruits, or foods. Every submitted word is checked against it.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">↪</span><h3>Link</h3><p>After the first accepted word, your next word must begin with its final character.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">×</span><h3>No repeats</h3><p>A word already used in the match cannot be played again.</p></article>
+            </div>
+        </section>
+        <section class="tutorial-section" id="round">
+            <div class="tutorial-section-heading">
+                <h2>Keep your turn moving</h2>
+                <p>The server manages the active player and the 30-second timer.</p>
+            </div>
+            <ol class="tutorial-steps">
+                <li><div><h3>Check the category</h3><p>Read the category shown in the room before choosing a word.</p></div></li>
+                <li><div><h3>Watch the required character</h3><p>On the first turn, any starting character is allowed. After an accepted word, the next player's word must begin with its final character.</p></div></li>
+                <li><div><h3>Submit one new word</h3><p>Enter a word that fits the category and has not been used earlier in the match. The game asks its category validator to check the word.</p></div></li>
+                <li><div><h3>Stay within 30 seconds</h3><p>A wrong starting character, repeated word, category-invalid word, or missed timer eliminates the active player.</p></div></li>
+                <li><div><h3>Keep playing until one remains</h3><p>The last active player wins the match.</p></div></li>
+            </ol>
+        </section>
+        <section class="tutorial-section" id="example">
+            <div class="tutorial-example" data-example-mark="LINK">
+                <div class="tutorial-example-label">A chain in progress</div>
+                <h3>Take the final character, not the whole word.</h3>
+                <p>If MANGO is accepted in the selected category, the next accepted word must start with O. A word beginning with another character does not continue the chain.</p>
+                <div class="tutorial-link-chain" aria-label="Mango links to a word beginning with O">
+                    <span>MANGO</span><b aria-hidden="true">→</b><span>O…</span>
+                </div>
+            </div>
+            <div class="tutorial-notice"><strong>Validator availability:</strong> If the category checker is unavailable after its retry, the turn advances without eliminating the player.</div>
+        </section>
+        <section class="tutorial-section" id="finish">
+            <div class="tutorial-section-heading">
+                <h2>Stay in the chain</h2>
+                <p>Valid words keep the round alive. The following mistakes currently eliminate the active player.</p>
+            </div>
+            <div class="tutorial-facts">
+                <article class="tutorial-card"><span class="tutorial-card-mark">↯</span><h3>Wrong start</h3><p>The word does not begin with the required character.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">×</span><h3>Repeat or invalid word</h3><p>The word has appeared before or is rejected for the category.</p></article>
+                <article class="tutorial-card"><span class="tutorial-card-mark">30s</span><h3>Missed turn</h3><p>The active player's timer expires without a valid submission.</p></article>
+            </div>
+        </section>
+        <footer class="tutorial-footer">
+            <p>Listen for the letter. Keep the chain alive.</p>
+            <a class="game-guide-link" href="/hub.html">Choose a game <span class="arrow" aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
+</body>
+</html>

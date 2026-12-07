@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
@@ -12,9 +13,17 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "express": "^5.2.1",
+    "body-parser": "^2.4.0",
+    "engine.io": "^6.6.13",
+    "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "mongoose": "^9.6.2",
-    "socket.io": "^4.8.3"
+    "groq-sdk": "^1.2.1",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1",
+    "proxy-addr": "^2.0.8",
+    "qs": "^6.17.1",
+    "socket.io": "^4.8.4",
+    "socket.io-parser": "^4.2.7",
+    "ws": "^8.23.1"
   }
 }

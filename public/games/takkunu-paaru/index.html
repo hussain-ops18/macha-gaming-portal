@@ -50,8 +50,37 @@
             button.action-tech-btn { max-width: 280px; }
         }
     </style>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/theme.js" defer></script>
 </head>
-<body>
+<body class="game-page" data-game="buzzer">
+    <header class="game-topbar">
+        <a class="brand-lockup" href="/hub.html" aria-label="Macha Arena home">
+            <img src="/logo.svg" width="42" height="42" alt="">
+            <span class="brand-name">MACHA<span>ARENA</span></span>
+        </a>
+        <a class="game-home-link" href="/hub.html">← Back to games</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☼</span>
+            <span data-theme-label>Switch to dark</span>
+        </button>
+    </header>
+    <section class="game-intro" data-mark="02">
+        <div class="game-intro-copy">
+            <div class="game-kicker">Quick wit · live buzzer</div>
+            <h1>Know it?<br>Own the moment.</h1>
+            <p>Clues land one by one. Hit the buzzer first, give your answer, and keep the room guessing until the final round.</p>
+            <div class="game-intro-actions">
+                <a class="game-guide-link" href="/tutorials/takkunu-paaru.html">See the round playbook <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <aside class="game-intro-aside"><strong>15 sec</strong><span>First player to buzz earns the answer attempt. Ten rounds decide the leaderboard.</span></aside>
+        <div class="game-intro-bottom">
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">10</span><span><strong>Ten rounds</strong>Build the best score by the final clue</span></div>
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">15s</span><span><strong>Fast lock</strong>First player to buzz gets the attempt</span></div>
+            <div class="game-intro-stat"><span class="game-intro-stat-mark">±1</span><span><strong>Every answer counts</strong>Correct +1 · incorrect −1</span></div>
+        </div>
+    </section>
     <button onclick="window.location.replace('/hub.html');" class="nav-back-hub-btn">⬅ BACK TO LOBBY</button>
     <div class="game-mainframe-card">
         <h1 class="game-title">TAKKUNU PAARU USHARA IRU</h1>
